@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บัญชีสมาชิก | wang mai</title>
+
+  <style>
+  /* WANG MAI — Account UI */
+  * { box-sizing: border-box; }
+  html {
+    min-height: 100%;
+    background: #032e28 url("parking-tech.png") center / cover no-repeat fixed;
+  }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+    background: transparent;
+    color: white;
+  }
+  main { max-width: 440px; margin: 0 auto; }
+  header {
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: rgba(0, 50, 40, 0.8);
+    border: 1px solid #36ffbe;
+    box-shadow: 0 0 20px #00ff9940;
+    color: white;
+  }
+  h1, h2 { margin: 0; }
+  .account-card {
+    margin-top: 16px;
+    padding: 28px;
+    background: rgba(3, 45, 38, 0.85);
+    backdrop-filter: blur(18px);
+    border: 1px solid #36ffbe;
+    border-radius: 24px;
+    box-shadow: 0 0 30px #00ff9940;
+    color: white;
+  }
+  .account-card h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+    text-shadow: 0 0 12px #00ff9966;
+  }
+  label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+    color: #c5f9e9;
+  }
+  input, button {
+    width: 100%;
+    min-height: 44px;
+    padding: 14px;
+    border-radius: 12px;
+    font: inherit;
+    color: white;
+  }
+  input {
+    margin-top: 6px;
+    background: rgba(0, 20, 18, 0.65);
+    border: 1px solid #36b99b;
+  }
+  input::placeholder { color: #9bc9be; }
+  input:focus {
+    outline: none;
+    border-color: #36ffbe;
+    box-shadow: 0 0 12px #00ff9966;
+  }
+  button {
+    margin-top: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #008b68, #004d40);
+    border: 1px solid #38ffbd;
+    box-shadow: 0 0 15px #00ff9933;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    box-shadow: 0 0 25px #00ff9980;
+    transform: translateY(-2px);
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #login-button {
+    background: linear-gradient(135deg, #00bc85, #006c50);
+    box-shadow: 0 0 18px #00ff9955;
+  }
+  #signup-button { background: transparent; color: #65ffcc; }
+  #password-rules ul {
+    padding: 14px 30px;
+    background: #032e28;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 2;
+  }
+  #password-rules li { color: #ff9292; }
+  #password-rules li.valid { color: #36ffbe; font-weight: bold; }
+  #account-message {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+    color: #aaffdd;
+  }
+  a { color: #65ffcc; }
+</style>
+</head>
+
+<body>
+  <main>
+    <header><h1>wang mai</h1></header>
+
+    <section class="account-card">
+      <h2>บัญชีสมาชิก</h2>
+
+      <form id="account-form">
+        <div id="signup-details" hidden>
+
+  <label for="first-name">ชื่อจริง</label>
+  <input id="first-name" type="text">
+
+  <label for="last-name">นามสกุล</label>
+  <input id="last-name" type="text">
+
+  <label for="phone">เบอร์โทรศัพท์</label>
+  <input id="phone" type="tel"
+         maxlength="10"
+         placeholder="08XXXXXXXX">
+
+  <label for="plate">ทะเบียนรถ</label>
+  <input id="plate" type="text"
+         placeholder="กข 1234">
+
+  <label for="province">จังหวัดทะเบียนรถ</label>
+  <input id="province" type="text"
+         placeholder="นครราชสีมา">
+
+</div>
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" autocomplete="email" required>
+
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password"
+               autocomplete="current-password" minlength="8" required>
+               <div id="password-rules" hidden>
+                <label style="font-weight: normal;">
+  <input type="checkbox" id="show-password"
+         style="width: auto; min-height: auto;">
+  แสดงรหัสผ่าน
+</label>
+
+  <p>เงื่อนไขการสร้างรหัสผ่าน</p>
+
+  <ul>
+    <li id="rule-length">อย่างน้อย 8 ตัวอักษร</li>
+    <li id="rule-upper">มีตัวพิมพ์ใหญ่</li>
+    <li id="rule-lower">มีตัวพิมพ์เล็ก</li>
+    <li id="rule-number">มีตัวเลข</li>
+    <li id="rule-special">มีอักขระพิเศษ</li>
+  </ul>
+
+  <label for="confirm-password">
+    ยืนยันรหัสผ่าน
+  </label>
+
+  <input id="confirm-password"
+         type="password"
+         autocomplete="new-password">
+
+</div>
+
+        <button id="login-button" class="primary" type="submit" disabled>
+          เข้าสู่ระบบ
+        </button>
+        <button id="signup-button" class="secondary"
+        type="button" disabled>
+  สมัครสมาชิก
+</button>
+      </form>
+
+      <p id="account-message" role="status"></p>
+      <button id="logout-button" class="secondary" type="button" hidden>
+        ออกจากระบบ
+      </button>
+    </section>
+
+    <p><a href="index.html">← กลับหน้าจองที่จอด</a></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+   const projectUrl = "https://lbesnqkfkapmfhuhhcud.supabase.co";
+    const publishableKey = "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+
+   
+const form = document.getElementById("account-form");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginButton = document.getElementById("login-button");
+const signupButton = document.getElementById("signup-button");
+const logoutButton = document.getElementById("logout-button");
+const message = document.getElementById("account-message");
+
+const signupDetails = document.getElementById("signup-details");
+const passwordRules = document.getElementById("password-rules");
+const confirmPassword = document.getElementById("confirm-password");
+
+const firstName = document.getElementById("first-name");
+const lastName = document.getElementById("last-name");
+const phone = document.getElementById("phone");
+const plate = document.getElementById("plate");
+const province = document.getElementById("province");
+
+let registerMode = false;
+
+// ตรวจสอบเงื่อนไขรหัสผ่าน
+function checkPassword() {
+
+  const password = passwordInput.value;
+
+  const rules = {
+    "rule-length": password.length >= 8,
+    "rule-upper": /[A-Z]/.test(password),
+    "rule-lower": /[a-z]/.test(password),
+    "rule-number": /[0-9]/.test(password),
+    "rule-special": /[^A-Za-z0-9\s]/.test(password)
+  };
+
+  for (const id in rules) {
+    document.getElementById(id)
+      .classList.toggle("valid", rules[id]);
+  }
+
+  return Object.values(rules).every(Boolean);
+}
+
+passwordInput.addEventListener("input", checkPassword);
+
+// แสดงหรือซ่อนรหัสผ่าน
+document.getElementById("show-password")
+  .addEventListener("change", function () {
+
+    passwordInput.type =
+      this.checked ? "text" : "password";
+
+    confirmPassword.type =
+      this.checked ? "text" : "password";
+
+});
+
+// สลับหน้าเข้าสู่ระบบและสมัครสมาชิก
+function switchMode() {
+
+  registerMode = !registerMode;
+
+  signupDetails.hidden = !registerMode;
+  passwordRules.hidden = !registerMode;
+
+  const fields = [
+    firstName, lastName, phone,
+    plate, province, confirmPassword
+  ];
+
+  fields.forEach(field => {
+    field.required = registerMode;
+  });
+
+  loginButton.textContent = registerMode
+    ? "สร้างบัญชีสมาชิก"
+    : "เข้าสู่ระบบ";
+
+  signupButton.textContent = registerMode
+    ? "กลับหน้าเข้าสู่ระบบ"
+    : "สมัครสมาชิก";
+
+  passwordInput.autocomplete = registerMode
+    ? "new-password"
+    : "current-password";
+
+  passwordInput.value = "";
+  confirmPassword.value = "";
+  message.textContent = "";
+
+  checkPassword();
+}
+
+signupButton.addEventListener("click", switchMode);
+
+// เชื่อมต่อ Supabase
+if (!window.supabase) {
+
+  message.textContent =
+    "ไม่สามารถเชื่อมต่อระบบสมาชิกได้";
+
+} else {
+
+  const client = window.supabase.createClient(
+    projectUrl,
+    publishableKey
+  );
+
+  loginButton.disabled = false;
+  signupButton.disabled = false;
+
+  client.auth.onAuthStateChange((event, session) => {
+
+    const user = session?.user;
+
+    form.hidden = Boolean(user);
+    logoutButton.hidden = !user;
+
+    if (user) {
+
+      const name =
+        user.user_metadata?.first_name || "";
+
+      const role =
+        user.app_metadata?.parking_role === "admin"
+        ? "แอดมิน"
+        : "ลูกค้า";
+
+      message.textContent =
+        `ยินดีต้อนรับ ${name} · ${role} · ${user.email}`;
+
+    } else if (event === "SIGNED_OUT") {
+
+      message.textContent = "ออกจากระบบแล้ว";
+
+    }
+
+  });
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (registerMode) {
+
+      if (!checkPassword()) {
+        message.textContent =
+          "รหัสผ่านยังไม่ครบตามเงื่อนไข";
+        return;
+      }
+
+      if (passwordInput.value !== confirmPassword.value) {
+        message.textContent =
+          "รหัสผ่านทั้งสองช่องไม่ตรงกัน";
+        return;
+      }
+
+      if (!/^0[689][0-9]{8}$/.test(phone.value.trim())) {
+        message.textContent =
+          "กรุณากรอกเบอร์มือถือให้ถูกต้อง";
+        return;
+      }
+
+      if ([firstName, lastName, plate, province]
+          .some(field => !field.value.trim())) {
+        message.textContent =
+          "กรุณากรอกข้อมูลให้ครบถ้วน";
+        return;
+      }
+
+    }
+
+    loginButton.disabled = true;
+    signupButton.disabled = true;
+
+    message.textContent = "กำลังดำเนินการ...";
+
+    try {
+
+      let result;
+
+      if (registerMode) {
+
+        result = await client.auth.signUp({
+
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+
+          options: {
+            data: {
+              first_name: firstName.value.trim(),
+              last_name: lastName.value.trim(),
+              phone: phone.value.trim(),
+              license_plate: plate.value.trim(),
+              province: province.value.trim()
+            }
+          }
+
+        });
+
+      } else {
+
+        result = await client.auth.signInWithPassword({
+
+          email: emailInput.value.trim(),
+          password: passwordInput.value
+
+        });
+
+      }
+
+      if (result.error) {
+
+        message.textContent = result.error.message;
+
+      } else if (registerMode && !result.data.session) {
+
+        switchMode();
+
+        message.textContent =
+          "สมัครสมาชิกสำเร็จ กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี";
+
+      }
+
+      if (!result.error) {
+        passwordInput.value = "";
+        confirmPassword.value = "";
+        checkPassword();
+      }
+
+    } catch {
+
+      message.textContent =
+        "เกิดข้อผิดพลาดในการเชื่อมต่อ";
+
+    } finally {
+
+      loginButton.disabled = false;
+      signupButton.disabled = false;
+
+    }
+
+  });
+
+  logoutButton.addEventListener("click", async () => {
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      message.textContent = error.message;
+    }
+
+  });
+
+}
+
+  </script>
+</body>
+</html>

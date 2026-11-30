@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>WangMai Rewards</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="points-header">
+
+        <a href="points.html">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <h2>สิทธิพิเศษ</h2>
+
+    </header>
+
+    <main class="rewards-page">
+
+        <div class="points-card">
+
+            <h2>WangMai Rewards</h2>
+
+            <i class="fa-solid fa-gift points-icon"></i>
+
+            <p>คะแนนที่สามารถใช้ได้</p>
+
+            <h1 id="reward-balance">--</h1>
+
+            <span>แต้ม</span>
+
+        </div>
+
+        <h3>แลกสิทธิพิเศษ</h3>
+
+        <div id="reward-list">
+
+            <div class="reward-card">
+
+                <div class="reward-price">
+                    ฿10
+                </div>
+
+                <div class="reward-info">
+
+                    <h3>ส่วนลดค่าจอดรถ 10 บาท</h3>
+
+                    <p>ใช้ 100 แต้ม</p>
+
+                    <button class="redeem-button"
+                            data-discount="10"
+                            disabled>
+                        แลกสิทธิพิเศษ
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="reward-card">
+
+                <div class="reward-price">
+                    ฿30
+                </div>
+
+                <div class="reward-info">
+
+                    <h3>ส่วนลดค่าจอดรถ 30 บาท</h3>
+
+                    <p>ใช้ 300 แต้ม</p>
+
+                    <button class="redeem-button"
+                            data-discount="30"
+                            disabled>
+                        แลกสิทธิพิเศษ
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="reward-card">
+
+                <div class="reward-price">
+                    ฿50
+                </div>
+
+                <div class="reward-info">
+
+                    <h3>ส่วนลดค่าจอดรถ 50 บาท</h3>
+
+                    <p>ใช้ 500 แต้ม</p>
+
+                    <button class="redeem-button"
+                            data-discount="50"
+                            disabled>
+                        แลกสิทธิพิเศษ
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <h3>คูปองของฉัน</h3>
+
+        <div id="my-coupons">
+            กำลังโหลดคูปอง...
+        </div>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+
+
+const client = window.supabase.createClient(
+    projectUrl,
+    publishableKey
+);
+
+const balanceElement =
+    document.getElementById("reward-balance");
+
+const couponElement =
+    document.getElementById("my-coupons");
+
+const buttons =
+    document.querySelectorAll(".redeem-button");
+
+let isRedeeming = false;
+let currentBalance = null;
+
+function updateButtons() {
+
+    buttons.forEach(button => {
+
+        const discount =
+            Number(button.dataset.discount);
+
+        const required = discount * 10;
+
+        button.disabled =
+            isRedeeming ||
+            currentBalance === null ||
+            currentBalance < required;
+
+        button.textContent = isRedeeming
+            ? "กำลังดำเนินการ..."
+            : currentBalance === null
+            ? "ไม่สามารถแลกได้"
+            : currentBalance >= required
+            ? "แลกสิทธิพิเศษ"
+            : `ขาดอีก ${required - currentBalance} แต้ม`;
+
+    });
+
+}
+
+async function loadRewards() {
+
+    currentBalance = null;
+    balanceElement.textContent = "--";
+    updateButtons();
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+            couponElement.textContent =
+                "กรุณาเข้าสู่ระบบ";
+            return;
+        }
+
+        const { data: transactions, error: pointError } =
+            await client
+                .from("point_transactions")
+                .select("points")
+                .eq("user_id", user.id);
+
+        if (pointError) throw pointError;
+
+        currentBalance = transactions.reduce(
+            (sum, item) => sum + item.points, 0
+        );
+
+        balanceElement.textContent =
+            currentBalance.toLocaleString("th-TH");
+
+        const { data: coupons, error: couponError } =
+            await client
+                .from("reward_coupons")
+                .select("*")
+                .eq("user_id", user.id)
+                .order("created_at", {
+                    ascending: false
+                });
+
+        if (couponError) throw couponError;
+
+        couponElement.replaceChildren();
+
+        if (coupons.length === 0) {
+            couponElement.textContent =
+                "คุณยังไม่มีคูปองส่วนลด";
+        }
+
+        coupons.forEach(coupon => {
+
+            const card = document.createElement("div");
+            card.className = "my-coupon-card";
+
+            const title = document.createElement("h4");
+
+            title.textContent =
+                `ส่วนลด ${coupon.discount_amount} บาท`;
+
+            const code = document.createElement("span");
+            code.className = "coupon-code";
+            code.textContent = coupon.coupon_code;
+
+            const expiry = document.createElement("p");
+            expiry.className = "coupon-expiry";
+
+            expiry.textContent =
+                "หมดอายุ: " +
+                new Date(coupon.expires_at)
+                    .toLocaleDateString("th-TH", {
+                        timeZone: "Asia/Bangkok"
+                    });
+
+            const status = document.createElement("p");
+
+            status.textContent =
+                coupon.status === "used"
+                ? "สถานะ: ใช้แล้ว"
+                : coupon.status === "expired" ||
+                  new Date(coupon.expires_at) <= new Date()
+                ? "สถานะ: หมดอายุ"
+                : "สถานะ: ยังไม่ได้ใช้";
+
+            card.append(title, code, expiry, status);
+
+            couponElement.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        currentBalance = null;
+        balanceElement.textContent = "--";
+
+        couponElement.textContent =
+            "โหลดข้อมูลไม่สำเร็จ";
+
+    } finally {
+
+        updateButtons();
+
+    }
+
+}
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+        if (isRedeeming) return;
+
+        const discount =
+            Number(button.dataset.discount);
+
+        const required = discount * 10;
+
+        if (
+            currentBalance === null ||
+            currentBalance < required
+        ) return;
+
+        const confirmed = confirm(
+            `ใช้ ${required} แต้ม แลกส่วนลด ${discount} บาท?`
+        );
+
+        if (!confirmed) return;
+
+        isRedeeming = true;
+        updateButtons();
+
+        try {
+
+            const { data, error } =
+                await client.rpc("redeem_reward", {
+                    p_discount: discount
+                });
+
+            if (error) throw error;
+
+            alert(
+                "แลกคูปองสำเร็จ!\nรหัส: " + data
+            );
+
+        } catch (error) {
+
+            console.error(error);
+            alert(error.message || "แลกคูปองไม่สำเร็จ");
+
+        } finally {
+
+            await loadRewards();
+
+            isRedeeming = false;
+            updateButtons();
+
+        }
+
+    });
+
+});
+
+loadRewards();
+
+</script>
+</body>
+</html>

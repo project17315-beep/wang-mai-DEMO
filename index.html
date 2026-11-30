@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wang mai</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+
+    <div class="brand">
+<img src="wangmai-logo.png" class="logo" alt="WangMai">
+
+        <div class="brand-text">
+            <h1>Wang<span>Mai</span></h1>
+            <p>จองที่จอด...ง่ายกว่าเดิม</p>
+        </div>
+    </div>
+
+    <a class="profile" href="signup.html">👤</a>
+
+</header>
+
+<section id="home">
+  <div class="home-hero">
+
+    <h2>เดินทางสะดวก<br>ครบจบใน WangMai</h2>
+
+    <p>ไปถึงก็จอด ไม่ต้องรอ ไม่ต้องวน</p>
+
+    <a href="#parking" class="hero-button">
+        ค้นหาที่จอดรถ
+    </a>
+
+</div>
+<div class="search-box">
+
+    <input type="text"
+        id="search-input"
+        placeholder="ค้นหาสถานที่ที่ต้องการเดินทาง">
+
+    <button class="gps-button"
+        id="search-button"
+        type="button"
+        aria-label="ค้นหาสถานที่">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </button>
+
+</div>
+<div class="map-card">
+
+    <div class="map-label">
+        <span class="online-dot"></span>
+        ที่จอดรถใกล้คุณ
+    </div>
+
+    <div id="parking-map"></div>
+    <button id="my-location" type="button"
+        aria-label="ตำแหน่งของฉัน">
+    <i class="fa-solid fa-location-crosshairs"></i>
+</button>
+
+</div>
+<h2 class="section-title">บริการหลัก</h2>
+
+<div class="home-grid">
+
+    <a class="home-card home-card-primary" href="#parking">
+       <span class="menu-icon">
+    <i class="fa-solid fa-square-parking"></i>
+</span>
+        <strong>จองที่จอดรถ</strong>
+    </a>
+
+    <a class="home-card" href="#parking">
+        <span class="menu-icon">
+          <i class="fa-solid fa-car"></i>
+        </span>
+        <strong>ตรวจสอบที่ว่าง</strong>
+    </a>
+
+    <button class="home-card" type="button" id="navigate-parking">
+        <span class="menu-icon">
+          <i class="fa-solid fa-location-arrow"></i></span>
+        <strong>นำทางไปจอด</strong>
+    </button>
+
+<button class="home-card" type="button"
+    onclick="window.location.href='wallet.html'">
+
+    <span class="menu-icon">
+        <i class="fa-solid fa-wallet"></i>
+    </span>
+
+    <strong>กระเป๋าเงิน</strong>
+
+</button><button class="home-card" type="button"
+    onclick="window.location.href='points.html'">
+
+    <span class="menu-icon">
+        <i class="fa-solid fa-star"></i>
+    </span>
+
+    <strong>คะแนนสะสม</strong>
+
+</button>
+
+    <button class="home-card" type="button"
+    onclick="window.location.href='rewards.html'">
+
+    <span class="menu-icon">
+        <i class="fa-solid fa-gift"></i>
+    </span>
+
+    <strong>สิทธิพิเศษ</strong>
+
+</button>
+
+    <button class="home-card" type="button" disabled>
+        <span class="menu-icon">
+          <i class="fa-solid fa-location-dot"></i></span>
+        <strong>ค้นหารถของฉัน</strong>
+    </button>
+
+    <button class="home-card" type="button" disabled>
+        <span class="menu-icon">
+          <i class="fa-solid fa-chart-column"></i>
+        </span>
+        <strong>เปรียบเทียบราคา</strong>
+    </button>
+
+    <button class="home-card" type="button" disabled>
+       <span class="menu-icon">
+        <i class="fa-solid fa-store"></i>
+      </span>
+        <strong>สมัครพาร์ทเนอร์</strong>
+    </button>
+
+</div>
+</section>
+
+<section id="parking">
+  <h3>ลานจอดตัวอย่างใกล้อาคาร 36</h3>
+  <p>เดินถึงอาคารประมาณ 3 นาที (ข้อมูลจำลอง)</p>
+  <p id="parking-summary">ว่าง 1 จาก 2 ช่อง</p>
+  <form id="slot-form" hidden>
+  <h3 id="slot-form-title"></h3>
+
+  <p>
+    <label for="arrival-time">เวลาที่จะมาถึง</label><br>
+    <input id="arrival-time" type="time" required>
+  </p>
+
+  <p>
+    <label for="license-plate">ทะเบียนรถ</label><br>
+    <input id="license-plate" type="text" placeholder="เช่น กข 1234" required>
+  </p>
+
+  <button id="book-a1" type="submit">ยืนยันการจอง</button>
+</form>
+
+<div class="parking-grid"></div>
+
+<div class="parking-road">
+  ทางเข้า → ┄ ┄ ┄ → ทางออก
+</div>
+
+</section>
+
+<section id="bookings" hidden>
+
+  <div class="booking-page">
+
+    <div class="booking-heading">
+      <h2>การจองของฉัน</h2>
+      <div class="booking-tabs">
+    <button type="button" id="tab-active" class="active">
+        กำลังดำเนินการ
+    </button>
+
+    <button type="button" id="tab-completed">
+        สำเร็จแล้ว
+    </button>
+</div>
+      <p>ตรวจสอบและจัดการรายการจองของคุณ</p>
+    </div>
+
+    <div class="booking-banner">
+
+      <div class="booking-banner-icon">
+        <i class="fa-solid fa-clipboard-list"></i>
+      </div>
+
+      <div>
+      <p id="booking-count-label">รายการจองที่กำลังใช้งาน</p>
+        <h2 id="booking-count">0 รายการ</h2>
+        <small>เดินทางสะดวก มั่นใจกับ WangMai</small>
+      </div>
+
+    </div>
+
+<div id="active-panel">
+    <h3 class="booking-list-title">รายการจองปัจจุบัน</h3>
+    <div id="booking-list"></div>
+    <div class="booking-empty">
+    <i class="fa-solid fa-calendar-check"></i>
+    <h3>ยังไม่มีรายการจอง</h3>
+    <p>ค้นหาที่จอดรถและเริ่มจองได้เลย</p>
+    <a href="#parking">ค้นหาที่จอดรถ</a>
+</div>
+</div>
+
+<div id="completed-panel" hidden>
+    <h3 class="booking-list-title">ประวัติการจอดรถ</h3>
+    <div id="booking-history"></div>
+</div>
+
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/
+@supabase/supabase-js@2"></script>
+ <script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+async function testConnection() {
+  const { data, error } = await client
+    .from("parking_slots")
+    .select("*");
+
+  if (error) {
+    console.error("เชื่อมต่อไม่สำเร็จ", error);
+  } else {
+    console.log("เชื่อมต่อสำเร็จ");
+    console.table(data);
+  }
+}
+
+let parkingSlots = [];
+
+async function loadParkingSlots() {
+  const { data, error } = await client
+    .from("parking_slots")
+    .select("id, zone, status")
+    .order("id");
+
+  if (error) {
+    console.error("โหลดข้อมูลไม่สำเร็จ", error);
+    document.getElementById("parking-summary")
+      .textContent = "ไม่สามารถโหลดข้อมูลได้";
+    return;
+  }
+
+  parkingSlots = data;
+  renderSlots();
+  const availableCount = parkingSlots.filter(
+  slot => slot.status === "available"
+).length;
+
+const totalCount = parkingSlots.length;
+
+window.parkingAvailability = `ว่าง ${availableCount} / ${totalCount} ช่อง`;
+document.querySelectorAll(".map-availability").forEach(el => {
+    el.textContent = window.parkingAvailability;
+});
+}
+  const parkingGrid = document.querySelector(".parking-grid");
+  const parkingSummary = document.getElementById("parking-summary");
+  const slotForm = document.getElementById("slot-form");
+  const formTitle = document.getElementById("slot-form-title");
+  const arrivalTime = document.getElementById("arrival-time");
+  const licensePlate = document.getElementById("license-plate");
+  let selectedSlot = null;
+
+  function bookingKey(slot) {
+    return `wang-mai-${slot.id.toLowerCase()}`;
+  }
+
+  function getStatus(slot) {
+    if (localStorage.getItem(bookingKey(slot)) === "booked") {
+      return "booked";
+    }
+    return slot.status;
+  }
+
+  function renderSlots() {
+    parkingGrid.replaceChildren();
+    let availableCount = 0;
+
+    for (const slot of parkingSlots) {
+      const state = getStatus(slot);
+      const card = document.createElement("section");
+      card.className = `parking-card ${state}`;
+
+      const title = document.createElement("h3");
+      title.textContent = `ช่องจอด ${slot.id}`;
+
+      const status = document.createElement("p");
+      const labels = { available: "ว่าง", occupied: "ไม่ว่าง", booked: "จองแล้ว" };
+      status.textContent = `สถานะ: ${labels[state]}`;
+     const icon = document.createElement("div");
+icon.className = "parking-icon";
+
+if (state === "available") {
+  icon.textContent = "🅿️";
+} else if (state === "booked") {
+  icon.textContent = "🔒";
+} else {
+  icon.textContent = "🚘";
+}
+
+card.append(title, icon, status);
+
+      if (state === "available") {
+        availableCount++;
+        const bookButton = document.createElement("button");
+        bookButton.type = "button";
+        bookButton.textContent = `จองช่อง ${slot.id}`;
+        bookButton.addEventListener("click", () => {
+          selectedSlot = slot;
+          formTitle.textContent = `จองช่อง ${slot.id}`;
+          slotForm.hidden = false;
+          arrivalTime.focus();
+        });
+        card.append(bookButton);
+      }
+
+if (state === "booked") {
+  const bookedButton = document.createElement("button");
+
+  bookedButton.type = "button";
+  bookedButton.textContent = "ไม่สามารถจองได้";
+  bookedButton.disabled = true;
+
+  bookedButton.style.background = "#d1d5db";
+  bookedButton.style.color = "#6b7280";
+  bookedButton.style.cursor = "not-allowed";
+  bookedButton.style.width = "100%";
+
+  card.append(bookedButton);
+}
+      parkingGrid.append(card);
+    }
+
+    parkingSummary.textContent =
+      `ว่าง ${availableCount} จาก ${parkingSlots.length} ช่อง`;
+  }
+
+  slotForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!selectedSlot) return;
+
+  const plate = licensePlate.value.trim();
+
+  if (!plate || !arrivalTime.value) {
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  const { data: { user }, error: authError } =
+    await client.auth.getUser();
+
+  if (authError || !user) {
+    alert("กรุณาเข้าสู่ระบบก่อนจอง");
+    location.href = "signup.html";
+    return;
+  }
+
+  const arrival = new Date();
+  const [hour, minute] = arrivalTime.value.split(":");
+
+  arrival.setHours(Number(hour), Number(minute), 0, 0);
+
+  if (arrival <= new Date()) {
+    alert("กรุณาเลือกเวลาในอนาคต");
+    return;
+  }
+
+  if (!confirm(`ยืนยันการจองช่อง ${selectedSlot.id} หรือไม่?`)) {
+    return;
+  }
+
+  const button = slotForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  try {
+    const { data, error } = await client.rpc("book_parking", {
+      p_slot_id: selectedSlot.id,
+      p_license_plate: plate,
+      p_arrival_time: arrival.toISOString()
+    });
+
+    if (error) throw error;
+
+    alert("จองที่จอดรถสำเร็จ");
+
+    slotForm.reset();
+    slotForm.hidden = true;
+    selectedSlot = null;
+
+    await loadParkingSlots();
+
+  } catch (error) {
+    console.error(error);
+    alert("จองไม่สำเร็จ: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+  renderSlots();
+async function renderBookings() {
+
+  const bookingList =
+    document.getElementById("booking-list");
+
+  bookingList.textContent = "กำลังโหลดข้อมูล...";
+
+  const { data: { user }, error: authError } =
+    await client.auth.getUser();
+
+  if (authError || !user) {
+    bookingList.textContent =
+      "กรุณาเข้าสู่ระบบก่อนดูรายการจอง";
+    return;
+  }
+
+const { data, error } = await client
+  .from("bookings")
+ .select(`
+    id,
+    slot_id,
+    license_plate,
+    arrival_time,
+    checked_in_at,
+    checked_out_at,
+    status,
+    hourly_rate,
+    parking_minutes,
+    parking_fee,
+    discount_amount,
+    total_amount,
+    payment_status
+`)
+  .eq("user_id", user.id)
+  .in("status", ["booked", "completed"])
+  .order("arrival_time", { ascending: true });
+  if (error) {
+    bookingList.textContent = "โหลดข้อมูลไม่สำเร็จ";
+    console.error(error);
+    return;
+  }
+
+  const { data: reviews, error: reviewError } = await client
+    .from("reviews")
+    .select("booking_id, rating, comment")
+    .eq("user_id", user.id);
+
+if (reviewError) {
+    console.error("โหลดรีวิวไม่สำเร็จ", reviewError);
+}
+
+const reviewMap = new Map(
+    (reviews || []).map(review => [
+        review.booking_id,
+        review
+    ])
+);
+  bookingList.replaceChildren();
+  const bookingHistory = document.getElementById("booking-history");
+  bookingHistory.replaceChildren();
+const completedBookings = data.filter(booking =>
+    (booking.status === "completed" || booking.checked_out_at) &&
+    (
+        booking.payment_status === "paid" ||
+        booking.parking_fee == null
+    )
+);
+
+const activeBookings = data.filter(booking =>
+    !completedBookings.includes(booking)
+);
+
+document.getElementById("booking-count").dataset.active =
+    activeBookings.length;
+
+document.getElementById("booking-count").dataset.completed =
+    completedBookings.length;
+
+switchBookingTab(
+    document.getElementById("tab-active")
+        .classList.contains("active")
+        ? "active"
+        : "completed"
+);
+
+if (data.length === 0) {
+    return;
+}
+  for (const booking of data) {
+
+    const card = document.createElement("div");
+    card.className = "booking-card";
+
+    const title = document.createElement("h2");
+    title.textContent = `ช่องจอด ${booking.slot_id}`;
+    title.className = "booking-card-title";
+    if (booking.status === "completed" || booking.checked_out_at) {
+    title.dataset.status = "เสร็จสิ้น";
+    title.classList.add("completed");
+
+} else if (booking.checked_in_at) {
+    title.dataset.status = "กำลังจอดรถ";
+    title.classList.add("parking");
+
+} else {
+    title.dataset.status = "รอเช็กอิน";
+    title.classList.add("waiting");
+}
+
+    const details = document.createElement("p");
+    details.textContent =
+      `ทะเบียนรถ: ${booking.license_plate}`;
+
+    const time = document.createElement("p");
+    time.textContent = "เวลามาถึง: " +
+      new Date(booking.arrival_time)
+        .toLocaleString("th-TH");
+
+        const timer = document.createElement("p");
+timer.className = "parking-timer";
+
+if (booking.checked_in_at) {
+  const startTime = new Date(booking.checked_in_at).getTime();
+
+  function updateTimer() {
+const endTime = booking.checked_out_at
+  ? new Date(booking.checked_out_at).getTime()
+  : Date.now();
+
+const elapsed = Math.max(0,
+  Math.floor((endTime - startTime) / 1000)
+);
+    const hours = Math.floor(elapsed / 3600);
+    const minutes = Math.floor((elapsed % 3600) / 60);
+    const seconds = elapsed % 60;
+
+    timer.textContent = "เวลาจอดรถ: " +
+      String(hours).padStart(2, "0") + ":" +
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }
+
+  updateTimer();
+
+if (!booking.checked_out_at && booking.status !== "completed") {
+  const timerId = setInterval(() => {
+    if (!timer.isConnected) {
+      clearInterval(timerId);
+      return;
+    }
+
+    updateTimer();
+  }, 1000);
+}
+} else {
+  timer.textContent = "ยังไม่ได้เช็กอิน";
+}
+const unlock = document.createElement("button");
+
+const isCompleted =
+  booking.status === "completed" ||
+  !!booking.checked_out_at;
+
+unlock.textContent = isCompleted
+  ? "เช็กเอาต์แล้ว"
+  : booking.checked_in_at
+    ? "เช็กเอาต์"
+    : "รอเช็กอิน";
+unlock.disabled =
+  isCompleted || !booking.checked_in_at;
+unlock.className = "unlock-button";
+unlock.addEventListener("click", async () => {
+
+    if (!confirm("ยืนยันการเช็กเอาต์?")) return;
+
+    unlock.disabled = true;
+
+    try {
+
+        const { data, error } = await client.rpc(
+            "checkout_parking", {
+                p_booking_id: booking.id
+            }
+        );
+
+        if (error) throw error;
+
+        alert("เช็กเอาต์สำเร็จ");
+
+        await renderBookings();
+
+    } catch (error) {
+
+        alert("เช็กเอาต์ไม่สำเร็จ: " + error.message);
+
+        unlock.disabled = false;
+
+    }
+
+});
+    const cancel = document.createElement("button");
+    cancel.textContent = "ยกเลิกการจอง";
+    cancel.className = "cancel-button";
+    cancel.hidden =
+  isCompleted || !!booking.checked_in_at;
+
+cancel.disabled =
+  isCompleted || !!booking.checked_in_at;
+
+    cancel.addEventListener("click", async () => {
+
+      if (!confirm("ยืนยันการยกเลิกการจอง?")) return;
+
+      cancel.disabled = true;
+
+      try {
+        const { error } = await client.rpc(
+          "cancel_parking", {
+            p_booking_id: booking.id
+          }
+        );
+
+        if (error) throw error;
+
+        alert("ยกเลิกการจองสำเร็จ");
+
+        await loadParkingSlots();
+        await renderBookings();
+
+      } catch (error) {
+  console.error("Cancel Error:", error);
+  alert("ยกเลิกไม่สำเร็จ: " + error.message);
+} finally {
+        cancel.disabled = false;
+      }
+    });
+
+    card.append(title, details, time, timer, unlock, cancel);
+    // แสดงค่าจอดรถและปุ่มชำระเงิน
+
+if (
+    booking.status === "completed" &&
+    booking.total_amount != null
+) {
+
+    const paymentBox = document.createElement("div");
+    paymentBox.className = "booking-payment-box";
+
+    const paymentAmount = document.createElement("div");
+    paymentAmount.className = "booking-payment-amount";
+
+    paymentAmount.textContent =
+        "ค่าจอดรถ ฿" +
+        Number(booking.total_amount).toFixed(2);
+    const paymentStatus = document.createElement("div");
+    paymentStatus.className = "booking-payment-status";
+    paymentBox.append(paymentAmount, paymentStatus);
+    if (booking.payment_status === "paid") {
+        paymentStatus.textContent = "✓ ชำระเงินแล้ว";
+        paymentStatus.style.color = "#16a34a";
+    } else if (booking.payment_status === "pending") {
+        paymentStatus.textContent = "รอชำระเงิน";
+        paymentStatus.style.color = "#d97706";
+        const payButton = document.createElement("button");
+        payButton.type = "button";
+        payButton.className = "booking-pay-button";
+        payButton.innerHTML =
+            '<i class="fa-solid fa-wallet"></i> ชำระเงิน ฿' +
+            Number(booking.total_amount).toFixed(2);
+        payButton.addEventListener("click", () => {
+            window.location.href =
+                "payment.html?booking_id=" +
+                encodeURIComponent(booking.id);
+        });
+        paymentBox.append(payButton);
+    } else {
+        paymentStatus.textContent = "ไม่สามารถชำระเงินได้";
+
+    }
+    card.append(paymentBox);
+}
+if (booking.status === "completed" || booking.checked_out_at) {
+
+    const existingReview = reviewMap.get(booking.id);
+
+    if (existingReview) {
+
+        const reviewBox = document.createElement("div");
+        reviewBox.className = "saved-review";
+
+        const reviewTitle = document.createElement("h4");
+        reviewTitle.textContent = "รีวิวของคุณ";
+
+        const stars = document.createElement("div");
+        stars.className = "saved-stars";
+
+        stars.textContent =
+            "★".repeat(existingReview.rating) +
+            "☆".repeat(5 - existingReview.rating);
+
+        const score = document.createElement("p");
+        score.textContent = existingReview.rating + " / 5 ดาว";
+
+        const comment = document.createElement("p");
+        comment.textContent = existingReview.comment || "";
+
+        const status = document.createElement("div");
+        status.className = "review-success";
+        status.textContent = "✓ รีวิวเรียบร้อยแล้ว";
+
+        reviewBox.append(reviewTitle, stars, score, comment, status);
+
+        card.append(reviewBox);
+
+    } else if (reviewError) {
+
+        const message = document.createElement("p");
+        message.textContent = "ไม่สามารถโหลดข้อมูลรีวิวได้";
+        card.append(message);
+
+   } else if (
+    booking.status === "completed" &&
+    booking.checked_out_at &&
+    booking.payment_status === "paid"
+) {
+
+        const reviewButton = document.createElement("button");
+
+        reviewButton.textContent = "★ ให้ดาวและเขียนรีวิว";
+        reviewButton.className = "review-button";
+
+        reviewButton.addEventListener("click", () => {
+
+            const modal = document.getElementById("review-modal");
+
+            modal.dataset.bookingId = booking.id;
+
+            document.getElementById("review-slot").textContent =
+                "ช่องจอด " + booking.slot_id;
+
+            modal.showModal();
+
+        });
+
+        card.append(reviewButton);
+
+    }
+
+   if (
+    booking.payment_status === "paid" ||
+    booking.parking_fee == null
+) {
+   const historyItem = document.createElement("details");
+historyItem.className = "history-item";
+
+const summary = document.createElement("summary");
+
+const slotName = document.createElement("strong");
+slotName.textContent = "ช่องจอด " + booking.slot_id;
+
+const date = document.createElement("small");
+date.textContent = new Date(
+    booking.checked_out_at || booking.arrival_time
+).toLocaleDateString("th-TH");
+
+const price = document.createElement("span");
+price.textContent = booking.total_amount == null
+    ? "เสร็จสิ้น"
+    : "฿" + Number(booking.total_amount).toFixed(2);
+
+summary.append(slotName, date, price);
+
+historyItem.append(summary, card);
+
+bookingHistory.prepend(historyItem);
+} else {
+    bookingList.append(card);
+}
+
+} else {
+
+    bookingList.append(card);
+
+}
+}
+}
+function switchBookingTab(tab) {
+    const isActive = tab === "active";
+
+    document.getElementById("active-panel").hidden = !isActive;
+    document.getElementById("completed-panel").hidden = isActive;
+
+    document.getElementById("tab-active")
+        .classList.toggle("active", isActive);
+
+    document.getElementById("tab-completed")
+        .classList.toggle("active", !isActive);
+
+    const count = document.getElementById("booking-count");
+
+    count.textContent =
+        (count.dataset[tab] || 0) + " รายการ";
+
+    document.getElementById("booking-count-label").textContent =
+        isActive
+            ? "รายการจองที่กำลังใช้งาน"
+            : "รายการจองที่สำเร็จแล้ว";
+}
+document.getElementById("tab-active")
+    .addEventListener("click", function () {
+        switchBookingTab("active");
+    });
+
+document.getElementById("tab-completed")
+    .addEventListener("click", function () {
+        switchBookingTab("completed");
+    });
+function showView() {
+
+  const page = location.hash || "#home";
+
+  const currentPage =
+    ["#home", "#parking", "#bookings"].includes(page)
+      ? page
+      : "#home";
+
+  document.getElementById("home").hidden =
+    currentPage !== "#home";
+
+  document.getElementById("parking").hidden =
+    currentPage !== "#parking";
+
+  document.getElementById("bookings").hidden =
+    currentPage !== "#bookings";
+
+  if (currentPage === "#bookings") {
+    renderBookings();
+  }
+
+  document.querySelectorAll(".bottom-nav a")
+    .forEach(function (link) {
+
+      if (link.getAttribute("href") === currentPage) {
+
+        link.setAttribute("aria-current", "page");
+
+      } else {
+
+        link.removeAttribute("aria-current");
+
+      }
+
+    });
+
+}
+  window.addEventListener("hashchange", showView);
+showView();
+loadParkingSlots();
+client
+  .channel("parking-realtime")
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "parking_slots"
+    },
+    () => {
+      loadParkingSlots();
+    }
+  )
+  .subscribe((status) => {
+    console.log("Realtime:", status);
+  });
+</script>
+
+<nav class="bottom-nav" aria-label="เมนูหลัก">
+
+    <a href="#home">
+        <i class="fa-solid fa-house"></i>
+        หน้าหลัก
+    </a>
+
+    <a href="#home" id="nav-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        ค้นหา
+    </a>
+
+<a href="scan.html" class="nav-center">
+    <span class="center-icon">
+        <i class="fa-solid fa-qrcode"></i>
+    </span>
+    สแกน
+</a>
+    <a href="#bookings">
+        <i class="fa-solid fa-clipboard-list"></i>
+        การจอง
+    </a>
+
+    <a href="signup.html">
+        <i class="fa-solid fa-ellipsis"></i>
+        เพิ่มเติม
+    </a>
+
+</nav>
+
+<script>
+    const parkingMap = L.map("parking-map", {
+        zoomControl: false
+    }).setView([14.9799, 102.0977], 14);
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(parkingMap);
+
+    L.control.zoom({
+        position: "bottomright"
+    }).addTo(parkingMap);
+    // สร้างไอคอนที่จอดรถ
+const parkingIcon = L.divIcon({
+    className: "parking-marker",
+  html: '<div class="parking-pin"><span>P</span></div>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 40],
+    popupAnchor: [0, -40]
+});
+
+// พิกัดทดสอบลานจอดรถ
+const parkingLocation = [14.9799, 102.0977];
+
+// เพิ่มหมุดลงบนแผนที่
+const parkingMarker = L.marker(parkingLocation, {
+    icon: parkingIcon
+}).addTo(parkingMap)
+.bindPopup(`
+    <b>ลานจอดรถ อาคาร 36</b><br>
+    มทร.อีสาน นครราชสีมา<br><br>
+    <a href="#parking">ดูช่องจอดรถ</a>
+`);
+
+// ตรวจจับตำแหน่งผู้ใช้งาน GPS
+
+parkingMap.locate({
+    setView: true,
+    maxZoom: 16,
+    enableHighAccuracy: true
+});
+
+let userMarker = null;
+let userCircle = null;
+
+parkingMap.on("locationfound", function(e) {
+const distance = parkingMap.distance(
+    e.latlng,
+    parkingLocation
+);
+
+const distanceKm = (distance / 1000).toFixed(2);
+
+parkingMarker.setPopupContent(`
+    <b>ลานจอดรถ อาคาร 36</b><br>
+    มทร.อีสาน นครราชสีมา<br><br>
+<span class="map-availability"
+      style="color:#16a34a;font-weight:bold;">
+  ${window.parkingAvailability || "กำลังโหลดข้อมูล..."}
+</span><br><br>
+    <span style="color:#10449c;font-weight:bold;">
+        ห่างจากคุณ ${distanceKm} กิโลเมตร
+    </span><br><br>
+
+    <a href="#parking">ดูช่องจอดรถ</a>
+
+<br><br>
+
+<a href="https://www.google.com/maps/dir/?api=1&origin=${e.latlng.lat},${e.latlng.lng}&destination=${parkingLocation[0]},${parkingLocation[1]}&travelmode=driving"   target="_blank"
+   rel="noopener noreferrer"
+   style="display:block;background:#10449c;color:white;padding:10px;border-radius:8px;text-align:center;text-decoration:none;">
+   <i class="fa-solid fa-location-arrow"></i>
+   นำทางไปลานจอดรถ
+</a>
+`);
+    if (userMarker) {
+        parkingMap.removeLayer(userMarker);
+    }
+
+    if (userCircle) {
+        parkingMap.removeLayer(userCircle);
+    }
+
+    userMarker = L.circleMarker(e.latlng, {
+        radius: 9,
+        color: "white",
+        weight: 3,
+        fillColor: "#4285f4",
+        fillOpacity: 1
+    }).addTo(parkingMap)
+      .bindPopup("ตำแหน่งของคุณ");
+
+    userCircle = L.circle(e.latlng, {
+        radius: e.accuracy,
+        color: "#4285f4",
+        weight: 1,
+        fillOpacity: 0.12
+    }).addTo(parkingMap);
+
+});
+parkingMap.on("locationerror", function(e) {
+    console.log("GPS Error:", e.message);
+});
+// ปุ่มกลับไปยังตำแหน่งของฉัน
+
+document.getElementById("my-location")
+    .addEventListener("click", function() {
+
+    parkingMap.locate({
+        setView: true,
+        maxZoom: 17,
+        enableHighAccuracy: true
+    });
+
+});
+// ระบบค้นหาสถานที่ WangMai
+
+let searchMarker = null;
+
+async function searchPlace() {
+
+    const keyword = document
+        .getElementById("search-input")
+        .value.trim();
+
+    if (!keyword) {
+        alert("กรุณากรอกชื่อสถานที่");
+        return;
+    }
+
+    const button = document.getElementById("search-button");
+    button.disabled = true;
+
+    try {
+
+        const url =
+            "https://nominatim.openstreetmap.org/search"
+            + "?format=json&limit=1&countrycodes=th"
+            + "&q=" + encodeURIComponent(keyword);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Search failed");
+        }
+
+        const data = await response.json();
+
+        if (data.length === 0) {
+            alert("ไม่พบสถานที่ที่ค้นหา");
+            return;
+        }
+
+        const lat = Number(data[0].lat);
+        const lon = Number(data[0].lon);
+
+        if (searchMarker) {
+            parkingMap.removeLayer(searchMarker);
+        }
+
+        const popup = document.createElement("div");
+        popup.textContent = data[0].display_name;
+
+        searchMarker = L.marker([lat, lon])
+            .addTo(parkingMap)
+            .bindPopup(popup);
+
+        parkingMap.flyTo([lat, lon], 16);
+
+        searchMarker.openPopup();
+
+    } catch (error) {
+
+        alert("ไม่สามารถค้นหาสถานที่ได้");
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+document.getElementById("search-button")
+    .addEventListener("click", searchPlace);
+
+document.getElementById("search-input")
+    .addEventListener("keydown", function(e) {
+
+        if (e.key === "Enter") {
+            e.preventDefault();
+            searchPlace();
+        }
+
+    });
+    // เชื่อมเมนูค้นหาด้านล่าง
+
+document.getElementById("nav-search")
+    .addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        window.location.hash = "#home";
+        showView();
+
+        setTimeout(function() {
+
+            const input = document
+                .getElementById("search-input");
+
+            input.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            input.focus({ preventScroll: true });
+
+            parkingMap.invalidateSize();
+
+        }, 150);
+
+    });
+    document.getElementById("navigate-parking")
+.addEventListener("click", function() {
+
+    if (!userMarker) {
+        alert("กรุณาเปิดตำแหน่ง GPS ก่อน");
+        return;
+    }
+
+    const position = userMarker.getLatLng();
+
+    const url =
+        `https://www.google.com/maps/dir/?api=1&origin=${position.lat},${position.lng}&destination=${parkingLocation[0]},${parkingLocation[1]}&travelmode=driving`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+});
+parkingMarker.on("popupopen", function(e) {
+    const popup = e.popup.getElement();
+
+    const availability = popup.querySelector(".map-availability");
+
+    if (availability) {
+        availability.textContent =
+            window.parkingAvailability || "กำลังโหลดข้อมูล...";
+    }
+});
+</script>
+<dialog id="review-modal">
+
+    <button type="button" id="close-review">
+        ✕
+    </button>
+
+    <h2>รีวิวสถานที่จอดรถ</h2>
+
+    <h3 id="review-slot">ช่องจอด</h3>
+
+    <p>คุณพึงพอใจกับที่จอดรถแค่ไหน?</p>
+
+    <div id="review-stars">
+        <button type="button" data-rating="1">★</button>
+        <button type="button" data-rating="2">★</button>
+        <button type="button" data-rating="3">★</button>
+        <button type="button" data-rating="4">★</button>
+        <button type="button" data-rating="5">★</button>
+    </div>
+
+    <p id="rating-text">เลือกคะแนน</p>
+
+    <textarea
+        id="review-comment"
+        placeholder="เขียนความคิดเห็นเกี่ยวกับที่จอดรถ..."
+        maxlength="500"
+        rows="4"
+    ></textarea>
+
+    <button type="button" id="submit-review">
+        ส่งรีวิว
+    </button>
+
+</dialog>
+<script>
+let selectedRating = 0;
+
+const reviewStars = document.querySelectorAll(
+    "#review-stars button"
+);
+
+reviewStars.forEach((star) => {
+
+    star.addEventListener("click", () => {
+
+        selectedRating = Number(star.dataset.rating);
+
+        reviewStars.forEach((item) => {
+
+            item.style.color =
+                Number(item.dataset.rating) <= selectedRating
+                ? "#f5b301"
+                : "#cbd5e1";
+
+        });
+
+        const ratingLabels = [
+            "",
+            "ไม่พอใจมาก",
+            "ไม่พอใจ",
+            "ปานกลาง",
+            "ดี",
+            "ดีมาก"
+        ];
+
+        document.getElementById("rating-text").textContent =
+            selectedRating + " ดาว - " +
+            ratingLabels[selectedRating];
+
+    });
+
+});
+
+document.getElementById("review-modal")
+    .addEventListener("close", () => {
+
+        selectedRating = 0;
+
+        reviewStars.forEach((star) => {
+            star.style.color = "#cbd5e1";
+        });
+
+        document.getElementById("rating-text").textContent =
+            "เลือกคะแนน";
+
+        document.getElementById("review-comment").value = "";
+
+    });
+    document.getElementById("close-review")
+    .addEventListener("click", () => {
+
+        document.getElementById("review-modal").close();
+
+    });
+    document.getElementById("submit-review")
+    .addEventListener("click", async () => {
+
+        const modal = document.getElementById("review-modal");
+        const submitButton = document.getElementById("submit-review");
+
+        const bookingId = modal.dataset.bookingId;
+
+        const comment = document
+            .getElementById("review-comment")
+            .value.trim();
+
+        if (selectedRating < 1 || selectedRating > 5) {
+            alert("กรุณาเลือกคะแนน 1-5 ดาว");
+            return;
+        }
+
+        if (!bookingId) {
+            alert("ไม่พบข้อมูลการจอง");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "กำลังส่งรีวิว...";
+
+        try {
+
+            const { error } = await client
+                .from("reviews")
+                .insert({
+                    booking_id: bookingId,
+                    rating: selectedRating,
+                    comment: comment
+                });
+
+            if (error) throw error;
+
+            alert("ส่งรีวิวสำเร็จ ขอบคุณสำหรับความคิดเห็น");
+
+modal.close();
+await renderBookings();
+        } catch (error) {
+
+            if (error.code === "23505") {
+                alert("คุณเคยรีวิวรายการนี้แล้ว");
+            } else {
+                alert("ส่งรีวิวไม่สำเร็จ: " + error.message);
+            }
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "ส่งรีวิว";
+        }
+    });
+</script>
+</body>
+</html>

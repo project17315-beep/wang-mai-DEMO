@@ -1,0 +1,525 @@
+ต่อเลย<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>ชำระเงิน | WangMai</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="payment-page">
+
+        <header class="payment-header">
+
+            <a href="index.html#bookings">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <h2>ชำระค่าจอดรถ</h2>
+
+        </header>
+
+        <!-- ยอดชำระเงิน -->
+
+        <section class="payment-balance">
+
+            <p>ยอดที่ต้องชำระ</p>
+
+            <h1 id="payment-total">฿0.00</h1>
+
+            <p id="payment-slot">กำลังโหลดข้อมูล...</p>
+
+        </section>
+
+        <!-- รายละเอียดการจอด -->
+
+        <section class="payment-section">
+
+            <h3>รายละเอียดการจอดรถ</h3>
+
+            <div class="payment-row">
+                <span>ช่องจอด</span>
+                <strong id="bill-slot">-</strong>
+            </div>
+
+            <div class="payment-row">
+                <span>ระยะเวลาจอด</span>
+                <strong id="bill-minutes">-</strong>
+            </div>
+
+            <div class="payment-row">
+                <span>ราคาต่อชั่วโมง</span>
+                <strong id="bill-rate">-</strong>
+            </div>
+
+            <div class="payment-row">
+                <span>ค่าจอดรถ</span>
+                <strong id="bill-fee">-</strong>
+            </div>
+
+        </section>
+
+        <!-- ช่องทางชำระเงิน -->
+
+        <section class="payment-section">
+
+            <h3>ช่องทางชำระเงิน</h3>
+
+            <label class="payment-method">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <div>
+                    <strong>WangMai Wallet</strong>
+                    <small>กระเป๋าเงิน WangMai</small>
+                    <small id="wallet-balance">
+                        ยอดเงินคงเหลือ -
+                    </small>
+                </div>
+
+                <input type="radio"
+                    name="payment-method"
+                    value="wallet"
+                    checked>
+
+            </label>
+
+            <label class="payment-method">
+
+                <i class="fa-solid fa-qrcode"></i>
+
+                <div>
+                    <strong>PromptPay</strong>
+                    <small>สแกน QR Code ชำระเงิน</small>
+                </div>
+
+                <input type="radio"
+                    name="payment-method"
+                    value="promptpay">
+
+            </label>
+
+            <label class="payment-method">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <div>
+                    <strong>บัตรเครดิต / เดบิต</strong>
+                    <small>Visa / Mastercard</small>
+                </div>
+
+                <input type="radio"
+                    name="payment-method"
+                    value="card">
+
+            </label>
+
+        </section>
+
+        <!-- คูปองส่วนลด -->
+
+        <section class="payment-section">
+
+            <h3>
+                <i class="fa-solid fa-ticket"></i>
+                คูปองส่วนลด
+            </h3>
+
+            <select id="coupon-select" disabled>
+
+                <option value="">
+                    ไม่ใช้คูปอง
+                </option>
+
+            </select>
+
+        </section>
+
+        <!-- สรุปยอดเงิน -->
+
+        <section class="payment-section">
+
+            <h3>สรุปยอดชำระ</h3>
+
+            <div class="payment-row">
+                <span>ค่าจอดรถ</span>
+                <strong id="summary-fee">฿0.00</strong>
+            </div>
+
+            <div class="payment-row">
+                <span>ส่วนลด</span>
+                <strong id="summary-discount">฿0.00</strong>
+            </div>
+
+            <hr>
+
+            <div class="payment-row">
+                <strong>ยอดสุทธิ</strong>
+                <strong id="summary-total">฿0.00</strong>
+            </div>
+
+            <button id="pay-button" disabled>
+                <i class="fa-solid fa-lock"></i>
+                ชำระเงิน
+            </button>
+
+        </section>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+    projectUrl,
+    publishableKey
+);
+
+const bookingId = new URLSearchParams(
+    window.location.search
+).get("booking_id");
+
+function money(value) {
+    return "฿" + Number(value).toFixed(2);
+}
+
+function showText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+async function loadPayment() {
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+            throw new Error("กรุณาเข้าสู่ระบบก่อน");
+        }
+// ดึงยอดเงิน WangMai Wallet
+
+const { data: wallet, error: walletError } =
+    await client
+        .from("wallets")
+        .select("balance")
+        .eq("user_id", user.id)
+        .single();
+
+if (walletError) {
+
+    console.error(walletError);
+
+    showText(
+        "wallet-balance",
+        "ไม่สามารถโหลดยอดเงินได้"
+    );
+
+} else {
+
+    showText(
+        "wallet-balance",
+        "ยอดเงินคงเหลือ " + money(wallet.balance)
+    );
+
+}
+        if (!bookingId) {
+            throw new Error("กรุณาเลือกรายการจอง");
+        }
+
+        const { data: booking, error } =
+            await client
+                .from("bookings")
+                .select(`
+                    id,
+                    slot_id,
+                    status,
+                    hourly_rate,
+                    parking_minutes,
+                    parking_fee,
+                    discount_amount,
+                    total_amount,
+                    payment_status
+                `)
+                .eq("id", bookingId)
+                .eq("user_id", user.id)
+                .eq("status", "completed")
+                .single();
+
+        if (error) throw error;
+
+        if (booking.parking_fee === null ||
+            booking.total_amount === null) {
+            throw new Error("รายการนี้ยังไม่มีค่าบริการ");
+        }
+
+        showText(
+            "payment-slot",
+            "ช่องจอด " + booking.slot_id
+        );
+
+        showText("bill-slot", booking.slot_id);
+
+        showText(
+            "bill-minutes",
+            booking.parking_minutes + " นาที"
+        );
+
+        showText(
+            "bill-rate",
+            money(booking.hourly_rate) + "/ชม."
+        );
+
+        showText(
+            "bill-fee",
+            money(booking.parking_fee)
+        );
+
+        showText(
+            "summary-fee",
+            money(booking.parking_fee)
+        );
+
+        showText(
+            "summary-discount",
+            money(booking.discount_amount)
+        );
+
+        showText(
+            "summary-total",
+            money(booking.total_amount)
+        );
+
+        showText(
+            "payment-total",
+            money(booking.total_amount)
+        );
+        // โหลดคูปองส่วนลดของสมาชิก
+
+if (booking.payment_status === "pending") {
+
+    const couponSelect =
+        document.getElementById("coupon-select");
+
+    const { data: coupons, error: couponError } =
+        await client
+            .from("reward_coupons")
+            .select("id, discount_amount, expires_at")
+            .eq("user_id", user.id)
+            .eq("status", "unused")
+            .gt("expires_at", new Date().toISOString());
+
+    if (couponError) {
+
+        console.error(couponError);
+
+    } else {
+
+        couponSelect.replaceChildren(
+            new Option("ไม่ใช้คูปอง", "")
+        );
+
+        for (const coupon of coupons || []) {
+
+            const option =
+                document.createElement("option");
+
+            option.value = coupon.id;
+
+            option.textContent =
+                "คูปองส่วนลด " +
+                coupon.discount_amount + " บาท";
+
+            option.dataset.discount =
+                coupon.discount_amount;
+
+            couponSelect.append(option);
+
+        }
+
+        couponSelect.disabled = !coupons?.length;
+
+        couponSelect.onchange = function () {
+
+            const selected =
+                couponSelect.selectedOptions[0];
+
+            const fee =
+                Number(booking.parking_fee);
+
+            const discount = Math.min(
+                fee,
+                Number(selected.dataset.discount || 0)
+            );
+
+            const total = fee - discount;
+            showText(
+                "summary-discount",
+                money(discount)
+            );
+            showText(
+                "summary-total",
+                money(total)
+            );
+            showText(
+                "payment-total",
+                money(total)
+            );
+            showText(
+                "pay-button",
+                "ชำระเงิน " + money(total)
+            );
+        };
+    }
+}
+// ระบบชำระเงิน WangMai Wallet
+
+if (booking.payment_status === "pending") {
+
+    const payButton =
+        document.getElementById("pay-button");
+
+    const couponSelect =
+        document.getElementById("coupon-select");
+
+    const methods =
+        document.querySelectorAll(
+            'input[name="payment-method"]'
+        );
+
+    let isPaying = false;
+
+    function updatePayButton() {
+
+        const method = document.querySelector(
+            'input[name="payment-method"]:checked'
+        )?.value;
+
+        const selected =
+            couponSelect.selectedOptions[0];
+
+        const fee = Number(booking.parking_fee);
+
+        const discount = Math.min(
+            fee,
+            Number(selected?.dataset.discount || 0)
+        );
+
+        const total = fee - discount;
+
+        payButton.disabled = true;
+
+        if (isPaying) {
+
+            payButton.textContent = "กำลังชำระเงิน...";
+
+        } else if (method !== "wallet") {
+
+            payButton.textContent =
+                "ช่องทางนี้ยังไม่เปิดให้บริการ";
+
+        } else if (walletError || !wallet) {
+
+            payButton.textContent =
+                "ไม่สามารถตรวจสอบยอดเงินได้";
+
+        } else if (Number(wallet.balance) < total) {
+
+            payButton.textContent =
+                "ยอดเงินไม่เพียงพอ";
+
+        } else {
+
+            payButton.disabled = false;
+
+            payButton.textContent =
+                "ชำระเงิน " + money(total);
+
+        }
+
+    }
+
+    methods.forEach(method => {
+
+        method.addEventListener(
+            "change",
+            updatePayButton
+        );
+
+    });
+
+    couponSelect.addEventListener(
+        "change",
+        updatePayButton
+    );
+
+    payButton.onclick = async function () {
+
+        if (isPaying || payButton.disabled) return;
+
+        if (!confirm(
+            "ยืนยันชำระเงินผ่าน WangMai Wallet?"
+        )) return;
+
+        isPaying = true;
+
+        const couponId = couponSelect.value || null;
+
+        couponSelect.disabled = true;
+
+        methods.forEach(method => {
+            method.disabled = true;
+        });
+
+        updatePayButton();
+
+        try {
+
+            const { data, error } =
+                await client.rpc("pay_with_wallet", {
+                    p_booking_id: booking.id,
+                    p_coupon_id: couponId
+                });
+            if (error) throw error;
+           alert(
+    "ชำระเงินสำเร็จ\n" +
+    "ยอดชำระ " + money(data)
+);
+    window.location.replace("index.html#bookings");
+        } catch (error) {
+            console.error(error);
+            alert(
+                "ชำระเงินไม่สำเร็จ: " +
+                error.message
+            );
+            window.location.reload();
+        }
+    };
+    updatePayButton();
+}
+        if (booking.payment_status === "paid") {
+            showText("pay-button", "ชำระเงินแล้ว");
+        }
+    } catch (error) {
+        console.error(error);
+        showText("payment-slot", error.message);
+    }
+}
+loadPayment();
+</script>
+</body>
+</html>

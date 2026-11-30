@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>WangMai Wallet</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="wallet-page">
+
+        <header class="wallet-header">
+
+            <a href="index.html">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <h2>กระเป๋าเงิน WangMai</h2>
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </header>
+
+        <!-- การ์ดกระเป๋าเงิน -->
+
+        <section class="wallet-card">
+
+            <div class="wallet-brand">
+
+                <h2>Wang<span>Mai</span> Wallet</h2>
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+            <p>ยอดเงินคงเหลือ</p>
+
+            <h1 id="wallet-total">฿0.00</h1>
+
+            <small>DEMO WALLET</small>
+
+        </section>
+
+        <!-- เมนูกระเป๋าเงิน -->
+
+        <section class="wallet-menu">
+
+            <button type="button"
+                onclick="document.getElementById('wallet-topup').scrollIntoView({behavior:'smooth'})">
+
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>เติมเงิน</span>
+
+            </button>
+
+            <button type="button"
+                onclick="window.location.href='index.html#bookings'">
+
+                <i class="fa-solid fa-receipt"></i>
+                <span>ชำระเงิน</span>
+
+            </button>
+
+            <button type="button"
+                onclick="document.getElementById('wallet-history').scrollIntoView({behavior:'smooth'})">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>ประวัติ</span>
+
+            </button>
+
+        </section>
+
+        <!-- เติมเงิน -->
+
+        <section class="wallet-section" id="wallet-topup">
+
+            <h3>เติมเงินเข้ากระเป๋า</h3>
+
+            <p class="wallet-note">
+                ระบบเติมเงินจำลองสำหรับทดสอบ
+            </p>
+
+            <div class="wallet-amount-grid">
+
+                <button data-amount="50">฿50</button>
+                <button data-amount="100">฿100</button>
+                <button data-amount="200">฿200</button>
+                <button data-amount="300">฿300</button>
+                <button data-amount="500">฿500</button>
+                <button data-amount="1000">฿1,000</button>
+
+            </div>
+
+            <button id="wallet-topup-button" disabled>
+
+                <i class="fa-solid fa-plus"></i>
+                เติมเงิน
+
+            </button>
+
+        </section>
+
+        <!-- ประวัติธุรกรรม -->
+
+        <section class="wallet-section" id="wallet-history">
+
+            <h3>ประวัติธุรกรรม</h3>
+
+            <div id="wallet-transactions">
+
+                <p>กำลังโหลดข้อมูล...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+
+const client = window.supabase.createClient(
+    projectUrl,
+    publishableKey
+);
+
+function money(value) {
+    return "฿" + Number(value).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+async function loadWallet() {
+
+    const total = document.getElementById("wallet-total");
+
+    total.textContent = "กำลังโหลด...";
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+            throw new Error("กรุณาเข้าสู่ระบบก่อน");
+        }
+
+        const { data: wallet, error } = await client
+            .from("wallets")
+            .select("balance")
+            .eq("user_id", user.id)
+            .single();
+
+        if (error) throw error;
+
+        total.textContent = money(wallet.balance);
+
+    } catch (error) {
+
+        console.error(error);
+
+        total.textContent = "โหลดข้อมูลไม่สำเร็จ";
+
+    }
+
+}
+async function loadTransactions() {
+
+    const history = document.getElementById(
+        "wallet-transactions"
+    );
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+            throw new Error("กรุณาเข้าสู่ระบบ");
+        }
+
+        const { data: transactions, error } =
+            await client
+                .from("wallet_transactions")
+                .select("amount, transaction_type, description, created_at")
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        history.replaceChildren();
+
+        if (!transactions || transactions.length === 0) {
+
+            history.textContent = "ยังไม่มีประวัติธุรกรรม";
+            return;
+
+        }
+
+        for (const item of transactions) {
+
+            const amount = Number(item.amount);
+            const income = amount > 0;
+
+            const row = document.createElement("div");
+            row.className = "wallet-transaction";
+
+            const icon = document.createElement("div");
+            icon.className = "wallet-transaction-icon";
+
+            const symbol = document.createElement("i");
+
+            symbol.className = income
+                ? "fa-solid fa-arrow-down"
+                : "fa-solid fa-car";
+
+            icon.append(symbol);
+
+            const info = document.createElement("div");
+            info.className = "wallet-transaction-info";
+
+            const title = document.createElement("strong");
+
+            title.textContent = item.description ||
+                (income ? "เติมเงิน" : "ชำระเงิน");
+
+            const date = document.createElement("small");
+
+            date.textContent = new Date(
+                item.created_at
+            ).toLocaleString("th-TH");
+
+            info.append(title, date);
+
+            const value = document.createElement("div");
+
+            value.className = "wallet-transaction-value " +
+                (income ? "income" : "expense");
+
+            value.textContent =
+                (income ? "+" : "-") +
+                money(Math.abs(amount));
+
+            row.append(icon, info, value);
+
+            history.append(row);
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        history.textContent =
+            "ไม่สามารถโหลดประวัติธุรกรรมได้";
+
+    }
+
+}
+let selectedAmount = 0;
+
+const amountButtons = document.querySelectorAll(
+    ".wallet-amount-grid button"
+);
+
+const topupButton = document.getElementById(
+    "wallet-topup-button"
+);
+
+amountButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        amountButtons.forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedAmount = Number(button.dataset.amount);
+
+        topupButton.disabled = false;
+
+        topupButton.textContent =
+            "เติมเงิน " + money(selectedAmount);
+
+    });
+
+});
+let isToppingUp = false;
+let pendingTopup = null;
+let topupStorageKey = null;
+async function getTopupRequest(amount) {
+
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+        throw new Error("กรุณาเข้าสู่ระบบ");
+    }
+
+    topupStorageKey =
+        "wangmai_pending_topup_" + data.user.id;
+
+    const saved = localStorage.getItem(topupStorageKey);
+
+    pendingTopup = saved ? JSON.parse(saved) : null;
+
+    if (pendingTopup) {
+
+        if (pendingTopup.amount !== amount) {
+            throw new Error(
+                "มีรายการเติมเงินค้างอยู่ " +
+                pendingTopup.amount +
+                " บาท กรุณาเลือกจำนวนเงินเดิม"
+            );
+        }
+
+        return pendingTopup.id;
+    }
+
+    pendingTopup = {
+        id: crypto.randomUUID(),
+        amount: amount
+    };
+
+    localStorage.setItem(
+        topupStorageKey,
+        JSON.stringify(pendingTopup)
+    );
+
+    return pendingTopup.id;
+}
+topupButton.addEventListener("click", async function () {
+
+    if (selectedAmount <= 0 || isToppingUp) return;
+
+    const amount = selectedAmount;
+
+    const confirmed = confirm(
+        "ยืนยันเติมเงินจำลอง " +
+        money(amount) + " หรือไม่?"
+    );
+
+    if (!confirmed) return;
+
+    isToppingUp = true;
+
+    topupButton.disabled = true;
+    topupButton.textContent = "กำลังเติมเงิน...";
+
+    amountButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    try {
+        if (!navigator.locks) {
+    throw new Error("เบราว์เซอร์ไม่รองรับระบบล็อก");
+}
+
+await navigator.locks.request(
+    "wangmai-wallet-topup",
+    { ifAvailable: true },
+    async (lock) => {
+
+        if (!lock) {
+            throw new Error(
+                "กำลังเติมเงินจากแท็บอื่น กรุณารอสักครู่"
+            );
+        }
+const requestId = await getTopupRequest(amount);
+
+const { data, error } = await client.rpc(
+    "demo_topup",
+    {
+        p_amount: amount,
+        p_request_id: requestId
+    }
+);
+        if (error) throw error;
+
+localStorage.removeItem(topupStorageKey);
+
+pendingTopup = null;
+
+        document.getElementById("wallet-total")
+            .textContent = money(data);
+
+        selectedAmount = 0;
+
+        amountButtons.forEach(button => {
+            button.classList.remove("selected");
+        });
+
+        await loadTransactions();
+
+alert(
+    "ยืนยันรายการเติมเงินแล้ว\n" +
+    "จำนวนเงินของรายการ " + money(amount) + "\n" +
+    "ยอดคงเหลือ " + money(data)
+);});
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "ไม่สามารถยืนยันการเติมเงินได้: " +
+            error.message
+        );
+
+        selectedAmount = 0;
+
+        amountButtons.forEach(button => {
+            button.classList.remove("selected");
+        });
+
+        await loadWallet();
+        await loadTransactions();
+
+    } finally {
+
+        isToppingUp = false;
+
+        amountButtons.forEach(button => {
+            button.disabled = false;
+        });
+
+        topupButton.disabled = selectedAmount === 0;
+
+        topupButton.textContent = selectedAmount > 0
+            ? "เติมเงิน " + money(selectedAmount)
+            : "+ เติมเงิน";
+
+    }
+
+});
+loadWallet();
+loadTransactions();
+</script>
+</body>
+
+</html>

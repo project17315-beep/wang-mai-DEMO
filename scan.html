@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WangMai Scanner</title>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+        }
+
+        header {
+            background: #10449c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+        }
+
+        .scanner-page {
+            max-width: 480px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #10449c;
+        }
+
+        #reader {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        button {
+            background: #10449c;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            color: #10449c;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">❮</a>
+        <strong>สแกน QR Code</strong>
+    </header>
+
+    <main class="scanner-page">
+
+        <h2>สแกนเพื่อเช็กอิน</h2>
+
+        <p>วาง QR Code ของที่จอดรถให้อยู่ในกรอบ</p>
+
+        <div id="reader"></div>
+
+        <div id="result">
+            กรุณาเปิดกล้องเพื่อสแกน QR Code
+        </div>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+      const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+
+async function checkLogin() {
+    const { data: { user }, error } =
+        await client.auth.getUser();
+
+    if (error || !user) {
+        console.log("ยังไม่ได้เข้าสู่ระบบ");
+    } else {
+        console.log("เข้าสู่ระบบแล้ว:", user.email);
+    }
+}
+
+checkLogin();
+    const scanner = new Html5Qrcode("reader");
+    let scanned = false;
+
+    async function startCamera() {
+        try {
+            await scanner.start(
+                { facingMode: "environment" },
+                {
+                    fps: 15,
+                    qrbox: { width: 220, height: 220 }
+                },
+async function(decodedText) {
+    if (scanned) return;
+    scanned = true;
+
+    const result = document.getElementById("result");
+    const slotId = decodedText.trim();
+
+    result.textContent = "กำลังตรวจสอบสิทธิ์การจอง...";
+
+    try {
+        await scanner.stop();
+
+        const { data, error } = await client.rpc(
+            "check_in_parking",
+            {
+                p_slot_id: slotId
+            }
+        );
+
+        if (error) throw error;
+
+        result.style.color = "#16a34a";
+        result.textContent =
+            "เช็กอินสำเร็จ ช่องจอด " + slotId +
+            " เวลา " + new Date(data).toLocaleString("th-TH");
+
+        if (navigator.vibrate) {
+            navigator.vibrate(150);
+        }
+
+    } catch (error) {
+        result.style.color = "#dc2626";
+        result.textContent =
+            "เช็กอินไม่สำเร็จ: " + error.message +
+            " กรุณารีเฟรชเพื่อสแกนใหม่";
+
+        console.error(error);
+    }
+},              
+  function() {}
+
+            );
+
+            document.getElementById("result").textContent =
+                "กำลังสแกน QR Code...";
+
+        } catch (error) {
+            document.getElementById("result").textContent =
+                "ไม่สามารถเปิดกล้องได้ กรุณาตรวจสอบสิทธิ์กล้องและ HTTPS";
+
+            console.error(error);
+        }
+    }
+
+    window.addEventListener("load", startCamera);
+</script>
+
+</body>
+</html>

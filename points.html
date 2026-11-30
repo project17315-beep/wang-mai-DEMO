@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>WangMai Points</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="points-header">
+        <a href="index.html">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <h2>คะแนนสะสม</h2>
+    </header>
+
+    <main class="points-page">
+
+        <div class="points-card">
+
+            <h2>WangMai Points</h2>
+
+            <i class="fa-solid fa-coins points-icon"></i>
+
+            <p>คะแนนสะสมของคุณ</p>
+
+            <h1 id="total-points">--</h1>
+
+            <span>แต้ม</span>
+
+            <div class="points-progress">
+                <div id="points-progress-bar"></div>
+            </div>
+
+            <p id="points-message">
+                กำลังโหลดคะแนน...
+            </p>
+
+        </div>
+
+        <div class="points-menu">
+
+            <button type="button"
+    onclick="window.location.href='rewards.html'">
+
+    <i class="fa-solid fa-gift"></i>
+    แลกสิทธิพิเศษ
+
+</button>
+            <button type="button" id="history-button">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                ประวัติคะแนน
+            </button>
+
+        </div>
+
+        <h3>ประวัติคะแนนสะสม</h3>
+
+        <div id="points-history">
+            กำลังโหลดข้อมูล...
+        </div>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+
+const client = window.supabase.createClient(
+    projectUrl,
+    publishableKey
+);
+
+async function loadPoints() {
+
+    const totalElement =
+        document.getElementById("total-points");
+
+    const historyElement =
+        document.getElementById("points-history");
+
+    const messageElement =
+        document.getElementById("points-message");
+
+    const { data: { user }, error: authError } =
+        await client.auth.getUser();
+
+    if (authError || !user) {
+        messageElement.textContent =
+            "กรุณาเข้าสู่ระบบ";
+        historyElement.textContent =
+            "เข้าสู่ระบบเพื่อดูคะแนนสะสม";
+        return;
+    }
+
+    const { data, error } = await client
+        .from("point_transactions")
+        .select("points, activity, description, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error(error);
+        messageElement.textContent =
+            "โหลดคะแนนไม่สำเร็จ";
+        historyElement.textContent =
+            "ไม่สามารถโหลดประวัติคะแนนได้";
+        return;
+    }
+
+    const total = data.reduce(
+        (sum, item) => sum + item.points, 0
+    );
+
+    totalElement.textContent =
+        total.toLocaleString("th-TH");
+
+    document.getElementById(
+        "points-progress-bar"
+    ).style.width = Math.min(total, 100) + "%";
+
+    messageElement.textContent = total >= 100
+        ? "สะสมครบ 100 แต้มแล้ว"
+        : `อีก ${100 - total} แต้ม เพื่อครบเป้าหมาย`;
+
+    historyElement.replaceChildren();
+
+    if (data.length === 0) {
+        historyElement.textContent =
+            "ยังไม่มีประวัติคะแนนสะสม";
+        return;
+    }
+
+    data.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "point-history-item";
+
+        const icon = document.createElement("div");
+        icon.className = "point-history-icon";
+
+        const symbol = document.createElement("i");
+
+        symbol.className = item.activity === "review"
+            ? "fa-solid fa-star"
+            : item.activity === "signup"
+            ? "fa-solid fa-user-plus"
+            : "fa-solid fa-car";
+
+        icon.appendChild(symbol);
+
+        const info = document.createElement("div");
+        info.className = "point-history-info";
+
+        const title = document.createElement("strong");
+        title.textContent = item.description;
+
+        const date = document.createElement("small");
+
+        date.textContent = new Date(
+            item.created_at
+        ).toLocaleString("th-TH", {
+            timeZone: "Asia/Bangkok"
+        });
+
+        info.append(title, date);
+
+        const value = document.createElement("span");
+        value.className = "point-history-value";
+        value.textContent = item.points > 0
+    ? "+" + item.points
+    : String(item.points);
+
+value.style.color = item.points < 0
+    ? "#dc2626"
+    : "#16a34a";
+
+        row.append(icon, info, value);
+
+        historyElement.appendChild(row);
+
+    });
+}
+
+document.getElementById("history-button")
+    .addEventListener("click", () => {
+        document.getElementById("points-history")
+            .scrollIntoView({ behavior: "smooth" });
+    });
+
+loadPoints();
+
+</script>
+</body>
+</html>

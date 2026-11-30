@@ -1,0 +1,1700 @@
+/* WangMai UI Version 4 */
+
+:root {
+    --primary: #10449c;
+    --secondary: #ff851b;
+    --background: #f5f7fc;
+    --surface: #ffffff;
+    --text: #172b4d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+/* ส่วนหัวแอป */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.brand-text h1 span {
+    color: var(--secondary);
+}
+
+.brand-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.profile {
+    font-size: 24px;
+    text-decoration: none;
+}
+/* แบนเนอร์หน้าแรก */
+
+.home-hero {
+    margin: 16px;
+    padding: 24px;
+    border-radius: 20px;
+    background: linear-gradient(
+    110deg,
+    #10449c 0%,
+    #08265e 65%,
+    #ff9838 100%
+);
+    color: white;
+}
+
+.home-hero h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.home-hero p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* ช่องค้นหาสถานที่ */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.gps-button {
+    border: none;
+    background: #10449c;
+    color: white;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* เมนูบริการหลัก */
+
+.section-title {
+    margin: 20px 16px 12px;
+    font-size: 20px;
+    color: var(--text);
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 16px;
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 110px;
+    padding: 12px 6px;
+    background: white;
+    border: 1px solid #e0e7f0;
+    border-radius: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: var(--primary);
+    font-family: inherit;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.menu-icon {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.home-card-primary .menu-icon {
+    color: white;
+}
+
+.home-card strong {
+    font-size: 13px;
+}
+
+.home-card-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.home-card:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.home-card:not(:disabled):hover {
+    transform: translateY(-3px);
+    transition: 0.2s;
+}
+/* แถบเมนูด้านล่าง */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: white;
+    padding: 12px 6px;
+    border-top: 1px solid #e0e7f0;
+    box-shadow: 0 -4px 20px #00000010;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bottom-nav a.active {
+    color: var(--primary);
+}
+
+.bottom-nav a span {
+    font-size: 22px;
+}
+
+body {
+    padding-bottom: 100px;
+}
+/* Bottom Navigation ตามสไลด์หน้า 25 */
+
+.bottom-nav {
+    height: 76px;
+    padding: 8px 4px;
+}
+
+.bottom-nav a {
+    position: relative;
+    font-size: 11px;
+    gap: 7px;
+}
+
+.bottom-nav a i {
+    font-size: 21px;
+}
+
+.bottom-nav a[aria-current="page"] {
+    color: var(--primary);
+}
+
+.bottom-nav .nav-center {
+    margin-top: -35px;
+    color: var(--primary);
+}
+
+.center-icon {
+    width: 58px;
+    height: 58px;
+    background: var(--primary);
+    border: 4px solid var(--background);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px #10449c40;
+}
+
+.bottom-nav .center-icon i {
+    color: white;
+    font-size: 25px;
+}
+/* ปรับรายละเอียดเมนูด้านล่าง */
+
+.bottom-nav a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.bottom-nav a[aria-current="page"] {
+    color: var(--primary);
+}
+
+.center-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.bottom-nav .nav-center {
+    margin-top: -40px;
+}
+
+.bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+/* พื้นที่แผนที่หน้าแรก */
+
+.map-card {
+    position: relative;
+    margin: 16px;
+    height: 300px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #e5ede9;
+    border: 1px solid #dce3ed;
+}
+
+#parking-map {
+    width: 100%;
+    height: 100%;
+}
+
+.map-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 500;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+/* หมุดที่จอดรถบนแผนที่ */
+
+.parking-pin {
+    width: 40px;
+    height: 40px;
+    background: #10449c;
+    color: white;
+    border: 3px solid white;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px #00000030;
+}
+.parking-pin span {
+    transform: rotate(45deg);
+}
+/* ปุ่มตำแหน่งของฉัน */
+
+#my-location {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: #10449c;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #00000020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#my-location:active {
+    background: #eaf1ff;
+}
+/* ===== MY BOOKING UI ===== */
+
+.booking-page {
+  padding: 20px 16px 110px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.booking-heading h2 {
+  font-size: 24px;
+  color: #10449c;
+  margin: 0 0 6px;
+}
+
+.booking-heading p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.booking-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: linear-gradient(120deg, #10449c, #0b2554);
+  color: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px #10449c25;
+}
+
+.booking-banner-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: #ffffff25;
+  border-radius: 15px;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.booking-banner p {
+  font-size: 13px;
+  margin: 0;
+  color: #dbeafe;
+}
+
+.booking-banner h2 {
+  font-size: 30px;
+  margin: 8px 0;
+  color: white;
+}
+
+.booking-banner small {
+  font-size: 11px;
+  color: #dbeafe;
+}
+
+.booking-list-title {
+  font-size: 16px;
+  color: #17345e;
+  margin: 25px 0 15px;
+}
+
+#booking-list {
+  display: grid;
+  gap: 15px;
+}
+/* ===== My Booking Cards ===== */
+
+#booking-list {
+    display: grid;
+    gap: 16px;
+}
+
+#bookings .booking-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(16, 68, 156, 0.06);
+}
+
+#bookings .booking-card h2 {
+    color: #10449c;
+    font-size: 20px;
+    margin: 0 0 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#bookings .booking-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+#bookings .booking-card button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+#bookings .unlock-button {
+    background: #e2e8f0;
+    color: #64748b;
+    width: 48%;
+    margin-right: 4%;
+}
+
+#bookings .unlock-button:disabled {
+    cursor: not-allowed;
+}
+
+#bookings .cancel-button {
+    background: #fff0f0;
+    color: #dc2626;
+    width: 48%;
+}
+
+#bookings .cancel-button:hover {
+    background: #fee2e2;
+}
+#bookings .booking-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#bookings .booking-card-title::before {
+    content: "\f1b9";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    background: #e8efff;
+    color: #10449c;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+#bookings .booking-card-title::after {
+    content: attr(data-status);
+    margin-left: auto;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+#bookings .booking-card-title.waiting::after {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+#bookings .booking-card-title.parking::after {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+#bookings .booking-card-title.completed::after {
+    background: #e2e8f0;
+    color: #64748b;
+}
+.booking-card .parking-timer {
+  width: 100%;
+  box-sizing: border-box;
+  background: #eaf0fb;
+  color: #174494;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 12px;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}#bookings .review-button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #19438e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#bookings .review-button:hover {
+    background: #12336e;
+}
+/* หน้าต่างรีวิว WangMai */
+
+#review-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 90%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 25px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 10px 40px #0003;
+}
+
+#review-modal::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#review-modal h2 {
+    color: #19438e;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+#review-slot {
+    color: #19438e;
+    font-size: 20px;
+}
+
+#close-review {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: #eef1f5;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+#review-stars {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 20px 0;
+}
+
+#review-stars button {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    font-size: 36px;
+    color: #d1d5db;
+    cursor: pointer;
+}
+
+#review-stars button.active {
+    color: #ffb800;
+}
+
+#rating-text {
+    color: #19438e;
+    font-weight: bold;
+}
+
+#review-comment {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+    resize: vertical;
+    margin: 15px 0;
+}
+
+#submit-review {
+    width: 100%;
+    padding: 15px;
+    background: #19438e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}/* รีวิวที่บันทึกแล้ว */
+.saved-review {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.saved-review h4 {
+    color: #17448c;
+    margin: 0 0 10px;
+}
+
+.saved-stars {
+    color: #f5b301;
+    font-size: 25px;
+    letter-spacing: 4px;
+}
+
+.saved-review p {
+    color: #475569;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.review-success {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+/* ==============================
+   WANGMAI POINTS
+============================== */
+
+.points-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: #ffffff;
+    color: #103776;
+}
+
+.points-header a {
+    color: #103776;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+.points-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.points-page {
+    padding: 16px;
+    padding-bottom: 100px;
+    background: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* การ์ดคะแนนสะสม */
+
+.points-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #103776,
+        #2563eb
+    );
+    color: white;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px #10377630;
+}
+
+.points-card h2 {
+    font-size: 20px;
+    margin: 0 0 25px;
+}
+
+.points-card p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.points-card h1 {
+    font-size: 52px;
+    color: white;
+    margin: 5px 0;
+}
+
+.points-icon {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 38px;
+    color: #fbbf24;
+}
+
+/* แถบความคืบหน้าคะแนน */
+
+.points-progress {
+    width: 100%;
+    height: 9px;
+    background: #ffffff40;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+#points-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #fbbf24;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* เมนูคะแนนสะสม */
+
+.points-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.points-menu button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 10px;
+    background: white;
+    color: #103776;
+    border: none;
+    border-radius: 18px;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: 0 3px 10px #00000008;
+    cursor: pointer;
+}
+
+.points-menu button i {
+    font-size: 28px;
+}
+
+.points-menu button:first-child i {
+    color: #eab308;
+}
+
+.points-menu button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ประวัติคะแนน */
+
+.points-page h3 {
+    color: #103776;
+    font-size: 18px;
+    margin: 24px 0 15px;
+}
+
+#points-history {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+}
+
+.point-history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.point-history-item:last-child {
+    border-bottom: none;
+}
+
+.point-history-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: #eff6ff;
+    color: #103776;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.point-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.point-history-info strong {
+    display: block;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.point-history-info small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.point-history-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #16a34a;
+}
+/* ==============================
+   WANGMAI REWARDS
+============================== */
+
+.rewards-page {
+    padding: 16px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+.rewards-page > h3 {
+    color: #103776;
+    font-size: 18px;
+    margin: 25px 0 15px;
+}
+
+#reward-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* การ์ดคูปองส่วนลด */
+
+.reward-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.reward-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 100px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        135deg,
+        #103776,
+        #2563eb
+    );
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 14px;
+}
+
+.reward-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.reward-info h3 {
+    font-size: 15px;
+    color: #1e293b;
+    margin: 0 0 8px;
+}
+
+.reward-info p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #b58a00;
+    margin: 8px 0;
+}
+
+/* ปุ่มแลกสิทธิพิเศษ */
+
+.redeem-button {
+    width: 100%;
+    padding: 10px;
+    background: #103776;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.redeem-button:disabled {
+    background: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* คูปองของฉัน */
+
+#my-coupons {
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    color: #64748b;
+}
+
+.my-coupon-card {
+    padding: 16px;
+    border: 1px dashed #2563eb;
+    border-radius: 14px;
+    background: #eff6ff;
+    margin-bottom: 12px;
+}
+
+.my-coupon-card:last-child {
+    margin-bottom: 0;
+}
+
+.my-coupon-card h4 {
+    color: #103776;
+    margin: 0 0 10px;
+}
+
+.coupon-code {
+    display: block;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    color: #103776;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.coupon-expiry {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 10px;
+}
+/* Checkout button - Active */
+.unlock-button:not(:disabled) {
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 1;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    transition: all 0.2s ease;
+}
+
+/* Mouse hover */
+.unlock-button:not(:disabled):hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+/* Press button */
+.unlock-button:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+/* Keyboard focus */
+.unlock-button:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+/* Disabled button */
+.unlock-button:disabled {
+    background: #e2e8f0;
+    color: #6e5cc9;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 1;
+}/* =========================
+   WANGMAI PAYMENT PAGE
+========================= */
+
+.payment-page {
+    padding: 16px;
+    background: #f2f5fb;
+    min-height: 100vh;
+}
+
+.payment-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #103776;
+}
+
+.payment-header a {
+    color: #103776;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.payment-balance {
+    background: linear-gradient(
+        135deg, #174da8, #102650
+    );
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px #10377622;
+}
+
+.payment-balance h1 {
+    font-size: 36px;
+    margin: 10px 0;
+    color: white;
+}
+
+.payment-section {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.payment-section h3 {
+    color: #103776;
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.payment-method:has(input:checked) {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+.payment-method > i {
+    color: #174da8;
+    font-size: 25px;
+}
+
+.payment-method div {
+    flex: 1;
+}
+
+.payment-method strong {
+    display: block;
+    color: #103776;
+}
+
+.payment-method small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.payment-method input {
+    accent-color: #174da8;
+    width: 18px;
+    height: 18px;
+}
+
+#wallet-balance {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+#coupon-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    font: inherit;
+}
+
+#summary-discount {
+    color: #16a34a;
+}
+
+#summary-total {
+    color: #103776;
+    font-size: 22px;
+}
+
+#pay-button {
+    width: 100%;
+    padding: 16px;
+    background: #174da8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#pay-button:not(:disabled):hover {
+    background: #103776;
+}
+
+#pay-button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+#pay-button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+/* =========================
+   BOOKING PAYMENT
+========================= */
+
+.booking-payment-box {
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.booking-payment-amount {
+    font-size: 18px;
+    font-weight: 700;
+    color: #103776;
+}
+
+.booking-payment-status {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.booking-pay-button {
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px #16a34a33;
+    transition: 0.2s;
+}
+
+.booking-pay-button:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.booking-pay-button:active {
+    transform: scale(0.97);
+}
+
+.booking-pay-button:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+/* WangMai Wallet Payment Button */
+
+#pay-button:not(:disabled) {
+    background: #16a34a;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #16a34a40;
+}
+
+#pay-button:not(:disabled):hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+#pay-button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+#pay-button:not(:disabled):focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+#pay-button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* =========================
+   WANGMAI WALLET
+========================= */
+
+.wallet-page {
+    padding: 16px;
+    background: #f2f5fb;
+    min-height: 100vh;
+}
+
+.wallet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #103776;
+    margin-bottom: 20px;
+}
+
+.wallet-header h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.wallet-header a {
+    color: #103776;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.wallet-card {
+    background: linear-gradient(
+        135deg, #174da8, #102650
+    );
+    color: white;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px #10377630;
+}
+
+.wallet-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.wallet-brand h2 {
+    color: white;
+    font-size: 22px;
+    margin: 0;
+}
+
+.wallet-brand span {
+    color: #fb923c;
+}
+
+.wallet-brand i {
+    font-size: 28px;
+}
+
+.wallet-card p {
+    color: #dbeafe;
+    margin-top: 30px;
+    margin-bottom: 8px;
+}
+
+.wallet-card h1 {
+    font-size: 38px;
+    color: white;
+    margin: 0 0 18px;
+}
+
+.wallet-card small {
+    color: #bfdbfe;
+    letter-spacing: 2px;
+}
+
+.wallet-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.wallet-menu button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    color: #103776;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.wallet-menu i {
+    font-size: 24px;
+    color: #174da8;
+}
+
+.wallet-menu button:hover {
+    background: #eff6ff;
+    border-color: #174da8;
+}
+
+.wallet-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.wallet-section h3 {
+    color: #103776;
+    margin: 0 0 15px;
+    font-size: 17px;
+}
+
+.wallet-note {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.wallet-amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.wallet-amount-grid button {
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    padding: 15px 5px;
+    color: #103776;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.wallet-amount-grid button:hover,
+.wallet-amount-grid button.selected {
+    background: #eff6ff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+#wallet-topup-button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: #16a34a;
+    color: white;
+    padding: 15px;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#wallet-topup-button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.wallet-transaction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.wallet-transaction:last-child {
+    border-bottom: none;
+}
+
+.wallet-transaction-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #174da8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wallet-transaction-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.wallet-transaction-info strong {
+    display: block;
+    font-size: 14px;
+    color: #103776;
+}
+
+.wallet-transaction-info small {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.wallet-transaction-value {
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.wallet-transaction-value.income {
+    color: #16a34a;
+}
+
+.wallet-transaction-value.expense {
+    color: #dc2626;
+}
+/* ปุ่มเช็กเอาต์พร้อมใช้งาน */
+.unlock-button:not(:disabled) {
+    background: #f59e0b !important;
+    color: #ffffff !important;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #f59e0b40;
+}
+
+/* เมื่อเอาเมาส์ชี้ */
+.unlock-button:not(:disabled):hover {
+    background: #d97706 !important;
+}
+
+/* เมื่อกดปุ่ม */
+.unlock-button:not(:disabled):active {
+    background: #b45309 !important;
+}
+
+.unlock-button:not(:disabled) {
+    background: #d1fae5 !important;
+    color: #047857 !important;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.unlock-button:not(:disabled):hover {
+    background: #a7f3d0 !important;
+}
+
+.unlock-button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.unlock-button:disabled {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.booking-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    margin: 15px 0;
+    background: #e8edf5;
+    border-radius: 14px;
+}
+
+.booking-tabs button {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.booking-tabs button.active {
+    background: #ffffff;
+    color: #16458c;
+    box-shadow: 0 2px 6px #0000000d;
+}
+.booking-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #64748b;
+}
+
+.booking-empty i {
+    font-size: 48px;
+    color: #a5b8d6;
+    margin-bottom: 15px;
+}
+
+.booking-empty h3 {
+    color: #334155;
+    font-size: 16px;
+}
+
+.booking-empty p {
+    font-size: 13px;
+}
+
+.booking-empty a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #e8effa;
+    color: #16458c;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#booking-list:not(:empty) + .booking-empty {
+    display: none;
+}
+.history-item {
+    background: #ffffff;
+    border: 1px solid #dce4ef;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.history-item summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.history-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.history-item summary strong {
+    color: #16458c;
+    font-size: 14px;
+}
+
+.history-item summary small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.history-item summary span {
+    margin-left: auto;
+    color: #047857;
+    font-weight: 600;
+}
+
+.history-item summary::after {
+    content: "⌄";
+    color: #64748b;
+}
+
+.history-item[open] summary::after {
+    content: "⌃";
+}
+
+.history-item[open] summary {
+    border-bottom: 1px solid #e2e8f0;
+}
