@@ -495,12 +495,23 @@ if (booking.payment_status === "pending") {
                     p_coupon_id: couponId
                 });
             if (error) throw error;
-           alert(
-    "ชำระเงินสำเร็จ\n" +
-    "ยอดชำระ " + money(data)
-);
+try {
+    showReviewModal(booking.id, data);
+} catch (reviewError) {
+    console.error(reviewError);
+
+    alert(
+        "ชำระเงินสำเร็จ\n" +
+        "ยอดชำระ " + money(data) +
+        "\nสามารถรีวิวภายหลังได้"
+    );
+
     window.location.replace("index.html#bookings");
-        } catch (error) {
+}
+
+return;
+}
+catch (error) {
             console.error(error);
             alert(
                 "ชำระเงินไม่สำเร็จ: " +
@@ -519,7 +530,196 @@ if (booking.payment_status === "pending") {
         showText("payment-slot", error.message);
     }
 }
+// ===== Popup รีวิวหลังชำระเงิน =====
+
+function showReviewModal(bookingId, paidAmount) {
+
+    const modal = document.getElementById("review-modal");
+    const stars = document.querySelectorAll("#review-stars button");
+    const ratingText = document.getElementById("review-rating-text");
+    const comment = document.getElementById("popup-review-comment");
+    const submitButton = document.getElementById("submit-popup-review");
+    const skipButton = document.getElementById("skip-popup-review");
+
+    let selectedRating = 0;
+    let isSubmitting = false;
+
+    document.getElementById("review-paid-amount").textContent =
+        money(paidAmount);
+
+    comment.value = "";
+    ratingText.textContent = "กรุณาเลือกคะแนน";
+    submitButton.disabled = true;
+
+    // ระบบเลือกดาว
+    stars.forEach(star => {
+
+        star.classList.remove("active");
+        star.setAttribute("aria-pressed", "false");
+
+        star.onclick = function () {
+
+            if (isSubmitting) return;
+
+            selectedRating = Number(star.dataset.rating);
+
+            stars.forEach(item => {
+                item.classList.toggle(
+                    "active",
+                    Number(item.dataset.rating) <= selectedRating
+                );
+
+                item.setAttribute(
+                    "aria-pressed",
+                    String(Number(item.dataset.rating) === selectedRating)
+                );
+            });
+
+            ratingText.textContent =
+                selectedRating + " / 5 ดาว";
+
+            submitButton.disabled = false;
+        };
+    });
+
+    // ส่งรีวิวเข้า Supabase
+    submitButton.onclick = async function () {
+
+        if (selectedRating < 1 || isSubmitting) return;
+
+        isSubmitting = true;
+        submitButton.disabled = true;
+        skipButton.disabled = true;
+        submitButton.textContent = "กำลังส่งรีวิว...";
+
+        try {
+
+            const { data: authData, error: authError } =
+                await client.auth.getUser();
+
+            if (authError || !authData.user) {
+                throw new Error("กรุณาเข้าสู่ระบบ");
+            }
+
+            const { error } = await client
+                .from("reviews")
+                .insert({
+                    booking_id: bookingId,
+                    user_id: authData.user.id,
+                    rating: selectedRating,
+                    comment: comment.value.trim()
+                });
+
+            if (error) {
+
+                if (error.code === "23505") {
+                    alert("รายการนี้ได้รับการรีวิวแล้ว");
+                    window.location.replace("index.html#bookings");
+                    return;
+                }
+
+                throw error;
+            }
+
+            alert("ส่งรีวิวสำเร็จ ได้รับ 5 คะแนน");
+
+            window.location.replace("index.html#bookings");
+
+        } catch (error) {
+
+            alert("ส่งรีวิวไม่สำเร็จ: " + error.message);
+
+            isSubmitting = false;
+            submitButton.disabled = false;
+            skipButton.disabled = false;
+submitButton.innerHTML = `
+    <span>ส่งรีวิว</span>
+    <span class="wangmai-button-points">
+        +5 Points
+    </span>
+`;        }
+    };
+
+    // ข้ามการรีวิว
+    skipButton.onclick = function () {
+
+        if (isSubmitting) return;
+
+        window.location.replace("index.html#bookings");
+    };
+
+    modal.oncancel = function (event) {
+        event.preventDefault();
+
+        if (!isSubmitting) {
+            window.location.replace("index.html#bookings");
+        }
+    };
+
+    modal.showModal();
+}
 loadPayment();
 </script>
+<!-- หน้าต่างรีวิวหลังชำระเงิน -->
+<dialog id="review-modal" class="review-modal">
+
+    <div class="review-popup">
+
+        <div class="payment-success-icon">✓</div>
+
+        <h2>ชำระเงินสำเร็จ</h2>
+
+        <h1 id="review-paid-amount">฿0.00</h1>
+
+        <hr>
+
+        <h3>ประสบการณ์จอดรถเป็นอย่างไร?</h3>
+
+        <p>ให้คะแนนสถานที่จอดรถของคุณ</p>
+
+        <div id="review-stars" class="review-stars">
+            <button type="button" data-rating="1" aria-label="1 ดาว">★</button>
+            <button type="button" data-rating="2" aria-label="2 ดาว">★</button>
+            <button type="button" data-rating="3" aria-label="3 ดาว">★</button>
+            <button type="button" data-rating="4" aria-label="4 ดาว">★</button>
+            <button type="button" data-rating="5" aria-label="5 ดาว">★</button>
+        </div>
+
+        <p id="review-rating-text">กรุณาเลือกคะแนน</p>
+
+        <textarea
+            id="popup-review-comment"
+            placeholder="แสดงความคิดเห็นเกี่ยวกับที่จอดรถ..."
+            maxlength="1000"
+            rows="4"
+        ></textarea>
+
+<div class="review-reward">
+
+    <span class="wangmai-coin">W</span>
+
+    <div class="wangmai-reward-info">
+        <strong>WangMai Points</strong>
+        <small>รับคะแนนเมื่อส่งรีวิว</small>
+    </div>
+
+    <span class="wangmai-reward-value">+5</span>
+
+</div>
+<button
+    type="button"
+    id="submit-popup-review"
+    disabled
+>
+    <span>ส่งรีวิว</span>
+    <span class="wangmai-button-points">+5 Points</span>
+</button>
+        <button type="button" id="skip-popup-review">
+            ไว้ทีหลัง
+        </button>
+
+    </div>
+
+</dialog>
 </body>
 </html>
