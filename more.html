@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WangMai More</title>
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="i18n.js?v=8"></script>
+</head>
+<body>
+    <header class="points-header">
+
+    <a href="index.html#home">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+<h2 data-i18n="more">เพิ่มเติม</h2>
+</header>
+<main class="more-page">
+
+    <div class="more-profile-card">
+
+<a href="profile.html" class="more-profile-top">
+            <div class="more-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="more-profile-info">
+
+                <h2 id="more-user-name">
+                    สมาชิก WangMai
+                </h2>
+
+                <p id="more-user-email">
+                    กำลังโหลดข้อมูล...
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </a>
+
+        <div class="more-balance-grid">
+
+            <a href="wallet.html">
+
+                <small data-i18n="wallet">กระเป๋าเงิน</small>
+
+                <h3 id="more-wallet-balance">
+                    ฿--
+                </h3>
+
+            </a>
+
+            <a href="points.html">
+
+<small data-i18n="points">คะแนนสะสม</small>
+                <h3 id="more-points-balance">
+                    -- แต้ม
+                </h3>
+
+            </a>
+
+        </div>
+
+    </div>
+<!-- ===== บัญชีของฉัน ===== -->
+
+<h3 class="more-section-title" data-i18n="my_account">บัญชีของฉัน</h3>
+
+<div class="more-menu-group">
+
+<a class="more-menu-item" id="more-profile" href="profile.html">
+    <i class="fa-solid fa-user"></i>
+    <span	data-i18n="profile">ข้อมูลส่วนตัว</span>
+    <i class="fa-solid fa-chevron-right"></i>
+</a>
+<a class="more-menu-item" id="more-vehicles" href="vehicles.html">
+    <i class="fa-solid fa-car"></i>
+    <span data-i18n="vehicles">จัดการทะเบียนรถ</span>
+    <i class="fa-solid fa-chevron-right"></i>
+</a>
+    <a class="more-menu-item" href="wallet.html">
+        <i class="fa-solid fa-wallet"></i>
+        <span data-i18n="wallet">กระเป๋าเงิน WangMai</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a class="more-menu-item" href="points.html">
+        <i class="fa-solid fa-coins"></i>
+        <span data-i18n="points">คะแนนสะสม</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a class="more-menu-item" href="rewards.html#my-coupons">
+        <i class="fa-solid fa-ticket"></i>
+        <span data-i18n="my_coupons">คูปองของฉัน</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+</div>
+
+<!-- ===== การตั้งค่า ===== -->
+
+<h3 class="more-section-title" data-i18n="settings">การตั้งค่า</h3>
+
+<div class="more-menu-group">
+
+<a class="more-menu-item"
+   id="more-notifications"
+   href="notifications.html">
+
+    <i class="fa-regular fa-bell"></i>
+
+    <span	data-i18n="notifications">การแจ้งเตือน</span>
+
+    <i class="fa-solid fa-chevron-right"></i>
+
+</a>
+<a class="more-menu-item"
+   id="more-language"
+   href="language.html">
+
+    <i class="fa-solid fa-language"></i>
+
+    <span data-i18n="language">ภาษา</span>
+
+    <small id="current-language">ไทย</small>
+
+    <i class="fa-solid fa-chevron-right"></i>
+
+</a>
+    <button class="more-menu-item" id="more-security" type="button" disabled>
+        <i class="fa-solid fa-lock"></i>
+       <span data-i18n="security">รหัสผ่านและความปลอดภัย</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+</div>
+
+<!-- ===== เกี่ยวกับ WangMai ===== -->
+
+<h3 class="more-section-title" data-i18n="about_wangmai">เกี่ยวกับ WangMai</h3>
+<div class="more-menu-group">
+
+    <button class="more-menu-item" id="more-contact" type="button" disabled>
+        <i class="fa-solid fa-headset"></i>
+<span data-i18n="contact_us">ติดต่อเรา</span>        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <button class="more-menu-item" id="more-terms" type="button" disabled>
+        <i class="fa-solid fa-file-lines"></i>
+<span data-i18n="terms">ข้อกำหนดการใช้งาน</span>        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <button class="more-menu-item" id="more-privacy" type="button" disabled>
+        <i class="fa-solid fa-shield-halved"></i>
+        <span data-i18n="privacy_policy">นโยบายความเป็นส่วนตัว</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <button class="more-menu-item" id="more-about" type="button" disabled>
+        <i class="fa-solid fa-circle-info"></i>
+        <span data-i18n="about_app">เกี่ยวกับแอป</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+</div>
+
+<button type="button" id="more-logout" disabled>
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span data-i18n="logout">ออกจากระบบ</span>
+</button>
+<p class="more-version">
+    WangMai Version 1.0.0 · Prototype
+</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+// ===== WangMai More Profile =====
+
+async function loadMoreProfile() {
+
+    const nameElement =
+        document.getElementById("more-user-name");
+
+    const emailElement =
+        document.getElementById("more-user-email");
+
+    const walletElement =
+        document.getElementById("more-wallet-balance");
+
+    const pointsElement =
+        document.getElementById("more-points-balance");
+
+nameElement.textContent = t("member");    emailElement.textContent = t("loading_data");
+    walletElement.textContent = "฿--";
+pointsElement.textContent = "-- " + t("point_unit");
+    try {
+
+        // ตรวจสอบบัญชีผู้ใช้งาน
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+
+            nameElement.textContent = t("login");
+
+            emailElement.textContent =
+                t("login_description");
+
+            return;
+
+        }
+
+        // แสดงชื่อและอีเมล
+
+        nameElement.textContent =
+            user.user_metadata?.full_name ||
+            user.user_metadata?.name ||
+            t("member");
+
+        emailElement.textContent =
+            user.email || t("account");
+
+        // โหลด Wallet และ Points
+
+        const [walletResult, pointsResult] =
+            await Promise.all([
+
+                client
+                    .from("wallets")
+                    .select("balance")
+                    .eq("user_id", user.id)
+                    .maybeSingle(),
+
+                client
+                    .from("point_transactions")
+                    .select("points")
+                    .eq("user_id", user.id)
+
+            ]);
+
+        // แสดงยอดเงิน
+
+        if (!walletResult.error && walletResult.data) {
+
+            walletElement.textContent =
+                "฿" + Number(walletResult.data.balance)
+                    .toLocaleString("th-TH", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+        } else if (walletResult.error) {
+
+            console.error(walletResult.error);
+
+        }
+
+        // คำนวณคะแนนสะสม
+
+        if (!pointsResult.error) {
+
+            const totalPoints =
+                pointsResult.data.reduce(
+                    (sum, item) =>
+                        sum + Number(item.points),
+                    0
+                );
+
+pointsElement.textContent =
+    totalPoints.toLocaleString("th-TH") +
+    " " + t("point_unit");
+        } else {
+
+            console.error(pointsResult.error);
+
+        }
+
+    } catch (error) {
+
+        console.error("More Profile Error:", error);
+
+        emailElement.textContent =
+            t("load_failed");
+
+    }
+
+}
+
+loadMoreProfile();
+</script>
+<script>
+
+// ===== Display Current Language =====
+
+function displayCurrentLanguage() {
+
+    const languageNames = {
+        th: "ไทย",
+        en: "English",
+        zh: "简体中文"
+    };
+
+    document.getElementById(
+        "current-language"
+    ).textContent =
+        languageNames[getLanguage()];
+
+    applyLanguage();
+
+}
+
+displayCurrentLanguage();
+
+window.addEventListener(
+    "pageshow",
+    displayCurrentLanguage
+);
+
+</script>
+</body>
+</html>

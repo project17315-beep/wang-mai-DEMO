@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WangMai Profile</title>
+    <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="i18n.js?v=9.0.0"></script>
+</head>
+<body>
+ <header class="points-header">
+
+    <a href="more.html">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2 data-i18n="profile">ข้อมูลส่วนตัว</h2>
+
+</header>
+   <main class="profile-page">
+
+    <!-- รูปโปรไฟล์ -->
+
+    <div class="profile-avatar-card">
+
+        <div class="profile-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h2 id="profile-display-name">
+            สมาชิก WangMai
+        </h2>
+
+<p data-i18n="user_account">บัญชีผู้ใช้งาน WangMai</p>
+    </div>
+
+    <!-- ฟอร์มข้อมูลส่วนตัว -->
+
+    <form id="profile-form">
+
+        <div class="profile-form-card">
+
+           <h3 data-i18n="account_info">ข้อมูลบัญชี</h3>
+
+            <label for="profile-name" data-i18n="full_name">
+    ชื่อ - นามสกุล
+</label>
+
+            <div class="profile-input">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input type="text"
+                       id="profile-name"
+                       placeholder="กรอกชื่อ - นามสกุล"
+                       data-i18n-placeholder="enter_full_name"
+                       maxlength="100"
+                       autocomplete="name"
+                       required>
+
+            </div>
+
+            <label for="profile-email" data-i18n="email">
+                อีเมล
+            </label>
+
+            <div class="profile-input readonly">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email"
+       id="profile-email"
+       placeholder="กำลังโหลดข้อมูล"
+       data-i18n-placeholder="loading_data"
+       readonly>
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+            <label for="profile-phone" data-i18n="phone_number">
+    เบอร์โทรศัพท์
+</label>
+
+            <div class="profile-input">
+
+                <i class="fa-solid fa-phone"></i>
+
+               <input type="tel"
+       id="profile-phone"
+       placeholder="กรอกเบอร์โทรศัพท์"
+       data-i18n-placeholder="enter_phone"
+       autocomplete="tel"
+       maxlength="10"
+       pattern="[0-9]{10}">
+
+            </div>
+
+            <label for="profile-created" data-i18n="member_since">
+                วันที่สมัครสมาชิก
+            </label>
+
+            <div class="profile-input readonly">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <input type="text"
+                       id="profile-created"
+                       placeholder="--/--/----"
+                       readonly>
+
+            </div>
+
+        </div>
+
+<button type="submit"
+        id="profile-save"
+        data-i18n="save_changes"
+        disabled>
+
+    บันทึกการเปลี่ยนแปลง
+
+</button>
+    </form>
+
+   <p class="profile-note">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span data-i18n="profile_note">
+        จัดการข้อมูลบัญชี WangMai ของคุณ
+    </span>
+</p>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+// ===== WangMai Profile =====
+
+const profileForm =
+    document.getElementById("profile-form");
+
+const profileName =
+    document.getElementById("profile-name");
+
+const profileEmail =
+    document.getElementById("profile-email");
+
+const profilePhone =
+    document.getElementById("profile-phone");
+
+const profileCreated =
+    document.getElementById("profile-created");
+
+const profileSave =
+    document.getElementById("profile-save");
+
+const profileDisplayName =
+    document.getElementById("profile-display-name");
+
+async function loadProfile() {
+
+    profileSave.disabled = true;
+
+    try {
+
+        const { data: { user }, error } =
+            await client.auth.getUser();
+
+        if (error || !user) {
+
+            window.location.replace("signup.html");
+
+            return;
+        }
+
+        profileName.value =
+            user.user_metadata?.full_name ||
+            user.user_metadata?.name ||
+            "";
+
+        profileEmail.value =
+            user.email || "";
+
+        profilePhone.value =
+            user.user_metadata?.contact_phone || "";
+
+const dateLocales = {
+    th: "th-TH",
+    en: "en-GB",
+    zh: "zh-CN"
+};
+
+profileCreated.value =
+    new Date(user.created_at)
+        .toLocaleDateString(dateLocales[getLanguage()], {
+            timeZone: "Asia/Bangkok"
+        });
+    profileDisplayName.textContent =
+    profileName.value || t("member");
+
+        profileSave.disabled = false;
+
+    } catch (error) {
+
+        console.error("Profile Error:", error);
+
+        alert(t("profile_load_error"));
+
+    }
+
+}
+// ===== บันทึกข้อมูลส่วนตัว =====
+
+profileForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (profileSave.disabled) return;
+
+    const fullName = profileName.value.trim();
+    const phone = profilePhone.value.trim();
+
+    if (!fullName || fullName.length > 100) {
+
+        alert(t("invalid_name"));
+
+        return;
+    }
+
+    if (phone && !/^[0-9]{10}$/.test(phone)) {
+
+        alert(t("invalid_phone"));
+
+        return;
+    }
+
+    profileSave.disabled = true;
+    profileSave.textContent = t("saving");
+
+    try {
+
+        const { data, error } =
+            await client.auth.updateUser({
+
+                data: {
+
+                    full_name: fullName,
+                    contact_phone: phone
+
+                }
+
+            });
+
+        if (error) throw error;
+
+        profileDisplayName.textContent =
+            data.user.user_metadata.full_name;
+
+        alert(t("save_success"));
+
+        window.location.href = "more.html";
+
+    } catch (error) {
+
+        console.error("Save Profile Error:", error);
+
+        alert(t("save_failed"));
+        
+    } finally {
+
+        profileSave.disabled = false;
+
+        profileSave.textContent =
+            t("save_changes");
+
+    }
+
+});
+
+loadProfile();
+</script>
+</body>
+</html>

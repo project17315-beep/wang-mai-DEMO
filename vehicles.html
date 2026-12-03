@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>WangMai My Vehicles</title>
+   <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="i18n.js?v=11"></script>
+</head>
+<body>
+ <header class="points-header">
+
+    <a href="more.html">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2 data-i18n="vehicles">รถของฉัน</h2>
+
+</header> 
+ <main class="vehicles-page">
+
+    <!-- สรุปจำนวนรถ -->
+
+    <div class="vehicles-banner">
+
+        <div>
+<p data-i18n="saved_vehicles">รถที่บันทึกไว้</p>
+
+<h2 id="vehicle-count">--</h2>
+
+<small data-i18n="vehicle_description">
+    จัดการรถสำหรับการจองที่จอด
+</small>
+        </div>
+
+        <i class="fa-solid fa-car-side"></i>
+
+    </div>
+
+<h3 class="vehicles-title" data-i18n="vehicle_list">
+    รายการรถของฉัน
+</h3>
+    <div id="vehicle-list">
+
+        <div class="vehicle-empty">
+
+            <i class="fa-solid fa-car-side"></i>
+
+<h3 data-i18n="no_vehicles">
+    ยังไม่มีรถที่บันทึกไว้
+</h3>
+
+<p data-i18n="no_vehicles_description">
+    เพิ่มทะเบียนรถเพื่อความสะดวกในการจอง
+</p>
+        </div>
+
+    </div>
+
+<button type="button" id="add-vehicle"
+        data-i18n="add_vehicle">
+    เพิ่มรถคันใหม่
+</button>
+    <!-- ฟอร์มเพิ่มและแก้ไขรถ -->
+
+    <div id="vehicle-backdrop" hidden></div>
+
+    <form id="vehicle-form" hidden>
+
+        <div class="vehicle-form-heading">
+
+            <h2 id="vehicle-form-title">
+                เพิ่มข้อมูลรถ
+            </h2>
+
+            <button type="button"
+                    id="close-vehicle-form"
+                    aria-label="ปิดฟอร์ม">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <label for="vehicle-plate"	data-i18n="license_plate">
+            หมายเลขทะเบียนรถ
+        </label>
+
+        <input type="text"
+               id="vehicle-plate"
+               placeholder="เช่น กข 1234"
+               data-i18n-placeholder="plate_example"
+               maxlength="20"
+               required>
+
+        <label for="vehicle-brand" data-i18n="vehicle_brand">
+            ยี่ห้อรถ
+        </label>
+
+        <input type="text"
+               id="vehicle-brand"
+               placeholder="เช่น Toyota"
+               data-i18n-placeholder="brand_example"
+               maxlength="50">
+
+        <label for="vehicle-model" data-i18n="vehicle_model">
+            รุ่นรถ
+        </label>
+
+        <input type="text"
+               id="vehicle-model"
+               placeholder="เช่น Yaris"
+               	data-i18n-placeholder="model_example"
+               maxlength="50">
+
+        <label for="vehicle-nickname" data-i18n="vehicle_nickname">
+            ชื่อเรียกรถ
+        </label>
+
+        <input type="text"
+               id="vehicle-nickname"
+               placeholder="เช่น รถส่วนตัว"
+               data-i18n-placeholder="nickname_example"
+               maxlength="50">
+
+<label class="vehicle-default">
+
+    <input type="checkbox"
+           id="vehicle-default">
+
+    <span data-i18n="set_default_booking">
+        ตั้งเป็นรถหลักสำหรับการจอง
+    </span>
+
+</label>
+       <button type="submit"
+        id="save-vehicle"
+        data-i18n="save_vehicle"
+        disabled>
+    บันทึกข้อมูลรถ
+</button>
+
+        <button type="button"
+                id="cancel-vehicle-form"
+                data-i18n="cancel">
+
+            ยกเลิก
+
+        </button>
+
+    </form>
+
+</main> 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+
+// ===== Vehicle Bottom Sheet =====
+
+const vehicleForm =
+    document.getElementById("vehicle-form");
+
+const vehicleBackdrop =
+    document.getElementById("vehicle-backdrop");
+
+function openVehicleForm(vehicle = null) {
+
+    if (isVehicleSaving) return;
+
+    vehicleForm.reset();
+
+editingVehicleId = vehicle?.id || null;
+saveVehicleButton.disabled = !vehicleUser;
+document.getElementById(
+    "vehicle-form-title"
+).textContent = vehicle
+    ? t("edit_vehicle_info")
+    : t("add_vehicle_info");
+    if (vehicle) {
+
+        document.getElementById(
+            "vehicle-plate"
+        ).value = vehicle.license_plate;
+
+        document.getElementById(
+            "vehicle-brand"
+        ).value = vehicle.brand || "";
+
+        document.getElementById(
+            "vehicle-model"
+        ).value = vehicle.model || "";
+
+        document.getElementById(
+            "vehicle-nickname"
+        ).value = vehicle.nickname || "";
+
+        document.getElementById(
+            "vehicle-default"
+        ).checked = vehicle.is_default;
+
+    }
+
+    vehicleForm.hidden = false;
+
+    vehicleBackdrop.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+}  
+function closeVehicleForm() {
+if (isVehicleSaving) return;
+    vehicleForm.hidden = true;
+
+    vehicleBackdrop.hidden = true;
+
+    document.body.style.overflow = "";
+
+}
+
+document.getElementById("add-vehicle")
+    .addEventListener("click", () => {
+
+        openVehicleForm();
+
+    });
+document.getElementById("close-vehicle-form")
+    .addEventListener("click", closeVehicleForm);
+
+document.getElementById("cancel-vehicle-form")
+    .addEventListener("click", closeVehicleForm);
+
+vehicleBackdrop.addEventListener(
+    "click", closeVehicleForm
+);
+// ===== WangMai Vehicle Data =====
+
+let vehicleUser = null;
+let editingVehicleId = null;
+let isVehicleSaving = false;
+const saveVehicleButton =
+    document.getElementById("save-vehicle");
+
+async function loadVehicles() {
+
+    const list =
+        document.getElementById("vehicle-list");
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+
+            window.location.replace("signup.html");
+
+            return;
+        }
+
+        vehicleUser = user;
+
+        const { data, error } = await client
+            .from("vehicles")
+            .select("*")
+            .eq("user_id", user.id)
+            .order("is_default", {
+                ascending: false
+            })
+            .order("created_at", {
+                ascending: false
+            });
+
+        if (error) throw error;
+
+document.getElementById(
+    "vehicle-count"
+).textContent =
+    data.length + " " + t("vehicle_unit");
+        list.replaceChildren();
+
+        if (data.length === 0) {
+
+list.innerHTML = `
+    <div class="vehicle-empty">
+        <i class="fa-solid fa-car-side"></i>
+        <h3>${t("no_vehicles")}</h3>
+        <p>${t("no_vehicles_description")}</p>
+    </div>
+`;
+        }
+
+        data.forEach(vehicle => {
+
+            const card = document.createElement("div");
+
+            card.className = "vehicle-card";
+
+            const plate = document.createElement("h2");
+
+            plate.textContent = vehicle.license_plate;
+
+            const detail = document.createElement("p");
+
+            detail.textContent =
+                [vehicle.brand, vehicle.model]
+                    .filter(Boolean)
+                    .join(" ");
+
+            const nickname = document.createElement("p");
+
+            nickname.textContent =
+                vehicle.nickname || "";
+
+            card.append(plate, detail, nickname);
+
+            if (vehicle.is_default) {
+
+                const defaultLabel =
+                    document.createElement("span");
+
+                defaultLabel.className =
+                    "vehicle-default-label";
+
+                defaultLabel.textContent =
+    t("default_vehicle");
+
+                card.appendChild(defaultLabel);
+
+            }
+ // ===== ตั้งเป็นรถหลัก =====
+
+if (!vehicle.is_default) {
+
+    const defaultButton =
+        document.createElement("button");
+
+    defaultButton.type = "button";
+
+    defaultButton.className =
+        "vehicle-set-default";
+
+    defaultButton.textContent =
+    t("set_default_vehicle");
+
+    defaultButton.addEventListener("click", async () => {
+
+        if (isVehicleSaving || !vehicleUser) return;
+
+        isVehicleSaving = true;
+
+        defaultButton.disabled = true;
+
+        defaultButton.textContent =
+    t("processing");
+
+        try {
+
+            const { error } = await client.rpc(
+                "set_default_vehicle",
+                {
+                    p_vehicle_id: vehicle.id
+                }
+            );
+
+            if (error) throw error;
+
+            await loadVehicles();
+
+        } catch (error) {
+
+            console.error(
+                "Default Vehicle Error:", error
+            );
+
+           alert(t("default_vehicle_failed"));
+
+        } finally {
+
+            isVehicleSaving = false;
+
+            defaultButton.disabled = false;
+
+            defaultButton.textContent =
+                t("set_default_vehicle");
+
+        }
+
+    });
+
+    card.appendChild(defaultButton);
+
+}          
+const actions = document.createElement("div");
+
+actions.className = "vehicle-actions";
+
+const editButton = document.createElement("button");
+
+editButton.type = "button";
+editButton.className = "vehicle-edit";
+editButton.textContent = t("edit_info");
+
+editButton.addEventListener("click", () => {
+
+    openVehicleForm(vehicle);
+
+});
+
+const deleteButton = document.createElement("button");
+
+deleteButton.type = "button";
+deleteButton.className = "vehicle-delete";
+deleteButton.textContent = t("delete_vehicle");
+
+deleteButton.addEventListener("click", async () => {
+
+    if (isVehicleSaving || !vehicleUser) return;
+
+    const confirmed = confirm(
+        t("confirm_delete_vehicle").replace("{plate}", vehicle.license_plate)
+    );
+
+    if (!confirmed) return;
+
+    isVehicleSaving = true;
+    deleteButton.disabled = true;
+    deleteButton.textContent = t("deleting");
+
+    try {
+
+        const { error } = await client
+            .from("vehicles")
+            .delete()
+            .eq("id", vehicle.id)
+            .eq("user_id", vehicleUser.id)
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        await loadVehicles();
+
+       alert(t("delete_vehicle_success"));
+
+    } catch (error) {
+
+        console.error("Delete Vehicle Error:", error);
+
+        alert(t("delete_vehicle_failed"));
+
+    } finally {
+
+        isVehicleSaving = false;
+
+        deleteButton.disabled = false;
+        deleteButton.textContent = t("delete_vehicle");
+
+    }
+
+});
+actions.append(editButton, deleteButton);
+
+card.appendChild(actions);
+            list.appendChild(card);
+
+        });
+
+        saveVehicleButton.disabled = false;
+
+    } catch (error) {
+
+        console.error("Load Vehicles Error:", error);
+
+        list.textContent = t("load_vehicles_failed");
+
+        saveVehicleButton.disabled = true;
+
+    }
+
+}
+// ===== บันทึกและแก้ไขข้อมูลรถ =====
+
+vehicleForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!vehicleUser || isVehicleSaving ||
+        saveVehicleButton.disabled) return;
+
+    const plate = document.getElementById(
+        "vehicle-plate"
+    ).value.trim();
+
+    if (!plate || plate.length > 20) {
+
+        alert(t("invalid_plate"));
+        return;
+
+    }
+
+    const vehicleId = editingVehicleId;
+
+    const vehicleData = {
+
+        license_plate: plate,
+
+        brand: document.getElementById(
+            "vehicle-brand"
+        ).value.trim(),
+
+        model: document.getElementById(
+            "vehicle-model"
+        ).value.trim(),
+
+        nickname: document.getElementById(
+            "vehicle-nickname"
+        ).value.trim(),
+
+        is_default: document.getElementById(
+            "vehicle-default"
+        ).checked
+
+    };
+
+    isVehicleSaving = true;
+
+    saveVehicleButton.disabled = true;
+    saveVehicleButton.textContent = t("saving");
+
+    try {
+
+const { data, error } = await client.rpc(
+    "save_vehicle",
+    {
+        p_vehicle_id: vehicleId,
+
+        p_license_plate: vehicleData.license_plate,
+
+        p_brand: vehicleData.brand,
+
+        p_model: vehicleData.model,
+
+        p_nickname: vehicleData.nickname,
+
+        p_is_default: vehicleData.is_default
+    }
+);
+
+if (error) throw error;
+        isVehicleSaving = false;
+
+        closeVehicleForm();
+
+        await loadVehicles();
+
+        alert(vehicleId
+            ? t("edit_vehicle_success")
+            : t("add_vehicle_success")
+        );
+
+    } catch (error) {
+
+        console.error("Save Vehicle Error:", error);
+
+        if (error.code === "23505") {
+
+           alert(t("duplicate_vehicle"));
+
+        } else {
+
+            alert(t("save_failed"));
+
+        }
+
+        saveVehicleButton.disabled = false;
+
+    } finally {
+
+        isVehicleSaving = false;
+
+        saveVehicleButton.textContent =
+            t("save_vehicle");
+
+    }
+
+});
+document.getElementById("vehicle-count").textContent =
+    "-- " + t("vehicle_unit");
+
+document.getElementById("close-vehicle-form")
+    .setAttribute("aria-label", t("close_form"));
+loadVehicles();
+</script>
+</body>
+</html>

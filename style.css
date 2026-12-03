@@ -2967,3 +2967,1618 @@ body {
     white-space: nowrap;
     box-sizing: border-box;
 }
+/* ===== WangMai Home Wallet ===== */
+
+.home-wallet-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow: 0 4px 15px rgba(22, 71, 158, 0.06);
+}
+
+.home-wallet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.home-wallet-heading span {
+    color: #16479e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.home-wallet-heading a {
+    color: #64748b;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.home-wallet-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 0;
+}
+
+.home-wallet-balance small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.home-wallet-balance h2 {
+    color: #16479e;
+    font-size: 28px;
+    margin: 5px 0 0;
+}
+
+.home-topup {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #16479e;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.home-points-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+    color: #17396d;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.home-points-row .fa-coins {
+    color: #e5ad16;
+    font-size: 22px;
+}
+
+.home-points-row strong {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.home-points-row .fa-chevron-right {
+    color: #94a3b8;
+    font-size: 11px;
+}
+/* ===== WangMai Find My Car ===== */
+
+.find-car-page {
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 110px;
+}
+
+.find-car-card {
+    background: linear-gradient(135deg, #103471, #2563eb);
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(22, 71, 158, 0.15);
+}
+
+.find-car-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.find-car-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.find-car-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.find-car-info small {
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+.find-car-info h2 {
+    margin: 5px 0 0;
+    font-size: 24px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+#find-car-slot {
+    background: white;
+    color: #16479e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.find-car-status {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    margin-top: 18px;
+    padding-top: 14px;
+}
+
+.find-car-status h3 {
+    color: white;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.find-car-status p {
+    color: #dbeafe;
+    font-size: 12px;
+    margin: 0;
+}
+
+.find-car-map-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    margin-bottom: 16px;
+}
+
+#find-car-map {
+    width: 100%;
+    height: 300px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+
+#find-car-gps {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #16479e;
+    font-size: 20px;
+    z-index: 500;
+}
+
+.find-car-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.find-car-details > div {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.find-car-details small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.find-car-details h2 {
+    color: #16479e;
+    margin: 8px 0 0;
+    font-size: 22px;
+}
+
+#find-car-route,
+#find-car-share {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#find-car-route {
+    background: #16479e;
+    color: white;
+    border: none;
+}
+
+#find-car-share {
+    background: white;
+    color: #16479e;
+    border: 1px solid #16479e;
+}
+
+#find-car-route:disabled,
+#find-car-share:disabled,
+#find-car-gps:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* ===== WangMai Compare Parking ===== */
+
+.compare-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 120px;
+}
+
+.compare-banner {
+    background: linear-gradient(
+        135deg, #103471, #2563eb
+    );
+    color: white;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.compare-banner i {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.compare-banner h2 {
+    color: white;
+    margin: 8px 0;
+    font-size: 24px;
+}
+
+.compare-banner p {
+    color: #dbeafe;
+    font-size: 13px;
+    margin: 0;
+}
+
+.compare-filter-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.compare-filter-card h3 {
+    color: #17396d;
+    font-size: 15px;
+    margin: 0 0 14px;
+}
+
+.compare-hours {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.compare-hours button {
+    background: #f1f5f9;
+    color: #16479e;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 4px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.compare-hours button.active {
+    background: #16479e;
+    color: white;
+    border-color: #16479e;
+}
+
+.compare-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.compare-sort label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+#compare-sort {
+    background: #f8fafc;
+    color: #16479e;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.compare-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.compare-result-heading h3 {
+    color: #17396d;
+    font-size: 16px;
+    margin: 0;
+}
+
+#compare-duration {
+    color: #64748b;
+    font-size: 12px;
+}
+
+#compare-list {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.compare-saving {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 16px;
+}
+
+.compare-saving p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+#compare-saving {
+    color: #16a34a;
+    font-size: 28px;
+    margin: 0;
+}
+/* ===== Compare Parking Cards ===== */
+
+.compare-parking-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(22,71,158,0.05);
+}
+
+.compare-parking-card.compare-best {
+    border-color: #16a34a;
+}
+
+.compare-parking-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.compare-parking-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #edf2fa;
+    color: #16479e;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.compare-parking-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.compare-parking-info h3 {
+    color: #17396d;
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.compare-parking-info p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0 0 5px;
+}
+
+.compare-available {
+    color: #16a34a;
+    font-size: 12px;
+}
+
+.compare-parking-price {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.compare-parking-price h2 {
+    color: #16479e;
+    font-size: 26px;
+    margin: 0;
+}
+
+.compare-parking-price small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.compare-best-label {
+    color: #16a34a;
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.compare-book-button {
+    width: 100%;
+    background: #16479e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.compare-book-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* ===== WangMai More Page ===== */
+
+.more-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 130px;
+}
+
+.more-profile-card {
+    background: linear-gradient(
+        135deg, #103471, #2563eb
+    );
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(22,71,158,0.15);
+}
+
+.more-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: white;
+    text-decoration: none;
+}
+
+.more-avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: white;
+    color: #16479e;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.more-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.more-profile-info h2 {
+    color: white;
+    font-size: 19px;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.more-profile-info p {
+    color: #dbeafe;
+    font-size: 12px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.more-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.more-balance-grid a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+.more-balance-grid a + a {
+    border-left: 1px solid rgba(255,255,255,0.25);
+}
+
+.more-balance-grid small {
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+.more-balance-grid h3 {
+    color: white;
+    font-size: 21px;
+    margin: 8px 0 0;
+}
+
+#more-points-balance {
+    color: #facc15;
+}
+/* ===== WangMai More Menu ===== */
+
+.more-section-title {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 22px 4px 10px;
+}
+
+.more-menu-group {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0 15px;
+}
+
+.more-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #edf0f4;
+    color: #17396d;
+    text-decoration: none;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.more-menu-item:last-child {
+    border-bottom: none;
+}
+
+.more-menu-item > i:first-child {
+    width: 26px;
+    text-align: center;
+    color: #16479e;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.more-menu-item span {
+    flex: 1;
+}
+
+.more-menu-item small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.more-menu-item .fa-chevron-right {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.more-menu-item:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.more-menu-item:not(:disabled):active {
+    background: #f1f5f9;
+}
+
+#more-logout {
+    width: 100%;
+    padding: 16px;
+    margin-top: 24px;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    background: white;
+    color: #dc2626;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#more-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.more-version {
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+/* ===== WangMai Profile Page ===== */
+
+.profile-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 120px;
+}
+
+.profile-avatar-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 16px;
+    background: #eaf0fa;
+    color: #16479e;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+}
+
+.profile-avatar-card h2 {
+    color: #17396d;
+    font-size: 21px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.profile-avatar-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-form-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.profile-form-card h3 {
+    color: #17396d;
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.profile-form-card label {
+    display: block;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.profile-input i {
+    color: #16479e;
+    font-size: 16px;
+}
+
+.profile-input input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17396d;
+    font: inherit;
+    font-size: 16px;
+    padding: 0;
+}
+
+.profile-input:focus-within {
+    border-color: #16479e;
+    box-shadow: 0 0 0 3px rgba(22,71,158,0.08);
+}
+
+.profile-input.readonly {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.profile-input.readonly input,
+.profile-input.readonly i {
+    color: #64748b;
+}
+
+#profile-save {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+    background: #16479e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#profile-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.profile-note {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 18px;
+}
+/* ===== WangMai My Vehicles ===== */
+
+.vehicles-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 130px;
+}
+
+.vehicles-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(
+        135deg, #103471, #2563eb
+    );
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+}
+
+.vehicles-banner p {
+    color: #dbeafe;
+    font-size: 13px;
+    margin: 0;
+}
+
+.vehicles-banner h2 {
+    color: white;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.vehicles-banner small {
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+.vehicles-banner i {
+    font-size: 42px;
+}
+
+.vehicles-title {
+    color: #17396d;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.vehicle-empty {
+    background: white;
+    border-radius: 18px;
+    padding: 40px 16px;
+    text-align: center;
+}
+
+.vehicle-empty i {
+    color: #a4b6d0;
+    font-size: 45px;
+    margin-bottom: 14px;
+}
+
+.vehicle-empty h3 {
+    color: #17396d;
+    font-size: 16px;
+}
+
+.vehicle-empty p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+#add-vehicle,
+#save-vehicle {
+    width: 100%;
+    padding: 16px;
+    background: #16479e;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+#save-vehicle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== Vehicle Bottom Sheet ===== */
+
+#vehicle-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    z-index: 9998;
+}
+
+#vehicle-form {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 24px;
+    padding-bottom: calc(
+        24px + env(safe-area-inset-bottom)
+    );
+    z-index: 9999;
+}
+
+#vehicle-form[hidden],
+#vehicle-backdrop[hidden] {
+    display: none !important;
+}
+
+.vehicle-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.vehicle-form-heading h2 {
+    color: #17396d;
+    font-size: 20px;
+    margin: 0;
+}
+
+#close-vehicle-form {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#vehicle-form label {
+    display: block;
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#vehicle-form input:not([type="checkbox"]) {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    font: inherit;
+    font-size: 16px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+#vehicle-form input:focus {
+    border-color: #16479e;
+}
+
+#vehicle-form .vehicle-default {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+#vehicle-default {
+    width: 18px;
+    height: 18px;
+    accent-color: #16479e;
+}
+
+#cancel-vehicle-form {
+    width: 100%;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    padding: 14px;
+    margin-top: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+/* ===== Vehicle List Cards ===== */
+
+.vehicle-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.vehicle-card h2 {
+    color: #16479e;
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.vehicle-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.vehicle-default-label {
+    display: inline-block;
+    background: #edf2fa;
+    color: #16479e;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+/* ===== Vehicle Action Buttons ===== */
+
+.vehicle-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    margin-top: 18px;
+}
+
+.vehicle-actions button {
+    padding: 12px;
+    background: white;
+    border: 1px solid #dce2ea;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicle-edit {
+    color: #16479e;
+}
+
+.vehicle-delete {
+    color: #dc2626;
+}
+
+.vehicle-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* ===== Set Default Vehicle ===== */
+
+.vehicle-set-default {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 16px;
+    background: #edf2fa;
+    color: #16479e;
+    border: 1px solid #dce5f2;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicle-set-default:active {
+    background: #dbe7f8;
+}
+
+.vehicle-set-default:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* ===== Booking Saved Vehicles ===== */
+
+#booking-vehicle-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+#booking-vehicle-list[hidden] {
+    display: none !important;
+}
+
+.booking-vehicle-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+.booking-vehicle-option.active {
+    background: #edf2fa;
+    border-color: #16479e;
+}
+
+.booking-vehicle-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #16479e;
+    flex-shrink: 0;
+}
+
+.booking-vehicle-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-vehicle-info strong {
+    display: block;
+    color: #17396d;
+    font-size: 15px;
+}
+
+.booking-vehicle-info small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.booking-vehicle-primary {
+    font-size: 11px;
+    color: #16479e;
+    background: #e2eaf8;
+    padding: 5px 8px;
+    border-radius: 6px;
+}
+/* ===== Fix Booking Vehicle Layout ===== */
+
+#slot-form #booking-vehicle-list .booking-vehicle-option {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px;
+    padding: 14px;
+    margin: 0;
+    box-sizing: border-box;
+    min-height: 65px;
+    cursor: pointer;
+}
+
+#slot-form #booking-vehicle-list input[type="radio"] {
+    appearance: auto !important;
+    -webkit-appearance: radio !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    max-width: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: 0 0 20px !important;
+    accent-color: #16479e;
+    box-shadow: none !important;
+}
+
+#slot-form .booking-vehicle-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+#slot-form .booking-vehicle-info strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#slot-form .booking-vehicle-info small {
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+}
+
+#slot-form .booking-vehicle-primary {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+#slot-form .booking-vehicle-option > span {
+    font-weight: 500;
+}
+/* ===== WangMai Notifications ===== */
+
+.notifications-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 130px;
+}
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 22px;
+}
+
+.notification-heading h3 {
+    color: #17396d;
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.notification-heading p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+#notification-read-all {
+    background: transparent;
+    color: #16479e;
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#notification-read-all:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== ตัวกรอง ===== */
+
+.notification-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+}
+
+.notification-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.notification-filters button {
+    flex-shrink: 0;
+    padding: 10px 17px;
+    background: white;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.notification-filters button.active {
+    background: #16479e;
+    color: white;
+    border-color: #16479e;
+}
+
+.notification-section-title {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+/* ===== กรณีไม่มีการแจ้งเตือน ===== */
+
+.notification-empty {
+    background: white;
+    border-radius: 18px;
+    padding: 60px 16px;
+    text-align: center;
+}
+
+.notification-empty i {
+    font-size: 44px;
+    color: #a4b6d0;
+    margin-bottom: 16px;
+}
+
+.notification-empty h3 {
+    color: #17396d;
+    font-size: 16px;
+}
+
+.notification-empty p {
+    color: #64748b;
+    font-size: 13px;
+}
+/* ===== Notification Cards ===== */
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 10px;
+}
+
+.notification-card.unread {
+    background: #eaf1fc;
+    border-color: #dce6f5;
+}
+
+.notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #dbe7f8;
+    color: #16479e;
+    font-size: 20px;
+}
+
+.notification-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notification-info h3 {
+    color: #17396d;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.notification-info p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 8px;
+}
+
+.notification-info small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background: #16479e;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+/* ===== Notification Icon Colors ===== */
+
+.notification-icon.blue {
+    background: #dbe7f8;
+    color: #16479e;
+}
+
+.notification-icon.green {
+    background: #dff3e8;
+    color: #16804a;
+}
+
+.notification-icon.gold {
+    background: #fff2cf;
+    color: #b88712;
+}
+
+.notification-icon.red {
+    background: #fee9e9;
+    color: #c24141;
+}
+/* ===== Home Notification Bell ===== */
+
+.home-notification-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: white;
+    color: #16479e;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+#home-notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dc2626;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#home-notification-count[hidden] {
+    display: none !important;
+}
+/* ===== Header Actions ===== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.header-actions .profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #eaf0f8;
+    color: #16479e;
+    border-radius: 14px;
+    font-size: 22px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+/* ===== Notifications Bottom Navigation ===== */
+
+.notifications-page {
+    padding-bottom: calc(
+        110px + env(safe-area-inset-bottom, 0px)
+    );
+}
+/* ===== Notifications Navigation Fix ===== */
+
+body:has(.notifications-page) .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+/* ===== More Navigation Fix ===== */
+
+.bottom-nav .nav-more {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #64748b;
+    text-decoration: none;
+    min-width: 0;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.bottom-nav .nav-more i {
+    font-size: 22px;
+}
+
+.bottom-nav .nav-more span {
+    font-size: 12px;
+}
+/* ===== WangMai Language Page ===== */
+
+.language-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+.language-heading {
+    text-align: center;
+    padding: 20px 0 30px;
+}
+
+.language-heading-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e1eafa;
+    color: #16479e;
+    font-size: 34px;
+}
+
+.language-heading h2 {
+    color: #17396d;
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.language-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.language-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.language-option.active {
+    background: #eaf0f8;
+    border-color: #16479e;
+}
+
+.language-code {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #edf2fa;
+    color: #16479e;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.language-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.language-info strong {
+    font-size: 16px;
+    color: #17396d;
+}
+
+.language-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.language-check {
+    color: #cbd5e1;
+    font-size: 22px;
+}
+
+.language-option.active .language-check {
+    color: #16479e;
+}
+
+#save-language {
+    width: 100%;
+    padding: 18px;
+    margin-top: 28px;
+    background: #16479e;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* ===== Bottom Navigation Language Fix ===== */
+
+.bottom-nav a > span[data-i18n] {
+    font-size: 12px !important;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}

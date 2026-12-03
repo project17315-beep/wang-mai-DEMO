@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WangMai Language</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="points-header">
+
+    <a href="more.html" aria-label="Back">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2 data-i18n="language">ภาษา</h2>
+
+</header>
+
+<main class="language-page">
+
+    <div class="language-heading">
+
+        <div class="language-heading-icon">
+            <i class="fa-solid fa-language"></i>
+        </div>
+
+        <h2 data-i18n="language">
+            ภาษา
+        </h2>
+
+        <p data-i18n="select_language">
+            เลือกภาษาที่คุณต้องการใช้งาน
+        </p>
+
+    </div>
+
+    <div class="language-options">
+
+        <button type="button"
+                class="language-option"
+                data-lang="th"
+                aria-pressed="false">
+
+            <span class="language-code">TH</span>
+
+            <span class="language-info">
+                <strong>ภาษาไทย</strong>
+                <small>Thai</small>
+            </span>
+
+            <i class="fa-regular fa-circle language-check"></i>
+
+        </button>
+
+        <button type="button"
+                class="language-option"
+                data-lang="en"
+                aria-pressed="false">
+
+            <span class="language-code">EN</span>
+
+            <span class="language-info">
+                <strong>English</strong>
+                <small>ภาษาอังกฤษ</small>
+            </span>
+
+            <i class="fa-regular fa-circle language-check"></i>
+
+        </button>
+
+        <button type="button"
+                class="language-option"
+                data-lang="zh"
+                aria-pressed="false">
+
+            <span class="language-code">中文</span>
+
+            <span class="language-info">
+                <strong>简体中文</strong>
+                <small>ภาษาจีนตัวย่อ</small>
+            </span>
+
+            <i class="fa-regular fa-circle language-check"></i>
+
+        </button>
+
+    </div>
+
+    <button type="button"
+            id="save-language"
+            data-i18n="save_changes">
+
+        บันทึกการเปลี่ยนแปลง
+
+    </button>
+
+</main>
+
+<script src="i18n.js"></script>
+<script>
+
+// ===== Language Selection =====
+
+let selectedLanguage = getLanguage();
+
+const languageOptions =
+    document.querySelectorAll(".language-option");
+
+function renderLanguageSelection() {
+
+    languageOptions.forEach(button => {
+
+        const active =
+            button.dataset.lang === selectedLanguage;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+        const icon =
+            button.querySelector(".language-check");
+
+        icon.className = active
+            ? "fa-solid fa-circle-check language-check"
+            : "fa-regular fa-circle language-check";
+
+    });
+
+}
+
+languageOptions.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedLanguage = button.dataset.lang;
+
+        renderLanguageSelection();
+
+    });
+
+});
+
+document.getElementById("save-language")
+    .addEventListener("click", () => {
+
+        setLanguage(selectedLanguage);
+
+        renderLanguageSelection();
+
+    });
+
+renderLanguageSelection();
+
+</script>
+</body>
+</html>

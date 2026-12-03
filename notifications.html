@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WangMai Notifications</title>
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<header class="points-header">
+
+    <a href="more.html">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2>การแจ้งเตือน</h2>
+
+</header>
+<main class="notifications-page">
+
+    <div class="notification-heading">
+
+        <div>
+
+            <h3>การแจ้งเตือนของคุณ</h3>
+
+            <p id="notification-unread">
+                ยังไม่ได้อ่าน 0 รายการ
+            </p>
+
+        </div>
+
+        <button type="button"
+                id="notification-read-all"
+                disabled>
+
+            อ่านทั้งหมด
+
+        </button>
+
+    </div>
+
+    <!-- ตัวกรองการแจ้งเตือน -->
+
+    <div class="notification-filters">
+
+        <button type="button"
+                class="active"
+                data-filter="all">
+
+            ทั้งหมด
+
+        </button>
+
+        <button type="button"
+                data-filter="booking">
+
+            การจอง
+
+        </button>
+
+        <button type="button"
+                data-filter="wallet">
+
+            การเงิน
+
+        </button>
+
+        <button type="button"
+                data-filter="reward">
+
+            สิทธิพิเศษ
+
+        </button>
+
+    </div>
+
+    <h3 class="notification-section-title">
+        รายการล่าสุด
+    </h3>
+
+    <div id="notification-list">
+
+        <div class="notification-empty">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <h3>ยังไม่มีการแจ้งเตือน</h3>
+
+            <p>
+                การแจ้งเตือนของคุณจะแสดงที่นี่
+            </p>
+
+        </div>
+
+    </div>
+
+</main> 
+<nav class="bottom-nav" aria-label="เมนูหลัก">
+
+    <a href="index.html#home">
+        <i class="fa-solid fa-house"></i>
+        หน้าหลัก
+    </a>
+
+    <a href="index.html#bookings">
+        <i class="fa-solid fa-clipboard-list"></i>
+        การจอง
+    </a>
+
+    <a href="scan.html" class="nav-center">
+        <span class="center-icon">
+            <i class="fa-solid fa-qrcode"></i>
+        </span>
+        สแกน
+    </a>
+
+    <a href="rewards.html">
+        <i class="fa-solid fa-gift"></i>
+        สิทธิพิเศษ
+    </a>
+
+<a href="more.html">
+    <i class="fa-solid fa-ellipsis"></i>
+    เพิ่มเติม
+</a>
+
+</nav>
+<script
+ src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+
+// ===== Notification Filters =====
+
+let activeNotificationFilter = "all";
+
+let notifications = [];
+
+let notificationUser = null;
+
+const notificationButtons =
+    document.querySelectorAll(
+        ".notification-filters button"
+    );
+
+notificationButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeNotificationFilter =
+            button.dataset.filter;
+
+        notificationButtons.forEach(item => {
+
+            item.classList.toggle(
+                "active",
+                item === button
+            );
+
+        });
+
+        renderNotifications();
+
+    });
+
+});
+
+
+// ===== Notification Data =====
+
+async function loadNotifications() {
+
+    const list = document.getElementById(
+        "notification-list"
+    );
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError) throw authError;
+
+        if (!user) {
+
+            window.location.replace("signup.html");
+            return;
+
+        }
+
+        notificationUser = user;
+
+        const { data, error } = await client
+            .from("notifications")
+            .select("*")
+            .eq("user_id", user.id)
+            .order("created_at", {
+                ascending: false
+            });
+
+        if (error) throw error;
+
+        notifications = data;
+
+        renderNotifications();
+
+    } catch (error) {
+
+        console.error(
+            "Notifications Error:", error
+        );
+
+        list.textContent =
+            "ไม่สามารถโหลดการแจ้งเตือนได้";
+
+    }
+
+}
+// ===== Mark Notifications As Read =====
+
+let isNotificationUpdating = false;
+
+async function markNotificationsRead(notificationId = null) {
+
+    if (!notificationUser || isNotificationUpdating) return;
+
+    isNotificationUpdating = true;
+
+    const readAllButton = document.getElementById(
+        "notification-read-all"
+    );
+
+    readAllButton.disabled = true;
+
+    try {
+
+        let query = client
+            .from("notifications")
+            .update({
+                is_read: true
+            })
+            .eq("user_id", notificationUser.id)
+            .eq("is_read", false);
+
+        if (notificationId !== null) {
+
+            query = query.eq("id", notificationId);
+
+        }
+
+        const { data, error } = await query.select("id");
+
+        if (error) throw error;
+
+        const updatedIds = new Set(
+            data.map(item => item.id)
+        );
+
+        notifications.forEach(item => {
+
+            if (updatedIds.has(item.id)) {
+
+                item.is_read = true;
+
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Mark Notification Error:", error
+        );
+
+        alert("ไม่สามารถบันทึกสถานะการอ่านได้");
+
+    } finally {
+
+        isNotificationUpdating = false;
+
+        renderNotifications();
+
+    }
+
+}
+// ===== Notification Appearance =====
+
+function getNotificationAppearance(item) {
+
+    const title = item.title || "";
+
+    if (title === "เช็กอินสำเร็จ") {
+        return {
+            icon: "fa-qrcode",
+            theme: "green"
+        };
+    }
+
+    if (title === "เช็กเอาต์สำเร็จ") {
+        return {
+            icon: "fa-right-from-bracket",
+            theme: "blue"
+        };
+    }
+
+    if (title === "ยกเลิกการจองสำเร็จ") {
+        return {
+            icon: "fa-calendar-xmark",
+            theme: "red"
+        };
+    }
+
+    if (title === "ชำระค่าจอดรถสำเร็จ") {
+        return {
+            icon: "fa-wallet",
+            theme: "green"
+        };
+    }
+
+    if (title === "เติมเงินสำเร็จ") {
+        return {
+            icon: "fa-circle-plus",
+            theme: "green"
+        };
+    }
+
+    if (title.includes("WangMai Points")) {
+        return {
+            icon: "fa-coins",
+            theme: "gold"
+        };
+    }
+
+    if (title === "แลกสิทธิพิเศษสำเร็จ") {
+        return {
+            icon: "fa-ticket",
+            theme: "gold"
+        };
+    }
+
+    if (item.category === "booking") {
+        return {
+            icon: "fa-calendar-check",
+            theme: "blue"
+        };
+    }
+
+    return {
+        icon: "fa-bell",
+        theme: "blue"
+    };
+
+}
+// ===== Render Notifications =====
+
+function renderNotifications() {
+
+    const list = document.getElementById(
+        "notification-list"
+    );
+
+    const unread = notifications.filter(
+        item => !item.is_read
+    ).length;
+    document.getElementById(
+    "notification-read-all"
+    ).disabled =
+    unread === 0 || isNotificationUpdating;
+
+    document.getElementById(
+        "notification-unread"
+    ).textContent =
+        `ยังไม่ได้อ่าน ${unread} รายการ`;
+
+    const filtered = notifications.filter(item =>
+
+        activeNotificationFilter === "all" ||
+        item.category === activeNotificationFilter
+
+    );
+
+    list.replaceChildren();
+
+    if (filtered.length === 0) {
+
+        list.innerHTML = `
+            <div class="notification-empty">
+                <i class="fa-regular fa-bell"></i>
+                <h3>ยังไม่มีการแจ้งเตือน</h3>
+                <p>การแจ้งเตือนของคุณจะแสดงที่นี่</p>
+            </div>
+        `;
+
+        return;
+
+    }
+    filtered.forEach(item => {
+
+        const card = document.createElement("div");
+
+        card.className = item.is_read
+            ? "notification-card"
+            : "notification-card unread";
+
+const appearance =
+    getNotificationAppearance(item);
+
+const iconBox = document.createElement("div");
+
+iconBox.className =
+    "notification-icon " + appearance.theme;
+
+const icon = document.createElement("i");
+
+icon.className =
+    "fa-solid " + appearance.icon;
+
+iconBox.appendChild(icon);        const info = document.createElement("div");
+
+        info.className = "notification-info";
+
+        const title = document.createElement("h3");
+
+        title.textContent = item.title;
+
+        const message = document.createElement("p");
+
+        message.textContent = item.message;
+
+        const time = document.createElement("small");
+
+        time.textContent =
+            new Date(item.created_at)
+                .toLocaleString("th-TH", {
+                    timeZone: "Asia/Bangkok",
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+
+        info.append(title, message, time);
+
+        card.append(iconBox, info);
+
+        if (!item.is_read) {
+
+            const dot = document.createElement("span");
+
+            dot.className = "notification-dot";
+
+            card.appendChild(dot);
+
+        }
+if (!item.is_read) {
+
+    card.tabIndex = 0;
+
+    card.setAttribute("role", "button");
+
+    card.addEventListener("click", () => {
+
+        markNotificationsRead(item.id);
+
+    });
+
+    card.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            markNotificationsRead(item.id);
+
+        }
+
+    });
+
+}
+        list.appendChild(card);
+
+    });
+
+}
+document.getElementById(
+    "notification-read-all"
+).addEventListener("click", () => {
+
+    markNotificationsRead();
+
+});
+loadNotifications();
+
+</script>
+</body>
+</html>

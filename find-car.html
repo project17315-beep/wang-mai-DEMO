@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WangMai Find My Car</title>
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+</head>
+<body>
+    <header class="points-header">
+
+    <a href="index.html#home">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2>ค้นหารถของฉัน</h2>
+
+</header>
+<main class="find-car-page">
+
+    <div class="find-car-card">
+
+        <div class="find-car-top">
+
+            <div class="find-car-icon">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+
+            <div class="find-car-info">
+                <small>รถที่กำลังจอด</small>
+                <h2 id="find-car-plate">--</h2>
+            </div>
+
+            <span id="find-car-slot">--</span>
+
+        </div>
+
+        <div class="find-car-status">
+
+            <h3 id="find-car-location">
+                กำลังโหลดข้อมูล
+            </h3>
+
+            <p id="find-car-status">
+                กำลังตรวจสอบรายการจอง...
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="find-car-map-card">
+
+        <div id="find-car-map"></div>
+
+        <button id="find-car-gps"
+                type="button"
+                aria-label="ตำแหน่งของฉัน"
+                disabled>
+
+            <i class="fa-solid fa-location-crosshairs"></i>
+
+        </button>
+
+    </div>
+
+    <div class="find-car-details">
+
+        <div>
+            <small>ช่องจอดรถ</small>
+            <h2 id="find-car-slot-detail">--</h2>
+        </div>
+
+        <div>
+            <small>ระยะทางแนวตรง</small>
+            <h2 id="find-car-distance">--</h2>
+        </div>
+
+    </div>
+
+    <button type="button"
+            id="find-car-route"
+            disabled>
+
+        <i class="fa-solid fa-location-arrow"></i>
+        นำทางกลับไปยังรถ
+
+    </button>
+
+    <button type="button"
+            id="find-car-share"
+            disabled>
+
+        <i class="fa-solid fa-share-nodes"></i>
+        แชร์ตำแหน่งรถ
+
+    </button>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+
+// ===== Find My Car Map =====
+
+const findCarMap = L.map("find-car-map", {
+    zoomControl: false
+}).setView([14.9799, 102.0977], 15);
+
+L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+).addTo(findCarMap);
+
+L.control.zoom({
+    position: "bottomright"
+}).addTo(findCarMap);
+// ===== Find My Car GPS =====
+
+const findCarGpsButton =
+    document.getElementById("find-car-gps");
+
+let findCarUserMarker = null;
+let findCarUserCircle = null;
+
+findCarGpsButton.disabled = false;
+
+findCarGpsButton.addEventListener("click", () => {
+
+    findCarGpsButton.disabled = true;
+
+    findCarMap.locate({
+        setView: false,
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
+    });
+
+});
+
+findCarMap.on("locationfound", function(e) {
+
+    if (findCarUserMarker) {
+        findCarMap.removeLayer(findCarUserMarker);
+    }
+
+    if (findCarUserCircle) {
+        findCarMap.removeLayer(findCarUserCircle);
+    }
+
+    findCarUserCircle = L.circle(e.latlng, {
+        radius: e.accuracy,
+        color: "#4285f4",
+        weight: 1,
+        fillOpacity: 0.12
+    }).addTo(findCarMap);
+
+    findCarUserMarker = L.circleMarker(e.latlng, {
+        radius: 8,
+        color: "#ffffff",
+        weight: 3,
+        fillColor: "#4285f4",
+        fillOpacity: 1
+    }).addTo(findCarMap);
+
+    findCarUserMarker.bindPopup("ตำแหน่งของคุณ");
+
+    findCarMap.flyTo(e.latlng, 17);
+updateCarDistance();
+    findCarGpsButton.disabled = false;
+
+});
+
+findCarMap.on("locationerror", function() {
+
+    findCarGpsButton.disabled = false;
+
+    alert("ไม่สามารถระบุตำแหน่งได้ กรุณาเปิด GPS");
+
+});
+// ===== โหลดข้อมูลรถที่กำลังจอด =====
+
+let parkedCarPosition = null;
+let parkedCarMarker = null;
+
+async function loadMyCar() {
+
+    const status = document.getElementById(
+        "find-car-status"
+    );
+
+    const locationName = document.getElementById(
+        "find-car-location"
+    );
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !user) {
+
+            locationName.textContent = "กรุณาเข้าสู่ระบบ";
+            status.textContent = "เข้าสู่ระบบเพื่อค้นหารถของคุณ";
+
+            return;
+        }
+
+        // ค้นหารายการที่เช็กอินแล้ว แต่ยังไม่เช็กเอาต์
+
+        const { data: booking, error: bookingError } =
+            await client
+                .from("bookings")
+                .select("id, slot_id, license_plate, checked_in_at")
+                .eq("user_id", user.id)
+                .in("status", ["booked", "checked_in"])
+                .not("checked_in_at", "is", null)
+                .is("checked_out_at", null)
+                .order("checked_in_at", {
+                    ascending: false
+                })
+                .limit(1)
+                .maybeSingle();
+
+        if (bookingError) throw bookingError;
+
+        if (!booking) {
+
+            locationName.textContent = "ไม่พบรถที่กำลังจอด";
+
+            status.textContent =
+                "กรุณาจองที่จอดรถและเช็กอินก่อนใช้งาน";
+
+            return;
+        }
+
+        // โหลดพิกัดช่องจอด
+
+        const { data: slot, error: slotError } =
+            await client
+                .from("parking_slots")
+                .select("id, zone, latitude, longitude")
+                .eq("id", booking.slot_id)
+                .single();
+
+        if (slotError) throw slotError;
+
+        // แสดงข้อมูลบนการ์ด
+
+        document.getElementById(
+            "find-car-plate"
+        ).textContent = booking.license_plate;
+
+        document.getElementById(
+            "find-car-slot"
+        ).textContent = booking.slot_id;
+
+        document.getElementById(
+            "find-car-slot-detail"
+        ).textContent = booking.slot_id;
+
+        locationName.textContent =
+            "พื้นที่จอดรถทดลอง";
+
+        status.textContent =
+            "เช็กอินแล้ว · กำลังจอดรถ";
+
+        // ตรวจสอบพิกัด
+
+        if (slot.latitude == null ||
+            slot.longitude == null) {
+
+            status.textContent = "ไม่พบพิกัดพื้นที่จอดรถ";
+            return;
+
+        }
+
+        const lat = Number(slot.latitude);
+        const lng = Number(slot.longitude);
+
+        if (!Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            Math.abs(lat) > 90 ||
+            Math.abs(lng) > 180) {
+
+            status.textContent = "พิกัดที่จอดรถไม่ถูกต้อง";
+            return;
+
+        }
+
+        parkedCarPosition = L.latLng(lat, lng);
+
+        parkedCarMarker = L.marker(
+            parkedCarPosition
+        ).addTo(findCarMap);
+
+        parkedCarMarker.bindPopup(
+            "พื้นที่จอดรถของคุณ"
+        );
+        findCarMap.setView(
+            parkedCarPosition, 17
+        );
+        document.getElementById(
+    "find-car-route"
+).disabled = false;
+
+document.getElementById(
+    "find-car-share"
+).disabled = false;
+
+updateCarDistance();
+    } catch (error) {
+        console.error("Find My Car Error:", error);
+        locationName.textContent =
+            "โหลดข้อมูลไม่สำเร็จ";
+        status.textContent =
+            "กรุณาลองใหม่อีกครั้ง";
+    }
+}
+// ===== คำนวณระยะทางไปยังรถ =====
+
+function updateCarDistance() {
+
+    const distanceElement =
+        document.getElementById("find-car-distance");
+
+    if (!parkedCarPosition || !findCarUserMarker) {
+
+        distanceElement.textContent = "--";
+
+        return;
+    }
+
+    const userPosition =
+        findCarUserMarker.getLatLng();
+
+    const distance = findCarMap.distance(
+        userPosition,
+        parkedCarPosition
+    );
+
+    distanceElement.textContent =
+        distance < 1000
+            ? Math.round(distance) + " ม."
+            : (distance / 1000).toFixed(2) + " กม.";
+
+}
+// ===== นำทางกลับไปยังรถ =====
+
+document.getElementById("find-car-route")
+    .addEventListener("click", () => {
+
+        if (!parkedCarPosition) return;
+
+        const destination =
+            parkedCarPosition.lat + "," +
+            parkedCarPosition.lng;
+
+        const url =
+            "https://www.google.com/maps/dir/" +
+            "?api=1&destination=" +
+            encodeURIComponent(destination) +
+            "&travelmode=walking";
+
+        window.open(
+            url,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    });
+    // ===== แชร์ตำแหน่งรถ =====
+
+document.getElementById("find-car-share")
+    .addEventListener("click", async () => {
+
+        if (!parkedCarPosition) return;
+
+        const url =
+            "https://www.google.com/maps/search/" +
+            "?api=1&query=" +
+            parkedCarPosition.lat + "," +
+            parkedCarPosition.lng;
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share({
+                    title: "WangMai - ตำแหน่งรถ",
+                    text: "นี่คือตำแหน่งพื้นที่จอดรถของฉัน",
+                    url: url
+                });
+
+            } else {
+
+                await navigator.clipboard.writeText(url);
+
+                alert("คัดลอกลิงก์ตำแหน่งเรียบร้อยแล้ว");
+
+            }
+
+        } catch (error) {
+
+            if (error.name === "AbortError") return;
+
+            prompt("คัดลอกลิงก์ตำแหน่งรถ", url);
+
+        }
+
+    });
+loadMyCar();
+</script>
+<nav class="bottom-nav" aria-label="เมนูหลัก">
+
+    <a href="index.html#home">
+        <i class="fa-solid fa-house"></i>
+        หน้าหลัก
+    </a>
+
+    <a href="index.html#bookings">
+        <i class="fa-solid fa-clipboard-list"></i>
+        การจอง
+    </a>
+
+    <a href="scan.html" class="nav-center">
+        <span class="center-icon">
+            <i class="fa-solid fa-qrcode"></i>
+        </span>
+        สแกน
+    </a>
+
+    <a href="rewards.html">
+        <i class="fa-solid fa-gift"></i>
+        สิทธิพิเศษ
+    </a>
+
+    <a href="signup.html">
+        <i class="fa-solid fa-ellipsis"></i>
+        เพิ่มเติม
+    </a>
+
+</nav>
+</body>
+</html>
