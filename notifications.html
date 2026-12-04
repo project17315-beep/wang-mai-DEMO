@@ -8,6 +8,7 @@
 
 <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="i18n.js?v=29"></script>
 </head>
 <body>
 <header class="points-header">
@@ -16,16 +17,21 @@
         <i class="fa-solid fa-arrow-left"></i>
     </a>
 
-    <h2>การแจ้งเตือน</h2>
+    <h2 data-i18n="notifications">
+        การแจ้งเตือน
+    </h2>
 
 </header>
+
 <main class="notifications-page">
 
     <div class="notification-heading">
 
         <div>
 
-            <h3>การแจ้งเตือนของคุณ</h3>
+            <h3 data-i18n="notification_title">
+                การแจ้งเตือนของคุณ
+            </h3>
 
             <p id="notification-unread">
                 ยังไม่ได้อ่าน 0 รายการ
@@ -35,6 +41,7 @@
 
         <button type="button"
                 id="notification-read-all"
+                data-i18n="notification_read_all"
                 disabled>
 
             อ่านทั้งหมด
@@ -49,28 +56,32 @@
 
         <button type="button"
                 class="active"
-                data-filter="all">
+                data-filter="all"
+                data-i18n="filter_all">
 
             ทั้งหมด
 
         </button>
 
         <button type="button"
-                data-filter="booking">
+                data-filter="booking"
+                data-i18n="bookings">
 
             การจอง
 
         </button>
 
         <button type="button"
-                data-filter="wallet">
+                data-filter="wallet"
+                data-i18n="notification_finance">
 
             การเงิน
 
         </button>
 
         <button type="button"
-                data-filter="reward">
+                data-filter="reward"
+                data-i18n="rewards">
 
             สิทธิพิเศษ
 
@@ -78,8 +89,11 @@
 
     </div>
 
-    <h3 class="notification-section-title">
+    <h3 class="notification-section-title"
+        data-i18n="notification_latest">
+
         รายการล่าสุด
+
     </h3>
 
     <div id="notification-list">
@@ -88,45 +102,50 @@
 
             <i class="fa-regular fa-bell"></i>
 
-            <h3>ยังไม่มีการแจ้งเตือน</h3>
+            <h3 data-i18n="notification_empty">
+                ยังไม่มีการแจ้งเตือน
+            </h3>
 
-            <p>
+            <p data-i18n="notification_empty_description">
+
                 การแจ้งเตือนของคุณจะแสดงที่นี่
+
             </p>
 
         </div>
 
     </div>
 
-</main> 
+</main>
+
 <nav class="bottom-nav" aria-label="เมนูหลัก">
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-<a href="more.html">
-    <i class="fa-solid fa-ellipsis"></i>
-    เพิ่มเติม
-</a>
+    <a href="more.html" class="nav-more">
+        <i class="fa-solid fa-ellipsis"></i>
+        <span data-i18n="more">เพิ่มเติม</span>
+    </a>
 
 </nav>
 <script
@@ -221,8 +240,8 @@ async function loadNotifications() {
             "Notifications Error:", error
         );
 
-        list.textContent =
-            "ไม่สามารถโหลดการแจ้งเตือนได้";
+      list.textContent =
+    t("notification_load_failed");
 
     }
 
@@ -283,7 +302,7 @@ async function markNotificationsRead(notificationId = null) {
             "Mark Notification Error:", error
         );
 
-        alert("ไม่สามารถบันทึกสถานะการอ่านได้");
+        alert(t("notification_read_failed"));
 
     } finally {
 
@@ -362,6 +381,197 @@ function getNotificationAppearance(item) {
     };
 
 }
+// ===== Notification Language =====
+
+function notificationLocale() {
+
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    return locales[getLanguage()] || "th-TH";
+
+}
+
+function translateNotificationTitle(title) {
+
+    title = title || "";
+
+    const pointsMatch = title.match(
+        /^ได้รับ\s+(\d+)\s+WangMai Points$/
+    );
+
+    if (pointsMatch) {
+
+        return t("notification_points_received")
+            .replace("{points}", pointsMatch[1]);
+
+    }
+
+    const titleKeys = {
+
+        "จองที่จอดรถสำเร็จ":
+            "booking_success",
+
+        "เช็กอินสำเร็จ":
+            "notification_checkin",
+
+        "เช็กเอาต์สำเร็จ":
+            "notification_checkout",
+
+        "ยกเลิกการจองสำเร็จ":
+            "notification_cancel",
+
+        "ชำระค่าจอดรถสำเร็จ":
+            "notification_payment",
+
+        "เติมเงินสำเร็จ":
+            "notification_topup",
+
+        "แลกสิทธิพิเศษสำเร็จ":
+            "notification_reward"
+
+    };
+
+    const key = titleKeys[title];
+
+    return key ? t(key) : title;
+
+}
+// ===== Translate Notification Message =====
+
+function translateNotificationMessage(item) {
+
+    const message = (item.message || "").trim();
+
+    let match;
+
+    // ===== จองที่จอดรถ =====
+
+    match = message.match(
+        /^คุณจองช่องจอด (.+?) เรียบร้อยแล้ว กรุณาเช็กอินเมื่อถึงที่จอดรถ$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_booking")
+            .replace("{slot}", match[1]);
+
+    }
+
+    // ===== เช็กอิน =====
+
+    match = message.match(
+        /^คุณเช็กอินช่องจอด (.+?) เรียบร้อยแล้ว เริ่มนับเวลาจอดรถ$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_checkin")
+            .replace("{slot}", match[1]);
+
+    }
+
+    // ===== เช็กเอาต์ =====
+
+    match = message.match(
+        /^คุณออกจากช่องจอด (.+?) เรียบร้อยแล้ว กรุณาตรวจสอบค่าจอดรถ$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_checkout")
+            .replace("{slot}", match[1]);
+
+    }
+
+    // ===== ยกเลิกการจอง =====
+
+    match = message.match(
+        /^รายการจองช่องจอด (.+?) ถูกยกเลิกแล้ว$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_cancel")
+            .replace("{slot}", match[1]);
+
+    }
+
+    // ===== ชำระค่าจอดรถ =====
+
+    match = message.match(
+        /^คุณชำระค่าจอดรถช่อง (.+?) จำนวน ฿([\d,.]+) เรียบร้อยแล้ว$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_payment")
+            .replace("{slot}", match[1])
+            .replace("{amount}", match[2]);
+
+    }
+
+    // ===== เติมเงินจำลอง =====
+
+    match = message.match(
+        /^คุณเติมเงินจำลองเข้า WangMai Wallet จำนวน ฿([\d,.]+) เรียบร้อยแล้ว$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_topup")
+            .replace("{amount}", match[1]);
+
+    }
+
+    // ===== แลกคูปอง =====
+
+    match = message.match(
+        /^คุณใช้ ([\d,]+) แต้ม แลกรับคูปองส่วนลดค่าจอดรถ ([\d,.]+) บาท เรียบร้อยแล้ว$/
+    );
+
+    if (match) {
+
+        return t("notification_msg_redeem")
+            .replace("{points}", match[1])
+            .replace("{amount}", match[2]);
+
+    }
+
+    // ===== คะแนนสะสม =====
+
+    if (message === "จอดรถสำเร็จ") {
+
+        return t("points_activity_checkout");
+
+    }
+
+    if (message === "เขียนรีวิวสถานที่จอดรถ") {
+
+        return t("points_activity_review");
+
+    }
+
+    if (message === "คะแนนต้อนรับสมาชิกใหม่") {
+
+        return t("points_activity_signup");
+
+    }
+
+    if (message === "คะแนนสำหรับทดสอบระบบ") {
+
+        return t("points_activity_test_bonus");
+
+    }
+
+    // ข้อความที่ยังไม่รองรับ ให้แสดงต้นฉบับ
+
+    return message;
+
+}
 // ===== Render Notifications =====
 
 function renderNotifications() {
@@ -378,11 +588,13 @@ function renderNotifications() {
     ).disabled =
     unread === 0 || isNotificationUpdating;
 
-    document.getElementById(
-        "notification-unread"
-    ).textContent =
-        `ยังไม่ได้อ่าน ${unread} รายการ`;
-
+document.getElementById(
+    "notification-unread"
+).textContent =
+    t("notification_unread").replace(
+        "{count}",
+        unread.toLocaleString(notificationLocale())
+    );
     const filtered = notifications.filter(item =>
 
         activeNotificationFilter === "all" ||
@@ -397,8 +609,8 @@ function renderNotifications() {
         list.innerHTML = `
             <div class="notification-empty">
                 <i class="fa-regular fa-bell"></i>
-                <h3>ยังไม่มีการแจ้งเตือน</h3>
-                <p>การแจ้งเตือนของคุณจะแสดงที่นี่</p>
+                <h3>${t("notification_empty")}</h3>
+<p>${t("notification_empty_description")}</p>
             </div>
         `;
 
@@ -432,17 +644,18 @@ iconBox.appendChild(icon);        const info = document.createElement("div");
 
         const title = document.createElement("h3");
 
-        title.textContent = item.title;
+        title.textContent =
+    translateNotificationTitle(item.title);
 
         const message = document.createElement("p");
 
-        message.textContent = item.message;
-
+message.textContent =
+    translateNotificationMessage(item);
         const time = document.createElement("small");
 
         time.textContent =
             new Date(item.created_at)
-                .toLocaleString("th-TH", {
+               .toLocaleString(notificationLocale(), {
                     timeZone: "Asia/Bangkok",
                     dateStyle: "medium",
                     timeStyle: "short"
@@ -498,6 +711,14 @@ document.getElementById(
     markNotificationsRead();
 
 });
+document.title =
+    t("notifications") + " | WangMai";
+
+document.getElementById(
+    "notification-unread"
+).textContent =
+    t("notification_unread").replace("{count}", "0");
+
 loadNotifications();
 
 </script>

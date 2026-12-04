@@ -13,116 +13,133 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+<script src="i18n.js?v=29"></script>
 </head>
 
 <body>
 
-    <header class="points-header">
+<header class="points-header">
 
-        <a href="points.html">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
+    <a href="points.html">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
 
-        <h2>สิทธิพิเศษ</h2>
+    <h2 data-i18n="rewards">
+        สิทธิพิเศษ
+    </h2>
 
-    </header>
+</header>
 
-    <main class="rewards-page">
+<main class="rewards-page">
 
-        <div class="points-card">
+    <div class="points-card">
 
-            <h2>WangMai Rewards</h2>
+        <h2>WangMai Rewards</h2>
 
-            <i class="fa-solid fa-gift points-icon"></i>
+        <i class="fa-solid fa-gift points-icon"></i>
 
-            <p>คะแนนที่สามารถใช้ได้</p>
+        <p data-i18n="reward_available_points">
+            คะแนนที่สามารถใช้ได้
+        </p>
 
-            <h1 id="reward-balance">--</h1>
+        <h1 id="reward-balance">--</h1>
 
-            <span>แต้ม</span>
+        <span data-i18n="point_unit">
+            แต้ม
+        </span>
 
-        </div>
+    </div>
 
-        <h3>แลกสิทธิพิเศษ</h3>
+    <h3 data-i18n="redeem_rewards">
+        แลกสิทธิพิเศษ
+    </h3>
 
-        <div id="reward-list">
+    <div id="reward-list">
 
-            <div class="reward-card">
+        <div class="reward-card">
 
-                <div class="reward-price">
-                    ฿10
-                </div>
-
-                <div class="reward-info">
-
-                    <h3>ส่วนลดค่าจอดรถ 10 บาท</h3>
-
-                    <p>ใช้ 100 แต้ม</p>
-
-                    <button class="redeem-button"
-                            data-discount="10"
-                            disabled>
-                        แลกสิทธิพิเศษ
-                    </button>
-
-                </div>
-
+            <div class="reward-price">
+                ฿10
             </div>
 
-            <div class="reward-card">
+            <div class="reward-info">
 
-                <div class="reward-price">
-                    ฿30
-                </div>
+                <h3>ส่วนลดค่าจอดรถ 10 บาท</h3>
 
-                <div class="reward-info">
+                <p>ใช้ 100 แต้ม</p>
 
-                    <h3>ส่วนลดค่าจอดรถ 30 บาท</h3>
+                <button class="redeem-button"
+                        data-discount="10"
+                        disabled>
 
-                    <p>ใช้ 300 แต้ม</p>
+                    แลกสิทธิพิเศษ
 
-                    <button class="redeem-button"
-                            data-discount="30"
-                            disabled>
-                        แลกสิทธิพิเศษ
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="reward-card">
-
-                <div class="reward-price">
-                    ฿50
-                </div>
-
-                <div class="reward-info">
-
-                    <h3>ส่วนลดค่าจอดรถ 50 บาท</h3>
-
-                    <p>ใช้ 500 แต้ม</p>
-
-                    <button class="redeem-button"
-                            data-discount="50"
-                            disabled>
-                        แลกสิทธิพิเศษ
-                    </button>
-
-                </div>
+                </button>
 
             </div>
 
         </div>
 
-        <h3>คูปองของฉัน</h3>
+        <div class="reward-card">
 
-        <div id="my-coupons">
-            กำลังโหลดคูปอง...
+            <div class="reward-price">
+                ฿30
+            </div>
+
+            <div class="reward-info">
+
+                <h3>ส่วนลดค่าจอดรถ 30 บาท</h3>
+
+                <p>ใช้ 300 แต้ม</p>
+
+                <button class="redeem-button"
+                        data-discount="30"
+                        disabled>
+
+                    แลกสิทธิพิเศษ
+
+                </button>
+
+            </div>
+
         </div>
 
-    </main>
+        <div class="reward-card">
+
+            <div class="reward-price">
+                ฿50
+            </div>
+
+            <div class="reward-info">
+
+                <h3>ส่วนลดค่าจอดรถ 50 บาท</h3>
+
+                <p>ใช้ 500 แต้ม</p>
+
+                <button class="redeem-button"
+                        data-discount="50"
+                        disabled>
+
+                    แลกสิทธิพิเศษ
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h3 data-i18n="my_coupons">
+        คูปองของฉัน
+    </h3>
+
+    <div id="my-coupons">
+        กำลังโหลดคูปอง...
+    </div>
+
+</main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -150,6 +167,55 @@ const buttons =
 let isRedeeming = false;
 let currentBalance = null;
 
+// ===== Reward Language =====
+
+function rewardLocale() {
+
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    return locales[getLanguage()] || "th-TH";
+
+}
+
+function rewardNumber(value) {
+
+    return Number(value).toLocaleString(
+        rewardLocale()
+    );
+
+}
+
+// ===== แปลรายละเอียดการ์ดสิทธิพิเศษ =====
+
+buttons.forEach(button => {
+
+    const discount =
+        Number(button.dataset.discount);
+
+    const required = discount * 10;
+
+    const card = button.closest(".reward-card");
+
+    card.querySelector(".reward-info h3").textContent =
+        t("reward_parking_discount").replace(
+            "{amount}",
+            rewardNumber(discount)
+        );
+
+    card.querySelector(".reward-info p").textContent =
+        t("reward_required_points").replace(
+            "{points}",
+            rewardNumber(required)
+        );
+
+});
+
+// ===== อัปเดตปุ่มแลกสิทธิพิเศษ =====
+
 function updateButtons() {
 
     buttons.forEach(button => {
@@ -165,21 +231,39 @@ function updateButtons() {
             currentBalance < required;
 
         button.textContent = isRedeeming
-            ? "กำลังดำเนินการ..."
+
+            ? t("processing")
+
             : currentBalance === null
-            ? "ไม่สามารถแลกได้"
+
+            ? t("reward_unavailable")
+
             : currentBalance >= required
-            ? "แลกสิทธิพิเศษ"
-            : `ขาดอีก ${required - currentBalance} แต้ม`;
+
+            ? t("redeem_rewards")
+
+            : t("reward_missing_points").replace(
+                "{points}",
+                rewardNumber(
+                    required - currentBalance
+                )
+            );
 
     });
 
 }
 
+// ===== โหลดคะแนนและคูปอง =====
+
 async function loadRewards() {
 
     currentBalance = null;
+
     balanceElement.textContent = "--";
+
+    couponElement.textContent =
+        t("coupons_loading");
+
     updateButtons();
 
     try {
@@ -188,9 +272,12 @@ async function loadRewards() {
             await client.auth.getUser();
 
         if (authError || !user) {
+
             couponElement.textContent =
-                "กรุณาเข้าสู่ระบบ";
+                t("wallet_login_required");
+
             return;
+
         }
 
         const { data: transactions, error: pointError } =
@@ -202,11 +289,12 @@ async function loadRewards() {
         if (pointError) throw pointError;
 
         currentBalance = transactions.reduce(
-            (sum, item) => sum + item.points, 0
+            (sum, item) => sum + Number(item.points),
+            0
         );
 
         balanceElement.textContent =
-            currentBalance.toLocaleString("th-TH");
+            rewardNumber(currentBalance);
 
         const { data: coupons, error: couponError } =
             await client
@@ -222,45 +310,75 @@ async function loadRewards() {
         couponElement.replaceChildren();
 
         if (coupons.length === 0) {
+
             couponElement.textContent =
-                "คุณยังไม่มีคูปองส่วนลด";
+                t("no_coupons");
+
         }
 
         coupons.forEach(coupon => {
 
-            const card = document.createElement("div");
+            const card =
+                document.createElement("div");
+
             card.className = "my-coupon-card";
 
-            const title = document.createElement("h4");
+            const title =
+                document.createElement("h4");
 
             title.textContent =
-                `ส่วนลด ${coupon.discount_amount} บาท`;
+                t("coupon_value").replace(
+                    "{amount}",
+                    rewardNumber(
+                        coupon.discount_amount
+                    )
+                );
 
-            const code = document.createElement("span");
+            const code =
+                document.createElement("span");
+
             code.className = "coupon-code";
+
             code.textContent = coupon.coupon_code;
 
-            const expiry = document.createElement("p");
+            const expiry =
+                document.createElement("p");
+
             expiry.className = "coupon-expiry";
 
             expiry.textContent =
-                "หมดอายุ: " +
-                new Date(coupon.expires_at)
-                    .toLocaleDateString("th-TH", {
-                        timeZone: "Asia/Bangkok"
-                    });
+                t("coupon_expiry") + ": " +
 
-            const status = document.createElement("p");
+                new Date(coupon.expires_at)
+                    .toLocaleDateString(
+                        rewardLocale(),
+                        {
+                            timeZone: "Asia/Bangkok"
+                        }
+                    );
+
+            const status =
+                document.createElement("p");
 
             status.textContent =
+
                 coupon.status === "used"
-                ? "สถานะ: ใช้แล้ว"
+
+                ? t("coupon_used")
+
                 : coupon.status === "expired" ||
                   new Date(coupon.expires_at) <= new Date()
-                ? "สถานะ: หมดอายุ"
-                : "สถานะ: ยังไม่ได้ใช้";
 
-            card.append(title, code, expiry, status);
+                ? t("coupon_expired")
+
+                : t("coupon_unused");
+
+            card.append(
+                title,
+                code,
+                expiry,
+                status
+            );
 
             couponElement.appendChild(card);
 
@@ -268,13 +386,14 @@ async function loadRewards() {
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Rewards Error:", error);
 
         currentBalance = null;
+
         balanceElement.textContent = "--";
 
         couponElement.textContent =
-            "โหลดข้อมูลไม่สำเร็จ";
+            t("load_failed");
 
     } finally {
 
@@ -283,6 +402,8 @@ async function loadRewards() {
     }
 
 }
+
+// ===== ระบบแลกสิทธิพิเศษ =====
 
 buttons.forEach(button => {
 
@@ -301,12 +422,25 @@ buttons.forEach(button => {
         ) return;
 
         const confirmed = confirm(
-            `ใช้ ${required} แต้ม แลกส่วนลด ${discount} บาท?`
+
+            t("reward_confirm")
+
+                .replace(
+                    "{points}",
+                    rewardNumber(required)
+                )
+
+                .replace(
+                    "{amount}",
+                    rewardNumber(discount)
+                )
+
         );
 
         if (!confirmed) return;
 
         isRedeeming = true;
+
         updateButtons();
 
         try {
@@ -319,19 +453,22 @@ buttons.forEach(button => {
             if (error) throw error;
 
             alert(
-                "แลกคูปองสำเร็จ!\nรหัส: " + data
+                t("reward_success") + "\n" +
+                t("coupon_code") + ": " + data
             );
 
         } catch (error) {
 
-            console.error(error);
-            alert(error.message || "แลกคูปองไม่สำเร็จ");
+            console.error("Redeem Error:", error);
+
+            alert(t("reward_failed"));
 
         } finally {
 
             await loadRewards();
 
             isRedeeming = false;
+
             updateButtons();
 
         }
@@ -341,37 +478,35 @@ buttons.forEach(button => {
 });
 
 loadRewards();
-
 </script>
 <nav class="bottom-nav" aria-label="เมนูหลัก">
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html" aria-current="page">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-    <a href="signup.html">
+    <a href="more.html" class="nav-more">
         <i class="fa-solid fa-ellipsis"></i>
-        เพิ่มเติม
+        <span data-i18n="more">เพิ่มเติม</span>
     </a>
 
-</nav>
-</body>
+</nav></body>
 </html>

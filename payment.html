@@ -1,4 +1,4 @@
-ต่อเลย<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 
 <head>
@@ -13,7 +13,9 @@
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
+
+        <script src="i18n.js?v=29"></script>
+    </head>
 
 <body>
 
@@ -25,7 +27,7 @@
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
 
-            <h2>ชำระค่าจอดรถ</h2>
+            <h2 data-i18n="payment_title">ชำระค่าจอดรถ</h2>
 
         </header>
 
@@ -33,8 +35,7 @@
 
         <section class="payment-balance">
 
-            <p>ยอดที่ต้องชำระ</p>
-
+            <p data-i18n="payment_amount_due">ยอดที่ต้องชำระ</p>
             <h1 id="payment-total">฿0.00</h1>
 
             <p id="payment-slot">กำลังโหลดข้อมูล...</p>
@@ -45,25 +46,25 @@
 
         <section class="payment-section">
 
-            <h3>รายละเอียดการจอดรถ</h3>
+            <h3 data-i18n="payment_details">รายละเอียดการจอดรถ</h3>
 
             <div class="payment-row">
-                <span>ช่องจอด</span>
+               <span data-i18n="parking_space">ช่องจอด</span>
                 <strong id="bill-slot">-</strong>
             </div>
 
             <div class="payment-row">
-                <span>ระยะเวลาจอด</span>
+                <span data-i18n="parking_duration">ระยะเวลาจอด</span>
                 <strong id="bill-minutes">-</strong>
             </div>
 
             <div class="payment-row">
-                <span>ราคาต่อชั่วโมง</span>
+                <span data-i18n="hourly_price">ราคาต่อชั่วโมง</span>
                 <strong id="bill-rate">-</strong>
             </div>
 
             <div class="payment-row">
-                <span>ค่าจอดรถ</span>
+                <span data-i18n="parking_fee">ค่าจอดรถ</span>
                 <strong id="bill-fee">-</strong>
             </div>
 
@@ -73,7 +74,7 @@
 
         <section class="payment-section">
 
-            <h3>ช่องทางชำระเงิน</h3>
+            <h3 data-i18n="payment_method">ช่องทางชำระเงิน</h3>
 
             <label class="payment-method">
 
@@ -81,7 +82,7 @@
 
                 <div>
                     <strong>WangMai Wallet</strong>
-                    <small>กระเป๋าเงิน WangMai</small>
+                    <small data-i18n="wallet_title">กระเป๋าเงิน WangMai</small>
                     <small id="wallet-balance">
                         ยอดเงินคงเหลือ -
                     </small>
@@ -100,7 +101,7 @@
 
                 <div>
                     <strong>PromptPay</strong>
-                    <small>สแกน QR Code ชำระเงิน</small>
+                    <small data-i18n="payment_qr">สแกน QR Code ชำระเงิน</small>
                 </div>
 
                 <input type="radio"
@@ -114,7 +115,7 @@
                 <i class="fa-solid fa-credit-card"></i>
 
                 <div>
-                    <strong>บัตรเครดิต / เดบิต</strong>
+                    <strong data-i18n="payment_card">บัตรเครดิต / เดบิต</strong>
                     <small>Visa / Mastercard</small>
                 </div>
 
@@ -130,17 +131,17 @@
 
         <section class="payment-section">
 
-            <h3>
-                <i class="fa-solid fa-ticket"></i>
-                คูปองส่วนลด
-            </h3>
-
+<h3>
+    <i class="fa-solid fa-ticket"></i>
+    <span data-i18n="discount_coupon">
+        คูปองส่วนลด
+    </span>
+</h3>
             <select id="coupon-select" disabled>
 
-                <option value="">
-                    ไม่ใช้คูปอง
-                </option>
-
+<option value="" data-i18n="no_coupon">
+    ไม่ใช้คูปอง
+</option>
             </select>
 
         </section>
@@ -149,30 +150,29 @@
 
         <section class="payment-section">
 
-            <h3>สรุปยอดชำระ</h3>
+            <h3 data-i18n="payment_summary">สรุปยอดชำระ</h3>
 
             <div class="payment-row">
-                <span>ค่าจอดรถ</span>
+                <span data-i18n="parking_fee">ค่าจอดรถ</span>
                 <strong id="summary-fee">฿0.00</strong>
             </div>
 
             <div class="payment-row">
-                <span>ส่วนลด</span>
+                <span data-i18n="discount">ส่วนลด</span>
                 <strong id="summary-discount">฿0.00</strong>
             </div>
 
             <hr>
 
             <div class="payment-row">
-                <strong>ยอดสุทธิ</strong>
+                <strong data-i18n="net_total">ยอดสุทธิ</strong>
                 <strong id="summary-total">฿0.00</strong>
             </div>
 
-            <button id="pay-button" disabled>
-                <i class="fa-solid fa-lock"></i>
-                ชำระเงิน
-            </button>
-
+<button id="pay-button" disabled>
+    <i class="fa-solid fa-lock"></i>
+    <span data-i18n="pay_now">ชำระเงิน</span>
+</button>
         </section>
 
     </main>
@@ -194,9 +194,25 @@ const bookingId = new URLSearchParams(
 ).get("booking_id");
 
 function money(value) {
-    return "฿" + Number(value).toFixed(2);
-}
 
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    const locale =
+        locales[getLanguage()] || "th-TH";
+
+    return "฿" + Number(value).toLocaleString(
+        locale,
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
 function showText(id, value) {
     document.getElementById(id).textContent = value;
 }
@@ -209,7 +225,7 @@ async function loadPayment() {
             await client.auth.getUser();
 
         if (authError || !user) {
-            throw new Error("กรุณาเข้าสู่ระบบก่อน");
+            throw new Error(t("wallet_login_required"));
         }
 // ดึงยอดเงิน WangMai Wallet
 
@@ -226,19 +242,19 @@ if (walletError) {
 
     showText(
         "wallet-balance",
-        "ไม่สามารถโหลดยอดเงินได้"
+        t("wallet_balance_failed")
     );
 
 } else {
 
     showText(
         "wallet-balance",
-        "ยอดเงินคงเหลือ " + money(wallet.balance)
+       t("balance") + " " + money(wallet.balance)
     );
 
 }
         if (!bookingId) {
-            throw new Error("กรุณาเลือกรายการจอง");
+            throw new Error(t("payment_select_booking"));
         }
 
         const { data: booking, error } =
@@ -264,24 +280,24 @@ if (walletError) {
 
         if (booking.parking_fee === null ||
             booking.total_amount === null) {
-            throw new Error("รายการนี้ยังไม่มีค่าบริการ");
+            throw new Error(t("payment_no_fee"));
         }
 
         showText(
             "payment-slot",
-            "ช่องจอด " + booking.slot_id
+            t("parking_space") + " " + booking.slot_id
         );
 
         showText("bill-slot", booking.slot_id);
 
         showText(
             "bill-minutes",
-            booking.parking_minutes + " นาที"
+            booking.parking_minutes + " " + t("minute")
         );
 
         showText(
             "bill-rate",
-            money(booking.hourly_rate) + "/ชม."
+            money(booking.hourly_rate) + " " + t("per_hour")
         );
 
         showText(
@@ -330,7 +346,7 @@ if (booking.payment_status === "pending") {
     } else {
 
         couponSelect.replaceChildren(
-            new Option("ไม่ใช้คูปอง", "")
+            new Option(t("no_coupon"), "")
         );
 
         for (const coupon of coupons || []) {
@@ -340,9 +356,9 @@ if (booking.payment_status === "pending") {
 
             option.value = coupon.id;
 
-            option.textContent =
-                "คูปองส่วนลด " +
-                coupon.discount_amount + " บาท";
+option.textContent =
+    t("discount_coupon") + " " +
+    money(coupon.discount_amount);
 
             option.dataset.discount =
                 coupon.discount_amount;
@@ -381,7 +397,7 @@ if (booking.payment_status === "pending") {
             );
             showText(
                 "pay-button",
-                "ชำระเงิน " + money(total)
+                t("pay_now") + " " + money(total)
             );
         };
     }
@@ -425,29 +441,29 @@ if (booking.payment_status === "pending") {
 
         if (isPaying) {
 
-            payButton.textContent = "กำลังชำระเงิน...";
+            payButton.textContent = t("payment_processing");
 
         } else if (method !== "wallet") {
 
             payButton.textContent =
-                "ช่องทางนี้ยังไม่เปิดให้บริการ";
+                t("payment_method_unavailable");
 
         } else if (walletError || !wallet) {
 
             payButton.textContent =
-                "ไม่สามารถตรวจสอบยอดเงินได้";
+                t("payment_balance_error");
 
         } else if (Number(wallet.balance) < total) {
 
             payButton.textContent =
-                "ยอดเงินไม่เพียงพอ";
+                t("insufficient_balance");
 
         } else {
 
             payButton.disabled = false;
 
             payButton.textContent =
-                "ชำระเงิน " + money(total);
+                t("pay_now") + " " + money(total);
 
         }
 
@@ -472,7 +488,7 @@ if (booking.payment_status === "pending") {
         if (isPaying || payButton.disabled) return;
 
         if (!confirm(
-            "ยืนยันชำระเงินผ่าน WangMai Wallet?"
+            t("confirm_wallet_payment")
         )) return;
 
         isPaying = true;
@@ -500,11 +516,12 @@ try {
 } catch (reviewError) {
     console.error(reviewError);
 
-    alert(
-        "ชำระเงินสำเร็จ\n" +
-        "ยอดชำระ " + money(data) +
-        "\nสามารถรีวิวภายหลังได้"
-    );
+alert(
+    t("payment_success") + "\n" +
+    t("paid_amount") + " " +
+    money(data) + "\n" +
+    t("review_later")
+);
 
     window.location.replace("index.html#bookings");
 }
@@ -514,7 +531,7 @@ return;
 catch (error) {
             console.error(error);
             alert(
-                "ชำระเงินไม่สำเร็จ: " +
+                t("payment_failed") + ": " +
                 error.message
             );
             window.location.reload();
@@ -523,7 +540,7 @@ catch (error) {
     updatePayButton();
 }
         if (booking.payment_status === "paid") {
-            showText("pay-button", "ชำระเงินแล้ว");
+            showText("pay-button", t("payment_paid"));
         }
     } catch (error) {
         console.error(error);
@@ -548,7 +565,7 @@ function showReviewModal(bookingId, paidAmount) {
         money(paidAmount);
 
     comment.value = "";
-    ratingText.textContent = "กรุณาเลือกคะแนน";
+    ratingText.textContent = t("select_rating");
     submitButton.disabled = true;
 
     // ระบบเลือกดาว
@@ -576,7 +593,7 @@ function showReviewModal(bookingId, paidAmount) {
             });
 
             ratingText.textContent =
-                selectedRating + " / 5 ดาว";
+                selectedRating + " / 5 " + t("star_unit");
 
             submitButton.disabled = false;
         };
@@ -590,7 +607,7 @@ function showReviewModal(bookingId, paidAmount) {
         isSubmitting = true;
         submitButton.disabled = true;
         skipButton.disabled = true;
-        submitButton.textContent = "กำลังส่งรีวิว...";
+        submitButton.textContent = t("review_submitting");
 
         try {
 
@@ -598,7 +615,7 @@ function showReviewModal(bookingId, paidAmount) {
                 await client.auth.getUser();
 
             if (authError || !authData.user) {
-                throw new Error("กรุณาเข้าสู่ระบบ");
+                throw new Error(t("wallet_login_required"));
             }
 
             const { error } = await client
@@ -613,7 +630,7 @@ function showReviewModal(bookingId, paidAmount) {
             if (error) {
 
                 if (error.code === "23505") {
-                    alert("รายการนี้ได้รับการรีวิวแล้ว");
+                    alert(t("review_duplicate"));
                     window.location.replace("index.html#bookings");
                     return;
                 }
@@ -621,23 +638,25 @@ function showReviewModal(bookingId, paidAmount) {
                 throw error;
             }
 
-            alert("ส่งรีวิวสำเร็จ ได้รับ 5 คะแนน");
+            alert(t("review_points_success"));
 
             window.location.replace("index.html#bookings");
 
         } catch (error) {
 
-            alert("ส่งรีวิวไม่สำเร็จ: " + error.message);
+            alert(t("review_failed"));
 
             isSubmitting = false;
             submitButton.disabled = false;
             skipButton.disabled = false;
 submitButton.innerHTML = `
-    <span>ส่งรีวิว</span>
+    <span>${t("submit_review")}</span>
     <span class="wangmai-button-points">
-        +5 Points
+        +5 ${t("point_unit")}
     </span>
-`;        }
+`;
+
+       }
     };
 
     // ข้ามการรีวิว
@@ -658,6 +677,19 @@ submitButton.innerHTML = `
 
     modal.showModal();
 }
+document.title =
+    t("payment_title") + " | WangMai";
+
+showText(
+    "payment-slot",
+    t("loading_data")
+);
+
+showText(
+    "wallet-balance",
+    t("balance") + " -"
+);
+
 loadPayment();
 </script>
 <!-- หน้าต่างรีวิวหลังชำระเงิน -->
@@ -667,15 +699,15 @@ loadPayment();
 
         <div class="payment-success-icon">✓</div>
 
-        <h2>ชำระเงินสำเร็จ</h2>
+        <h2 data-i18n="payment_success">ชำระเงินสำเร็จ</h2>
 
         <h1 id="review-paid-amount">฿0.00</h1>
 
         <hr>
 
-        <h3>ประสบการณ์จอดรถเป็นอย่างไร?</h3>
+        <h3 data-i18n="review_experience">ประสบการณ์จอดรถเป็นอย่างไร?</h3>
 
-        <p>ให้คะแนนสถานที่จอดรถของคุณ</p>
+        <p data-i18n="review_rate_parking">ให้คะแนนสถานที่จอดรถของคุณ</p>
 
         <div id="review-stars" class="review-stars">
             <button type="button" data-rating="1" aria-label="1 ดาว">★</button>
@@ -685,14 +717,17 @@ loadPayment();
             <button type="button" data-rating="5" aria-label="5 ดาว">★</button>
         </div>
 
-        <p id="review-rating-text">กรุณาเลือกคะแนน</p>
+        <p id="review-rating-text" data-i18n="select_rating">
+    กรุณาเลือกคะแนน
+</p>
 
-        <textarea
-            id="popup-review-comment"
-            placeholder="แสดงความคิดเห็นเกี่ยวกับที่จอดรถ..."
-            maxlength="1000"
-            rows="4"
-        ></textarea>
+<textarea
+    id="popup-review-comment"
+    placeholder="แสดงความคิดเห็นเกี่ยวกับที่จอดรถ..."
+    data-i18n-placeholder="review_placeholder"
+    maxlength="1000"
+    rows="4"
+></textarea>
 
 <div class="review-reward">
 
@@ -700,7 +735,7 @@ loadPayment();
 
     <div class="wangmai-reward-info">
         <strong>WangMai Points</strong>
-        <small>รับคะแนนเมื่อส่งรีวิว</small>
+        <small data-i18n="review_earn_points">รับคะแนนเมื่อส่งรีวิว</small>
     </div>
 
     <span class="wangmai-reward-value">+5</span>
@@ -711,11 +746,12 @@ loadPayment();
     id="submit-popup-review"
     disabled
 >
-    <span>ส่งรีวิว</span>
-    <span class="wangmai-button-points">+5 Points</span>
+    <span data-i18n="submit_review">ส่งรีวิว</span>
+    <span class="wangmai-button-points">
+    +5 <span data-i18n="point_unit">แต้ม</span>
+</span>
 </button>
-        <button type="button" id="skip-popup-review">
-            ไว้ทีหลัง
+        <button type="button" id="skip-popup-review" data-i18n="skip_review">
         </button>
 
     </div>

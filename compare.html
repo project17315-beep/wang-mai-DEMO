@@ -8,66 +8,81 @@
 
 <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="i18n.js?v=29"></script>
 </head>
 <body>
- <header class="points-header">
+<header class="points-header">
 
     <a href="index.html#home">
         <i class="fa-solid fa-arrow-left"></i>
     </a>
 
-    <h2>เปรียบเทียบราคา</h2>
+    <h2 data-i18n="compare_prices">
+        เปรียบเทียบราคา
+    </h2>
 
-</header>   
+</header>
+
 <main class="compare-page">
 
     <div class="compare-banner">
 
         <i class="fa-solid fa-chart-column"></i>
 
-        <h2>จอดคุ้ม ประหยัดกว่า</h2>
+        <h2 data-i18n="compare_title">
+            จอดคุ้ม ประหยัดกว่า
+        </h2>
 
-        <p>เปรียบเทียบค่าจอดก่อนตัดสินใจ</p>
+        <p data-i18n="compare_subtitle">
+            เปรียบเทียบค่าจอดก่อนตัดสินใจ
+        </p>
 
     </div>
 
     <div class="compare-filter-card">
 
-        <h3>ต้องการจอดรถกี่ชั่วโมง?</h3>
+        <h3 data-i18n="compare_hours_question">
+            ต้องการจอดรถกี่ชั่วโมง?
+        </h3>
 
         <div class="compare-hours">
 
             <button type="button" data-hours="1">
-                1 ชม.
+                1 <span data-i18n="hour_short">ชม.</span>
             </button>
 
             <button type="button" data-hours="2">
-                2 ชม.
+                2 <span data-i18n="hour_short">ชม.</span>
             </button>
 
             <button type="button"
                     class="active"
                     data-hours="3">
-                3 ชม.
+                3 <span data-i18n="hour_short">ชม.</span>
             </button>
 
             <button type="button" data-hours="5">
-                5 ชม.
+                5 <span data-i18n="hour_short">ชม.</span>
             </button>
 
         </div>
 
         <div class="compare-sort">
 
-            <label for="compare-sort">เรียงตาม</label>
+            <label for="compare-sort"
+                   data-i18n="compare_sort">
+                เรียงตาม
+            </label>
 
             <select id="compare-sort">
 
-                <option value="low">
+                <option value="low"
+                        data-i18n="compare_lowest">
                     ราคาถูกที่สุด
                 </option>
 
-                <option value="high">
+                <option value="high"
+                        data-i18n="compare_highest">
                     ราคาสูงที่สุด
                 </option>
 
@@ -79,7 +94,9 @@
 
     <div class="compare-result-heading">
 
-        <h3>เปรียบเทียบช่องจอด</h3>
+        <h3 data-i18n="compare_spaces">
+            เปรียบเทียบช่องจอด
+        </h3>
 
         <span id="compare-duration">
             จอด 3 ชั่วโมง
@@ -93,12 +110,16 @@
 
     <div class="compare-saving">
 
-        <p>ประหยัดได้สูงสุด</p>
+        <p data-i18n="compare_saving">
+            ประหยัดได้สูงสุด
+        </p>
 
         <h2 id="compare-saving">฿--</h2>
 
     </div>
+
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -140,7 +161,7 @@ async function loadCompareSlots() {
 
         console.error("Compare Error:", error);
 
-        list.textContent = "โหลดข้อมูลไม่สำเร็จ";
+        list.textContent = t("load_failed");
 
     }
 
@@ -155,27 +176,42 @@ function renderCompareSlots() {
     const sort =
         document.getElementById("compare-sort").value;
 
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    const locale =
+        locales[getLanguage()] || "th-TH";
+
     document.getElementById(
         "compare-duration"
-    ).textContent = "จอด " + selectedHours + " ชั่วโมง";
+    ).textContent =
+        t("compare_duration")
+            .replace("{hours}", selectedHours);
 
     list.replaceChildren();
 
     if (compareSlots.length === 0) {
 
-        list.textContent = "ไม่พบช่องจอดที่ว่าง";
+        list.textContent =
+            t("compare_no_spaces");
 
         document.getElementById(
             "compare-saving"
         ).textContent = "฿--";
 
         return;
+
     }
 
     const sortedSlots = [...compareSlots].sort(
         (a, b) => sort === "low"
-            ? Number(a.hourly_rate) - Number(b.hourly_rate)
-            : Number(b.hourly_rate) - Number(a.hourly_rate)
+            ? Number(a.hourly_rate) -
+                Number(b.hourly_rate)
+            : Number(b.hourly_rate) -
+                Number(a.hourly_rate)
     );
 
     const rates = compareSlots.map(
@@ -188,79 +224,99 @@ function renderCompareSlots() {
     sortedSlots.forEach(slot => {
 
         const rate = Number(slot.hourly_rate);
+
         const total = rate * selectedHours;
 
-const card = document.createElement("div");
+        const card =
+            document.createElement("div");
 
-card.className = "compare-parking-card";
+        card.className =
+            "compare-parking-card";
 
-if (rate === minRate) {
-    card.classList.add("compare-best");
-}
+        if (rate === minRate) {
 
-card.innerHTML = `
-    <div class="compare-parking-top">
+            card.classList.add("compare-best");
 
-        <div class="compare-parking-icon">
-            <i class="fa-solid fa-square-parking"></i>
-        </div>
+        }
 
-        <div class="compare-parking-info">
+        card.innerHTML = `
+            <div class="compare-parking-top">
 
-            <h3 class="compare-slot-name"></h3>
+                <div class="compare-parking-icon">
+                    <i class="fa-solid fa-square-parking"></i>
+                </div>
 
-            <p>พื้นที่จอดรถทดลอง</p>
+                <div class="compare-parking-info">
 
-            <span class="compare-available">
-                ● ว่างพร้อมจอง
-            </span>
+                    <h3 class="compare-slot-name"></h3>
 
-        </div>
+                    <p>${t("demo_parking")}</p>
 
-        <div class="compare-parking-price">
+                    <span class="compare-available">
+                        ● ${t("compare_available")}
+                    </span>
 
-            <h2>฿${total.toLocaleString("th-TH")}</h2>
+                </div>
 
-            <small>฿${rate}/ชม.</small>
+                <div class="compare-parking-price">
 
-        </div>
+                    <h2>฿${total.toLocaleString(locale)}</h2>
 
-    </div>
+                    <small>
+                        ฿${rate.toLocaleString(locale)} ${t("per_hour")}
+                    </small>
 
-    ${rate === minRate ? `
-        <div class="compare-best-label">
-            <i class="fa-solid fa-circle-check"></i>
-            ราคาประหยัดที่สุด
-        </div>
-    ` : ""}
+                </div>
 
-<button type="button"
-        class="compare-book-button">
-    เลือกที่จอดรถ
-</button>`;
+            </div>
 
-card.querySelector(".compare-slot-name")
-    .textContent = "ช่องจอด " + slot.id;
-card.querySelector(".compare-book-button")
-    .addEventListener("click", () => {
+            ${rate === minRate ? `
+                <div class="compare-best-label">
 
-        window.location.href =
-            "index.html?slot=" +
-            encodeURIComponent(slot.id) +
-            "#parking";
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    ${t("compare_best_price")}
+
+                </div>
+            ` : ""}
+
+            <button type="button"
+                    class="compare-book-button">
+
+                ${t("select_slot")}
+
+            </button>
+        `;
+
+        card.querySelector(
+            ".compare-slot-name"
+        ).textContent =
+            t("parking_space") + " " + slot.id;
+
+        card.querySelector(
+            ".compare-book-button"
+        ).addEventListener("click", () => {
+
+            window.location.href =
+                "index.html?slot=" +
+                encodeURIComponent(slot.id) +
+                "#parking";
+
+        });
+
+        list.appendChild(card);
 
     });
-list.appendChild(card);
-});
+
     const saving =
         (maxRate - minRate) * selectedHours;
 
     document.getElementById(
         "compare-saving"
-    ).textContent = "฿" + saving.toLocaleString("th-TH");
+    ).textContent =
+        "฿" + saving.toLocaleString(locale);
 
-}
-// ===== ปุ่มเลือกระยะเวลาจอด =====
+}// ===== ปุ่มเลือกระยะเวลาจอด =====
 
  const hourButtons =
     document.querySelectorAll(".compare-hours button");
@@ -319,35 +375,38 @@ const compareChannel = client
 
     });
 </script>
+
+
 <nav class="bottom-nav" aria-label="เมนูหลัก">
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-    <a href="signup.html">
+    <a href="more.html" class="nav-more">
         <i class="fa-solid fa-ellipsis"></i>
-        เพิ่มเติม
+        <span data-i18n="more">เพิ่มเติม</span>
     </a>
 
 </nav>
+
 </body>
 </html>

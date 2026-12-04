@@ -15,17 +15,21 @@
 <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 </script>
+<script src="i18n.js?v=29"></script>
 </head>
 <body>
-    <header class="points-header">
+<header class="points-header">
 
     <a href="index.html#home">
         <i class="fa-solid fa-arrow-left"></i>
     </a>
 
-    <h2>ค้นหารถของฉัน</h2>
+    <h2 data-i18n="find_my_car">
+        ค้นหารถของฉัน
+    </h2>
 
 </header>
+
 <main class="find-car-page">
 
     <div class="find-car-card">
@@ -37,8 +41,13 @@
             </div>
 
             <div class="find-car-info">
-                <small>รถที่กำลังจอด</small>
+
+                <small data-i18n="parked_vehicle">
+                    รถที่กำลังจอด
+                </small>
+
                 <h2 id="find-car-plate">--</h2>
+
             </div>
 
             <span id="find-car-slot">--</span>
@@ -47,11 +56,13 @@
 
         <div class="find-car-status">
 
-            <h3 id="find-car-location">
+            <h3 id="find-car-location"
+                data-i18n="loading_data">
                 กำลังโหลดข้อมูล
             </h3>
 
-            <p id="find-car-status">
+            <p id="find-car-status"
+               data-i18n="find_car_checking">
                 กำลังตรวจสอบรายการจอง...
             </p>
 
@@ -77,13 +88,23 @@
     <div class="find-car-details">
 
         <div>
-            <small>ช่องจอดรถ</small>
+
+            <small data-i18n="parking_space">
+                ช่องจอดรถ
+            </small>
+
             <h2 id="find-car-slot-detail">--</h2>
+
         </div>
 
         <div>
-            <small>ระยะทางแนวตรง</small>
+
+            <small data-i18n="straight_distance">
+                ระยะทางแนวตรง
+            </small>
+
             <h2 id="find-car-distance">--</h2>
+
         </div>
 
     </div>
@@ -93,7 +114,10 @@
             disabled>
 
         <i class="fa-solid fa-location-arrow"></i>
-        นำทางกลับไปยังรถ
+
+        <span data-i18n="route_to_car">
+            นำทางกลับไปยังรถ
+        </span>
 
     </button>
 
@@ -102,11 +126,15 @@
             disabled>
 
         <i class="fa-solid fa-share-nodes"></i>
-        แชร์ตำแหน่งรถ
+
+        <span data-i18n="share_car_location">
+            แชร์ตำแหน่งรถ
+        </span>
 
     </button>
 
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const projectUrl =
@@ -183,7 +211,7 @@ findCarMap.on("locationfound", function(e) {
         fillOpacity: 1
     }).addTo(findCarMap);
 
-    findCarUserMarker.bindPopup("ตำแหน่งของคุณ");
+    findCarUserMarker.bindPopup(t("your_location"));
 
     findCarMap.flyTo(e.latlng, 17);
 updateCarDistance();
@@ -195,7 +223,7 @@ findCarMap.on("locationerror", function() {
 
     findCarGpsButton.disabled = false;
 
-    alert("ไม่สามารถระบุตำแหน่งได้ กรุณาเปิด GPS");
+    alert(t("gps_error"));
 
 });
 // ===== โหลดข้อมูลรถที่กำลังจอด =====
@@ -220,8 +248,8 @@ async function loadMyCar() {
 
         if (authError || !user) {
 
-            locationName.textContent = "กรุณาเข้าสู่ระบบ";
-            status.textContent = "เข้าสู่ระบบเพื่อค้นหารถของคุณ";
+            locationName.textContent = t("find_car_login");
+            status.textContent = t("find_car_login_description");
 
             return;
         }
@@ -246,10 +274,10 @@ async function loadMyCar() {
 
         if (!booking) {
 
-            locationName.textContent = "ไม่พบรถที่กำลังจอด";
+            locationName.textContent = t("no_parked_car");
 
             status.textContent =
-                "กรุณาจองที่จอดรถและเช็กอินก่อนใช้งาน";
+               t("no_parked_car_description");
 
             return;
         }
@@ -280,17 +308,17 @@ async function loadMyCar() {
         ).textContent = booking.slot_id;
 
         locationName.textContent =
-            "พื้นที่จอดรถทดลอง";
+            t("demo_parking");
 
         status.textContent =
-            "เช็กอินแล้ว · กำลังจอดรถ";
+           t("car_is_parked");
 
         // ตรวจสอบพิกัด
 
         if (slot.latitude == null ||
             slot.longitude == null) {
 
-            status.textContent = "ไม่พบพิกัดพื้นที่จอดรถ";
+            status.textContent = t("parking_coordinates_missing");
             return;
 
         }
@@ -303,7 +331,7 @@ async function loadMyCar() {
             Math.abs(lat) > 90 ||
             Math.abs(lng) > 180) {
 
-            status.textContent = "พิกัดที่จอดรถไม่ถูกต้อง";
+            status.textContent = 	t("parking_coordinates_invalid");
             return;
 
         }
@@ -315,7 +343,7 @@ async function loadMyCar() {
         ).addTo(findCarMap);
 
         parkedCarMarker.bindPopup(
-            "พื้นที่จอดรถของคุณ"
+            t("your_parking_location")
         );
         findCarMap.setView(
             parkedCarPosition, 17
@@ -332,9 +360,9 @@ updateCarDistance();
     } catch (error) {
         console.error("Find My Car Error:", error);
         locationName.textContent =
-            "โหลดข้อมูลไม่สำเร็จ";
+            t("load_failed");
         status.textContent =
-            "กรุณาลองใหม่อีกครั้ง";
+            t("try_again");
     }
 }
 // ===== คำนวณระยะทางไปยังรถ =====
@@ -361,8 +389,8 @@ function updateCarDistance() {
 
     distanceElement.textContent =
         distance < 1000
-            ? Math.round(distance) + " ม."
-            : (distance / 1000).toFixed(2) + " กม.";
+            ? Math.round(distance) + " " + t("meter_unit")
+            : (distance / 1000).toFixed(2) + " " + t("km_unit");
 
 }
 // ===== นำทางกลับไปยังรถ =====
@@ -407,8 +435,8 @@ document.getElementById("find-car-share")
             if (navigator.share) {
 
                 await navigator.share({
-                    title: "WangMai - ตำแหน่งรถ",
-                    text: "นี่คือตำแหน่งพื้นที่จอดรถของฉัน",
+                    title: 	t("car_share_title"),
+                    text: 	t("car_share_text"),
                     url: url
                 });
 
@@ -416,7 +444,7 @@ document.getElementById("find-car-share")
 
                 await navigator.clipboard.writeText(url);
 
-                alert("คัดลอกลิงก์ตำแหน่งเรียบร้อยแล้ว");
+                alert(t("location_copied"));
 
             }
 
@@ -424,7 +452,7 @@ document.getElementById("find-car-share")
 
             if (error.name === "AbortError") return;
 
-            prompt("คัดลอกลิงก์ตำแหน่งรถ", url);
+            prompt(t("copy_car_location"), url);
 
         }
 
@@ -435,29 +463,29 @@ loadMyCar();
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-    <a href="signup.html">
+    <a href="more.html" class="nav-more">
         <i class="fa-solid fa-ellipsis"></i>
-        เพิ่มเติม
+        <span data-i18n="more">เพิ่มเติม</span>
     </a>
 
 </nav>

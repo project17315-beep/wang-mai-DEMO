@@ -12,66 +12,88 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+<script src="i18n.js?v=29"></script>
 </head>
 
 <body>
 
-    <header class="points-header">
-        <a href="index.html">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
+<header class="points-header">
 
-        <h2>คะแนนสะสม</h2>
-    </header>
+    <a href="index.html#home">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
 
-    <main class="points-page">
+    <h2 data-i18n="points">
+        คะแนนสะสม
+    </h2>
 
-        <div class="points-card">
+</header>
 
-            <h2>WangMai Points</h2>
+<main class="points-page">
 
-            <i class="fa-solid fa-coins points-icon"></i>
+    <div class="points-card">
 
-            <p>คะแนนสะสมของคุณ</p>
+        <h2>WangMai Points</h2>
 
-            <h1 id="total-points">--</h1>
+        <i class="fa-solid fa-coins points-icon"></i>
 
-            <span>แต้ม</span>
+        <p data-i18n="your_points">
+            คะแนนสะสมของคุณ
+        </p>
 
-            <div class="points-progress">
-                <div id="points-progress-bar"></div>
-            </div>
+        <h1 id="total-points">--</h1>
 
-            <p id="points-message">
-                กำลังโหลดคะแนน...
-            </p>
+        <span data-i18n="point_unit">
+            แต้ม
+        </span>
+
+        <div class="points-progress">
+
+            <div id="points-progress-bar"></div>
 
         </div>
 
-        <div class="points-menu">
+        <p id="points-message">
+            กำลังโหลดคะแนน...
+        </p>
 
-            <button type="button"
-    onclick="window.location.href='rewards.html'">
+    </div>
 
-    <i class="fa-solid fa-gift"></i>
-    แลกสิทธิพิเศษ
+    <div class="points-menu">
 
-</button>
-            <button type="button" id="history-button">
-                <i class="fa-solid fa-clock-rotate-left"></i>
+        <button type="button"
+                onclick="window.location.href='rewards.html'">
+
+            <i class="fa-solid fa-gift"></i>
+
+            <span data-i18n="redeem_rewards">
+                แลกสิทธิพิเศษ
+            </span>
+
+        </button>
+
+        <button type="button" id="history-button">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span data-i18n="points_history">
                 ประวัติคะแนน
-            </button>
+            </span>
 
-        </div>
+        </button>
 
-        <h3>ประวัติคะแนนสะสม</h3>
+    </div>
 
-        <div id="points-history">
-            กำลังโหลดข้อมูล...
-        </div>
+    <h3 data-i18n="points_history_title">
+        ประวัติคะแนนสะสม
+    </h3>
 
-    </main>
+    <div id="points-history">
+        กำลังโหลดข้อมูล...
+    </div>
+
+</main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -97,111 +119,214 @@ async function loadPoints() {
     const messageElement =
         document.getElementById("points-message");
 
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    const locale =
+        locales[getLanguage()] || "th-TH";
+
     const { data: { user }, error: authError } =
         await client.auth.getUser();
 
     if (authError || !user) {
+
         messageElement.textContent =
-            "กรุณาเข้าสู่ระบบ";
+            t("wallet_login_required");
+
         historyElement.textContent =
-            "เข้าสู่ระบบเพื่อดูคะแนนสะสม";
+            t("points_login");
+
         return;
+
     }
 
     const { data, error } = await client
         .from("point_transactions")
         .select("points, activity, description, created_at")
         .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
+        .order("created_at", {
+            ascending: false
+        });
 
     if (error) {
+
         console.error(error);
+
         messageElement.textContent =
-            "โหลดคะแนนไม่สำเร็จ";
+            t("points_load_failed");
+
         historyElement.textContent =
-            "ไม่สามารถโหลดประวัติคะแนนได้";
+            t("points_history_failed");
+
         return;
+
     }
 
+    // ===== คำนวณคะแนนสะสม =====
+
     const total = data.reduce(
-        (sum, item) => sum + item.points, 0
+        (sum, item) => sum + Number(item.points),
+        0
     );
 
     totalElement.textContent =
-        total.toLocaleString("th-TH");
+        total.toLocaleString(locale);
+
+    // ===== แถบความคืบหน้า =====
 
     document.getElementById(
         "points-progress-bar"
-    ).style.width = Math.min(total, 100) + "%";
+    ).style.width =
+        Math.max(0, Math.min(total, 100)) + "%";
 
     messageElement.textContent = total >= 100
-        ? "สะสมครบ 100 แต้มแล้ว"
-        : `อีก ${100 - total} แต้ม เพื่อครบเป้าหมาย`;
+
+        ? t("points_goal_completed")
+
+        : t("points_goal_remaining").replace(
+            "{points}",
+            (100 - total).toLocaleString(locale)
+        );
 
     historyElement.replaceChildren();
 
     if (data.length === 0) {
+
         historyElement.textContent =
-            "ยังไม่มีประวัติคะแนนสะสม";
+            t("points_no_history");
+
         return;
+
     }
+
+    // ===== คำแปลกิจกรรม =====
+
+const activityLabels = {
+
+    checkout: t("points_activity_checkout"),
+
+    review: t("points_activity_review"),
+
+    signup: t("points_activity_signup"),
+
+    redeem: t("points_activity_redeem"),
+
+    test_bonus: t("points_activity_test_bonus")
+
+};
+    // ===== แสดงประวัติคะแนน =====
 
     data.forEach(item => {
 
         const row = document.createElement("div");
+
         row.className = "point-history-item";
 
         const icon = document.createElement("div");
+
         icon.className = "point-history-icon";
 
         const symbol = document.createElement("i");
 
-        symbol.className = item.activity === "review"
-            ? "fa-solid fa-star"
-            : item.activity === "signup"
-            ? "fa-solid fa-user-plus"
-            : "fa-solid fa-car";
+       symbol.className = item.activity === "review"
+
+    ? "fa-solid fa-star"
+
+    : item.activity === "signup"
+
+    ? "fa-solid fa-user-plus"
+
+    : item.activity === "redeem"
+
+    ? "fa-solid fa-ticket"
+
+    : item.activity === "test_bonus"
+
+    ? "fa-solid fa-flask"
+
+    : "fa-solid fa-car";
 
         icon.appendChild(symbol);
 
         const info = document.createElement("div");
+
         info.className = "point-history-info";
 
         const title = document.createElement("strong");
-        title.textContent = item.description;
 
+if (item.activity === "redeem") {
+
+    const match = (item.description || "").match(
+        /^แลกคูปองส่วนลด ([\d,.]+) บาท$/
+    );
+
+    title.textContent = match
+
+        ? t("points_redeem_detail")
+            .replace("{amount}", match[1])
+
+        : item.description ||
+            t("points_activity_redeem");
+
+} else {
+
+    title.textContent =
+        activityLabels[item.activity] ||
+        item.description ||
+        item.activity;
+
+}
         const date = document.createElement("small");
 
         date.textContent = new Date(
             item.created_at
-        ).toLocaleString("th-TH", {
+        ).toLocaleString(locale, {
             timeZone: "Asia/Bangkok"
         });
 
         info.append(title, date);
 
         const value = document.createElement("span");
-        value.className = "point-history-value";
-        value.textContent = item.points > 0
-    ? "+" + item.points
-    : String(item.points);
 
-value.style.color = item.points < 0
-    ? "#dc2626"
-    : "#16a34a";
+        value.className = "point-history-value";
+
+        const points = Number(item.points);
+
+        value.textContent = points > 0
+
+            ? "+" + points.toLocaleString(locale)
+
+            : points.toLocaleString(locale);
+
+        value.style.color = points < 0
+
+            ? "#dc2626"
+
+            : "#16a34a";
 
         row.append(icon, info, value);
 
         historyElement.appendChild(row);
 
     });
-}
 
+}
 document.getElementById("history-button")
     .addEventListener("click", () => {
         document.getElementById("points-history")
             .scrollIntoView({ behavior: "smooth" });
     });
+
+document.getElementById(
+    "points-message"
+).textContent = t("points_loading");
+
+document.getElementById(
+    "points-history"
+).textContent = t("loading_data");
 
 loadPoints();
 
@@ -210,31 +335,32 @@ loadPoints();
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-    <a href="signup.html">
+    <a href="more.html" class="nav-more">
         <i class="fa-solid fa-ellipsis"></i>
-        เพิ่มเติม
+        <span data-i18n="more">เพิ่มเติม</span>
     </a>
 
 </nav>
+
 </body>
 </html>

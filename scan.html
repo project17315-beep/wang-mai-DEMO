@@ -5,9 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WangMai Scanner</title>
-
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
+<script src="i18n.js?v=29"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -75,25 +74,33 @@
 
 <body>
 
-    <header>
-        <a href="index.html">❮</a>
-        <strong>สแกน QR Code</strong>
-    </header>
+<header>
 
-    <main class="scanner-page">
+    <a href="index.html">❮</a>
 
-        <h2>สแกนเพื่อเช็กอิน</h2>
+    <strong data-i18n="scan_title">
+        สแกน QR Code
+    </strong>
 
-        <p>วาง QR Code ของที่จอดรถให้อยู่ในกรอบ</p>
+</header>
 
-        <div id="reader"></div>
+<main class="scanner-page">
 
-        <div id="result">
-            กรุณาเปิดกล้องเพื่อสแกน QR Code
-        </div>
+    <h2 data-i18n="scan_checkin">
+        สแกนเพื่อเช็กอิน
+    </h2>
 
-    </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <p data-i18n="scan_instruction">
+        วาง QR Code ของที่จอดรถให้อยู่ในกรอบ
+    </p>
+
+    <div id="reader"></div>
+
+    <div id="result" data-i18n="scan_open_camera">
+        กรุณาเปิดกล้องเพื่อสแกน QR Code
+    </div>
+
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
       const projectUrl =
   "https://lbesnqkfkapmfhuhhcud.supabase.co";
@@ -116,103 +123,169 @@ async function checkLogin() {
 }
 
 checkLogin();
-    const scanner = new Html5Qrcode("reader");
-    let scanned = false;
+const scanner = new Html5Qrcode("reader");
 
-    async function startCamera() {
-        try {
-            await scanner.start(
-                { facingMode: "environment" },
-                {
-                    fps: 15,
-                    qrbox: { width: 220, height: 220 }
-                },
-async function(decodedText) {
-    if (scanned) return;
-    scanned = true;
+let scanned = false;
+
+async function startCamera() {
 
     const result = document.getElementById("result");
-    const { data: authData, error: authError } =
-    await client.auth.getUser();
-
-if (authError || !authData.user) {
-    alert("กรุณาเข้าสู่ระบบก่อนสแกน QR Code");
-    window.location.href = "signup.html";
-    return;
-}
-    const slotId = decodedText.trim();
-
-    result.textContent = "กำลังตรวจสอบสิทธิ์การจอง...";
 
     try {
-        await scanner.stop();
 
-result.textContent = "กำลังตรวจสอบตำแหน่ง GPS...";
+        await scanner.start(
 
-const position = await new Promise((resolve, reject) => {
-    navigator.geolocation.getCurrentPosition(
-        resolve,
-        reject,
-        {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
-        }
-    );
-});
+            { facingMode: "environment" },
 
-const latitude = position.coords.latitude;
-const longitude = position.coords.longitude;
-const accuracy = position.coords.accuracy;
+            {
+                fps: 15,
+                qrbox: {
+                    width: 220,
+                    height: 220
+                }
+            },
 
-result.textContent = "กำลังตรวจสอบระยะห่างจากที่จอดรถ...";
+            async function(decodedText) {
 
-const { data, error } = await client.rpc(
-    "check_in_parking_gps",
-    {
-        p_slot_id: slotId,
-        p_latitude: latitude,
-        p_longitude: longitude,
-        p_accuracy: accuracy
-    }
-);
-        if (error) throw error;
+                if (scanned) return;
 
-        result.style.color = "#16a34a";
-        result.textContent =
-            "เช็กอินสำเร็จ ช่องจอด " + slotId +
-            " เวลา " + new Date(data).toLocaleString("th-TH");
+                scanned = true;
 
-        if (navigator.vibrate) {
-            navigator.vibrate(150);
+                try {
+
+                    const { data: authData, error: authError } =
+                        await client.auth.getUser();
+
+                    if (authError || !authData.user) {
+
+                        alert(t("scan_login_required"));
+
+                        window.location.href = "signup.html";
+
+                        return;
+
+                    }
+
+                    const slotId = decodedText.trim();
+
+                    result.textContent =
+                        t("scan_check_booking");
+
+                    await scanner.stop();
+
+                    result.textContent =
+                        t("scan_check_gps");
+
+                    const position = await new Promise(
+                        (resolve, reject) => {
+
+                            navigator.geolocation.getCurrentPosition(
+                                resolve,
+                                reject,
+                                {
+                                    enableHighAccuracy: true,
+                                    timeout: 15000,
+                                    maximumAge: 0
+                                }
+                            );
+
+                        }
+                    );
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+                    const accuracy =
+                        position.coords.accuracy;
+
+                    result.textContent =
+                        t("scan_check_distance");
+
+                    const { data, error } =
+                        await client.rpc(
+                            "check_in_parking_gps",
+                            {
+                                p_slot_id: slotId,
+                                p_latitude: latitude,
+                                p_longitude: longitude,
+                                p_accuracy: accuracy
+                            }
+                        );
+
+                    if (error) throw error;
+
+                    const locales = {
+                        th: "th-TH",
+                        en: "en-GB",
+                        zh: "zh-CN"
+                    };
+
+                    const locale =
+                        locales[getLanguage()] || "th-TH";
+
+                    const checkinTime =
+                        new Date(data).toLocaleString(
+                            locale,
+                            {
+                                timeZone: "Asia/Bangkok"
+                            }
+                        );
+
+                    result.style.color = "#16a34a";
+
+                    result.textContent =
+                        t("scan_success")
+                            .replace("{slot}", slotId)
+                            .replace("{time}", checkinTime);
+
+                    if (navigator.vibrate) {
+
+                        navigator.vibrate(150);
+
+                    }
+
+                } catch (error) {
+
+                    result.style.color = "#dc2626";
+
+                    result.textContent =
+                        t("scan_failed") + " " +
+                        t("scan_retry");
+
+                    console.error("Check-in Error:", error);
+
+                }
+
+            },
+
+            function() {}
+
+        );
+
+        if (!scanned) {
+
+            result.textContent =
+                t("scan_scanning");
+
         }
 
     } catch (error) {
+
         result.style.color = "#dc2626";
+
         result.textContent =
-            "เช็กอินไม่สำเร็จ: " + error.message +
-            " กรุณารีเฟรชเพื่อสแกนใหม่";
+            t("scan_camera_error");
 
-        console.error(error);
-    }
-},              
-  function() {}
+        console.error("Camera Error:", error);
 
-            );
-
-            document.getElementById("result").textContent =
-                "กำลังสแกน QR Code...";
-
-        } catch (error) {
-            document.getElementById("result").textContent =
-                "ไม่สามารถเปิดกล้องได้ กรุณาตรวจสอบสิทธิ์กล้องและ HTTPS";
-
-            console.error(error);
-        }
     }
 
-    window.addEventListener("load", startCamera);
-</script>
+}
+
+window.addEventListener("load", startCamera);</script>
 
 </body>
 </html>

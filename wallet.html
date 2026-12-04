@@ -13,7 +13,8 @@
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
+<script src="i18n.js?v=29"></script>
+    </head>
 
 <body>
 
@@ -25,7 +26,7 @@
                 <i class="fa-solid fa-arrow-left"></i>
             </a>
 
-            <h2>กระเป๋าเงิน WangMai</h2>
+           <h2 data-i18n="wallet_title">กระเป๋าเงิน WangMai</h2>
 
             <i class="fa-solid fa-shield-halved"></i>
 
@@ -43,11 +44,11 @@
 
             </div>
 
-            <p>ยอดเงินคงเหลือ</p>
+           <p data-i18n="balance">ยอดเงินคงเหลือ</p>
 
             <h1 id="wallet-total">฿0.00</h1>
 
-            <small>DEMO WALLET</small>
+            <small data-i18n="wallet_demo">DEMO WALLET</small>
 
         </section>
 
@@ -59,7 +60,7 @@
                 onclick="document.getElementById('wallet-topup').scrollIntoView({behavior:'smooth'})">
 
                 <i class="fa-solid fa-circle-plus"></i>
-                <span>เติมเงิน</span>
+                <span data-i18n="topup">เติมเงิน</span>
 
             </button>
 
@@ -67,7 +68,7 @@
                 onclick="window.location.href='index.html#bookings'">
 
                 <i class="fa-solid fa-receipt"></i>
-                <span>ชำระเงิน</span>
+                <span data-i18n="pay_now">ชำระเงิน</span>
 
             </button>
 
@@ -75,7 +76,7 @@
                 onclick="document.getElementById('wallet-history').scrollIntoView({behavior:'smooth'})">
 
                 <i class="fa-solid fa-clock-rotate-left"></i>
-                <span>ประวัติ</span>
+                <span data-i18n="wallet_history">ประวัติ</span>
 
             </button>
 
@@ -85,9 +86,9 @@
 
         <section class="wallet-section" id="wallet-topup">
 
-            <h3>เติมเงินเข้ากระเป๋า</h3>
+            <h3 data-i18n="wallet_topup_title">เติมเงินเข้ากระเป๋า</h3>
 
-            <p class="wallet-note">
+            <p class="wallet-note" data-i18n="wallet_demo_note">
                 ระบบเติมเงินจำลองสำหรับทดสอบ
             </p>
 
@@ -102,24 +103,23 @@
 
             </div>
 
-            <button id="wallet-topup-button" disabled>
+<button id="wallet-topup-button" disabled>
 
-                <i class="fa-solid fa-plus"></i>
-                เติมเงิน
+    <i class="fa-solid fa-plus"></i>
+    <span data-i18n="topup">เติมเงิน</span>
 
-            </button>
-
+</button>
         </section>
 
         <!-- ประวัติธุรกรรม -->
 
         <section class="wallet-section" id="wallet-history">
 
-            <h3>ประวัติธุรกรรม</h3>
+            <h3 data-i18n="wallet_transaction_history">ประวัติธุรกรรม</h3>
 
             <div id="wallet-transactions">
 
-                <p>กำลังโหลดข้อมูล...</p>
+                <p data-i18n="loading_data">กำลังโหลดข้อมูล...</p>
 
             </div>
 
@@ -140,18 +140,34 @@ const client = window.supabase.createClient(
     publishableKey
 );
 
-function money(value) {
-    return "฿" + Number(value).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+function walletLocale() {
+
+    const locales = {
+        th: "th-TH",
+        en: "en-GB",
+        zh: "zh-CN"
+    };
+
+    return locales[getLanguage()] || "th-TH";
+
 }
 
+function money(value) {
+
+    return "฿" + Number(value).toLocaleString(
+        walletLocale(),
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
 async function loadWallet() {
 
     const total = document.getElementById("wallet-total");
 
-    total.textContent = "กำลังโหลด...";
+    total.textContent = t("loading_data");
 
     try {
 
@@ -159,7 +175,7 @@ async function loadWallet() {
             await client.auth.getUser();
 
         if (authError || !user) {
-            throw new Error("กรุณาเข้าสู่ระบบก่อน");
+            throw new Error(t("wallet_login_required"));
         }
 
         const { data: wallet, error } = await client
@@ -176,9 +192,51 @@ async function loadWallet() {
 
         console.error(error);
 
-        total.textContent = "โหลดข้อมูลไม่สำเร็จ";
+        total.textContent = t("load_failed");
 
     }
+
+}
+function translateWalletActivity(item) {
+
+    const description =
+        (item.description || "").trim();
+
+    if (item.transaction_type === "payment") {
+
+        const match = description.match(
+            /^ชำระค่าจอดรถ\s+(.+)$/
+        );
+
+        if (match) {
+
+            return t("wallet_activity_payment")
+                .replace("{slot}", match[1]);
+
+        }
+
+    }
+
+    if (item.transaction_type === "topup") {
+
+        if (description === "เงินทดสอบ WangMai Wallet") {
+
+            return t("wallet_activity_test");
+
+        }
+
+        if (description === "เติมเงินจำลอง WangMai Wallet") {
+
+            return t("wallet_activity_topup");
+
+        }
+
+    }
+
+    return description ||
+        (item.transaction_type === "topup"
+            ? t("topup")
+            : t("pay_now"));
 
 }
 async function loadTransactions() {
@@ -193,7 +251,7 @@ async function loadTransactions() {
             await client.auth.getUser();
 
         if (authError || !user) {
-            throw new Error("กรุณาเข้าสู่ระบบ");
+            throw new Error(t("wallet_login_required"));
         }
 
         const { data: transactions, error } =
@@ -209,7 +267,7 @@ async function loadTransactions() {
 
         if (!transactions || transactions.length === 0) {
 
-            history.textContent = "ยังไม่มีประวัติธุรกรรม";
+            history.textContent = t("wallet_no_transactions");
             return;
 
         }
@@ -238,14 +296,13 @@ async function loadTransactions() {
 
             const title = document.createElement("strong");
 
-            title.textContent = item.description ||
-                (income ? "เติมเงิน" : "ชำระเงิน");
-
+title.textContent =
+    translateWalletActivity(item);
             const date = document.createElement("small");
 
             date.textContent = new Date(
                 item.created_at
-            ).toLocaleString("th-TH");
+            ).toLocaleString(walletLocale(), {timeZone: "Asia/Bangkok"});
 
             info.append(title, date);
 
@@ -269,7 +326,7 @@ async function loadTransactions() {
         console.error(error);
 
         history.textContent =
-            "ไม่สามารถโหลดประวัติธุรกรรมได้";
+            t("wallet_history_failed");
 
     }
 
@@ -299,7 +356,7 @@ amountButtons.forEach(button => {
         topupButton.disabled = false;
 
         topupButton.textContent =
-            "เติมเงิน " + money(selectedAmount);
+            t("topup") + " " + money(selectedAmount);
 
     });
 
@@ -312,7 +369,7 @@ async function getTopupRequest(amount) {
     const { data, error } = await client.auth.getUser();
 
     if (error || !data.user) {
-        throw new Error("กรุณาเข้าสู่ระบบ");
+        throw new Error(t("wallet_login_required"));
     }
 
     topupStorageKey =
@@ -325,12 +382,14 @@ async function getTopupRequest(amount) {
     if (pendingTopup) {
 
         if (pendingTopup.amount !== amount) {
-            throw new Error(
-                "มีรายการเติมเงินค้างอยู่ " +
-                pendingTopup.amount +
-                " บาท กรุณาเลือกจำนวนเงินเดิม"
-            );
-        }
+throw new Error(
+    t("wallet_pending_topup").replace(
+        "{amount}",
+        money(pendingTopup.amount)
+    )
+);       
+
+}
 
         return pendingTopup.id;
     }
@@ -353,17 +412,17 @@ topupButton.addEventListener("click", async function () {
 
     const amount = selectedAmount;
 
-    const confirmed = confirm(
-        "ยืนยันเติมเงินจำลอง " +
-        money(amount) + " หรือไม่?"
-    );
+   const confirmed = confirm(
+    t("wallet_confirm_topup")
+        .replace("{amount}", money(amount))
+);
 
     if (!confirmed) return;
 
     isToppingUp = true;
 
     topupButton.disabled = true;
-    topupButton.textContent = "กำลังเติมเงิน...";
+    topupButton.textContent = t("wallet_topping_up");
 
     amountButtons.forEach(button => {
         button.disabled = true;
@@ -371,7 +430,7 @@ topupButton.addEventListener("click", async function () {
 
     try {
         if (!navigator.locks) {
-    throw new Error("เบราว์เซอร์ไม่รองรับระบบล็อก");
+    throw new Error(t("wallet_lock_unsupported"));
 }
 
 await navigator.locks.request(
@@ -381,7 +440,7 @@ await navigator.locks.request(
 
         if (!lock) {
             throw new Error(
-                "กำลังเติมเงินจากแท็บอื่น กรุณารอสักครู่"
+                t("wallet_other_tab")
             );
         }
 const requestId = await getTopupRequest(amount);
@@ -411,19 +470,22 @@ pendingTopup = null;
         await loadTransactions();
 
 alert(
-    "ยืนยันรายการเติมเงินแล้ว\n" +
-    "จำนวนเงินของรายการ " + money(amount) + "\n" +
-    "ยอดคงเหลือ " + money(data)
-);});
-    } catch (error) {
+    t("wallet_topup_success") + "\n" +
+    t("wallet_transaction_amount") + " " +
+    money(amount) + "\n" +
+    t("balance") + " " + money(data)
+);
+});
+    } 
+    
+    catch (error) {
 
         console.error(error);
 
-        alert(
-            "ไม่สามารถยืนยันการเติมเงินได้: " +
-            error.message
-        );
-
+alert(
+    t("wallet_topup_failed") + ": " +
+    error.message
+);
         selectedAmount = 0;
 
         amountButtons.forEach(button => {
@@ -443,10 +505,9 @@ alert(
 
         topupButton.disabled = selectedAmount === 0;
 
-        topupButton.textContent = selectedAmount > 0
-            ? "เติมเงิน " + money(selectedAmount)
-            : "+ เติมเงิน";
-
+topupButton.textContent = selectedAmount > 0
+    ? t("topup") + " " + money(selectedAmount)
+    : "+ " + t("topup");
     }
 
 });
@@ -457,31 +518,32 @@ loadTransactions();
 
     <a href="index.html#home">
         <i class="fa-solid fa-house"></i>
-        หน้าหลัก
+        <span data-i18n="home">หน้าหลัก</span>
     </a>
 
     <a href="index.html#bookings">
         <i class="fa-solid fa-clipboard-list"></i>
-        การจอง
+        <span data-i18n="bookings">การจอง</span>
     </a>
 
     <a href="scan.html" class="nav-center">
         <span class="center-icon">
             <i class="fa-solid fa-qrcode"></i>
         </span>
-        สแกน
+        <span data-i18n="scan">สแกน</span>
     </a>
 
     <a href="rewards.html">
         <i class="fa-solid fa-gift"></i>
-        สิทธิพิเศษ
+        <span data-i18n="rewards">สิทธิพิเศษ</span>
     </a>
 
-    <a href="signup.html">
+    <a href="more.html" class="nav-more">
         <i class="fa-solid fa-ellipsis"></i>
-        เพิ่มเติม
+        <span data-i18n="more">เพิ่มเติม</span>
     </a>
 
 </nav>
+
 </body>
 </html>
