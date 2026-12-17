@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WangMai AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="i18n.js?v=35"></script>
+
+</head>
+
+<body>
+
+<header class="points-header">
+
+    <a href="index.html#home" aria-label="Back">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <h2 data-i18n="ai_parking">
+        AI แนะนำที่จอดรถ
+    </h2>
+
+</header>
+
+<main class="ai-page">
+
+    <!-- AI Banner -->
+
+    <section class="ai-hero">
+
+        <div class="ai-hero-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <span class="ai-brand">WANGMAI AI ASSISTANT</span>
+
+        <h1>WangMai AI</h1>
+
+<p data-i18n="ai_subtitle">
+    ค้นหาที่จอดรถที่เหมาะกับคุณ
+</p>
+    </section>
+
+    <!-- Search Destination -->
+
+    <section class="ai-panel">
+
+       <h3>
+    <i class="fa-solid fa-location-dot"></i>
+    <span data-i18n="ai_destination_title">
+        จุดหมายปลายทาง
+    </span>
+</h3>
+
+<div class="ai-search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input type="text"
+           id="ai-destination"
+           data-i18n-placeholder="search_destination"
+           placeholder="ค้นหาสถานที่ที่ต้องการเดินทาง">
+
+<button type="button"
+        id="ai-search-button"
+        aria-label="Search">
+
+    <i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+<p id="ai-search-status" role="status" hidden></p>
+
+<div id="ai-search-results" hidden></div>
+
+<small class="ai-map-credit">
+    © <a href="https://www.openstreetmap.org/copyright"
+         target="_blank"
+         rel="noopener">OpenStreetMap contributors</a>
+</small>
+
+        <button type="button" id="ai-use-gps"
+                class="ai-gps-button">
+
+            <i class="fa-solid fa-location-crosshairs"></i>
+
+            <span data-i18n="ai_use_gps">
+    ใช้ตำแหน่งปัจจุบัน
+</span>
+
+        </button>
+<p id="ai-gps-status" role="status" hidden></p>
+    </section>
+
+    <!-- Parking Duration -->
+
+    <section class="ai-panel">
+
+        <h3 data-i18n="compare_hours_question">
+            ต้องการจอดรถกี่ชั่วโมง?
+        </h3>
+
+        <div class="ai-duration-options">
+
+    <button type="button"
+            class="ai-duration active"
+            data-hours="1">
+        1 <span data-i18n="ai_hour_unit">ชม.</span>
+    </button>
+
+    <button type="button"
+            class="ai-duration"
+            data-hours="2">
+        2 <span data-i18n="ai_hour_unit">ชม.</span>
+    </button>
+
+    <button type="button"
+            class="ai-duration"
+            data-hours="3">
+        3 <span data-i18n="ai_hour_unit">ชม.</span>
+    </button>
+
+    <button type="button"
+            class="ai-duration"
+            data-hours="4">
+        4 <span data-i18n="ai_hour_unit">ชม.</span>
+    </button>
+
+</div>
+    </section>
+
+    <!-- User Preferences -->
+
+    <section class="ai-panel">
+
+        <h3 data-i18n="ai_preference_title">
+    คุณให้ความสำคัญกับอะไร?
+</h3>
+
+        <div class="ai-preference-options">
+
+            <button type="button"
+                    class="ai-preference"
+                    data-preference="price">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <span>
+    <strong data-i18n="ai_price">
+        ราคาประหยัด
+    </strong>
+    <small data-i18n="ai_price_desc">
+        เน้นค่าจอดรถต่ำที่สุด
+    </small>
+</span>
+
+                <i class="fa-regular fa-circle ai-check"></i>
+
+            </button>
+
+            <button type="button"
+                    class="ai-preference"
+                    data-preference="distance">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <span>
+    <strong data-i18n="ai_distance">
+        ใกล้จุดหมายที่สุด
+    </strong>
+    <small data-i18n="ai_distance_desc">
+        ลดระยะทางในการเดิน
+    </small>
+</span>
+
+                <i class="fa-regular fa-circle ai-check"></i>
+
+            </button>
+
+            <button type="button"
+                    class="ai-preference active"
+                    data-preference="balanced">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                <span>
+    <strong data-i18n="ai_balanced">
+        ความคุ้มค่าโดยรวม
+    </strong>
+    <small data-i18n="ai_balanced_desc">
+        พิจารณาทั้งราคาและระยะทาง
+    </small>
+</span>
+
+                <i class="fa-solid fa-circle-check ai-check"></i>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Analyze Button -->
+
+    <button type="button" id="ai-analyze"
+            class="ai-analyze-button">
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        <span data-i18n="ai_analyze">
+    วิเคราะห์ที่จอดรถ
+</span>
+
+    </button>
+
+    <!-- Recommendation Results -->
+
+    <section class="ai-results" id="ai-results" hidden>
+
+        <h3 data-i18n="ai_results">
+    ผลการแนะนำที่จอดรถ
+</h3>
+
+        <div id="ai-result-list"></div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const projectUrl =
+  "https://lbesnqkfkapmfhuhhcud.supabase.co";
+const publishableKey =
+  "sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL";
+const client = window.supabase.createClient(
+  projectUrl,
+  publishableKey
+);
+// ===== AI User Preferences =====
+
+let selectedHours = 1;
+let selectedPreference = "balanced";
+
+const durationButtons =
+    document.querySelectorAll(".ai-duration");
+
+durationButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedHours = Number(button.dataset.hours);
+
+        durationButtons.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    });
+
+});
+
+const preferenceButtons =
+    document.querySelectorAll(".ai-preference");
+
+preferenceButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedPreference = button.dataset.preference;
+
+        preferenceButtons.forEach(item => {
+
+            item.classList.remove("active");
+
+            item.querySelector(".ai-check").className =
+                "fa-regular fa-circle ai-check";
+
+        });
+
+        button.classList.add("active");
+
+        button.querySelector(".ai-check").className =
+            "fa-solid fa-circle-check ai-check";
+
+    });
+
+});
+
+// ===== AI GPS Location =====
+
+let aiUserLocation = null;
+
+const aiGpsButton =
+    document.getElementById("ai-use-gps");
+
+const aiGpsStatus =
+    document.getElementById("ai-gps-status");
+
+function showAiGpsStatus(key, state) {
+
+    aiGpsStatus.hidden = false;
+    aiGpsStatus.textContent = t(key);
+    aiGpsStatus.dataset.state = state;
+
+}
+
+aiGpsButton.addEventListener("click", () => {
+
+    if (!navigator.geolocation) {
+
+        showAiGpsStatus(
+            "ai_gps_unsupported",
+            "error"
+        );
+
+        return;
+
+    }
+
+    aiUserLocation = null;
+    aiGpsButton.disabled = true;
+
+    showAiGpsStatus(
+        "ai_gps_loading",
+        "loading"
+    );
+
+    navigator.geolocation.getCurrentPosition(
+
+        position => {
+
+            aiUserLocation = {
+
+                lat: position.coords.latitude,
+                lng: position.coords.longitude,
+                accuracy: position.coords.accuracy
+
+            };
+
+            showAiGpsStatus(
+                "ai_gps_success",
+                "success"
+            );
+
+            aiGpsButton.disabled = false;
+
+            console.log(
+                "WangMai AI GPS:",
+                aiUserLocation
+            );
+
+        },
+
+        error => {
+
+            aiUserLocation = null;
+            aiGpsButton.disabled = false;
+
+            let message = "ai_gps_error";
+
+            if (error.code === 1) {
+                message = "ai_gps_denied";
+            }
+
+            if (error.code === 3) {
+                message = "ai_gps_timeout";
+            }
+
+            showAiGpsStatus(
+                message,
+                "error"
+            );
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+
+    );
+
+});
+
+// ===== AI Destination Search =====
+
+let aiDestinationLocation = null;
+
+const aiDestinationInput =
+    document.getElementById("ai-destination");
+
+const aiSearchButton =
+    document.getElementById("ai-search-button");
+
+const aiSearchStatus =
+    document.getElementById("ai-search-status");
+
+const aiSearchResults =
+    document.getElementById("ai-search-results");
+
+const aiSearchCache = new Map();
+
+function showAiSearchStatus(key) {
+
+    aiSearchStatus.hidden = false;
+    aiSearchStatus.textContent = t(key);
+
+}
+
+async function searchAiDestination() {
+
+    if (aiSearchButton.disabled) return;
+
+    const query = aiDestinationInput.value.trim();
+
+    aiDestinationLocation = null;
+
+    aiSearchResults.replaceChildren();
+    aiSearchResults.hidden = true;
+
+    if (!query) {
+
+        showAiSearchStatus("map_search_required");
+
+        return;
+
+    }
+
+    aiSearchButton.disabled = true;
+    aiDestinationInput.readOnly = true;
+
+    showAiSearchStatus("ai_search_loading");
+
+    try {
+
+        const language = getLanguage();
+
+        const cacheKey = language + ":" + query;
+
+        let places = aiSearchCache.get(cacheKey);
+
+        if (!places) {
+
+            const url = new URL(
+                "https://nominatim.openstreetmap.org/search"
+            );
+
+            url.search = new URLSearchParams({
+
+                q: query,
+                format: "jsonv2",
+                limit: "5",
+                countrycodes: "th",
+                "accept-language": language
+
+            }).toString();
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+
+                throw new Error("Search failed");
+
+            }
+
+            places = await response.json();
+
+            aiSearchCache.set(cacheKey, places);
+
+        }
+
+        if (places.length === 0) {
+
+            showAiSearchStatus(
+                "map_search_not_found"
+            );
+
+            return;
+
+        }
+
+        aiSearchStatus.hidden = true;
+        aiSearchResults.hidden = false;
+
+        places.forEach(place => {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "ai-place-option";
+
+            const icon =
+                document.createElement("i");
+
+            icon.className =
+                "fa-solid fa-location-dot";
+
+            const name =
+                document.createElement("span");
+
+            name.textContent = place.display_name;
+
+            button.append(icon, name);
+
+            button.addEventListener("click", () => {
+
+                aiDestinationLocation = {
+
+                    name: place.display_name,
+                    lat: Number(place.lat),
+                    lng: Number(place.lon)
+
+                };
+
+                aiDestinationInput.value =
+                    place.display_name;
+
+                aiSearchResults.hidden = true;
+
+                showAiSearchStatus(
+                    "ai_destination_selected"
+                );
+
+                console.log(
+                    "WangMai AI Destination:",
+                    aiDestinationLocation
+                );
+
+            });
+
+            aiSearchResults.appendChild(button);
+
+        });
+
+    } catch (error) {
+
+        showAiSearchStatus("map_search_failed");
+
+        console.error("AI Search:", error);
+
+    } finally {
+
+        setTimeout(() => {
+
+            aiSearchButton.disabled = false;
+            aiDestinationInput.readOnly = false;
+
+        }, 1100);
+
+    }
+
+}
+
+aiSearchButton.addEventListener(
+    "click",
+    searchAiDestination
+);
+
+aiDestinationInput.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            searchAiDestination();
+
+        }
+
+    }
+);
+
+aiDestinationInput.addEventListener(
+    "input",
+    () => {
+
+        aiDestinationLocation = null;
+
+        aiSearchResults.hidden = true;
+
+        aiSearchStatus.hidden = true;
+
+    }
+);
+
+// ===== AI Parking Data =====
+
+let aiParkingSlots = [];
+
+const aiAnalyzeButton =
+    document.getElementById("ai-analyze");
+
+const aiResultsSection =
+    document.getElementById("ai-results");
+
+const aiResultList =
+    document.getElementById("ai-result-list");
+
+async function loadAiParkingSlots() {
+
+    const { data, error } = await client
+        .from("parking_slots")
+        .select(`
+            id,
+            zone,
+            status,
+            hourly_rate,
+            latitude,
+            longitude
+        `)
+        .eq("status", "available")
+        .order("id");
+
+    if (error) {
+        throw error;
+    }
+
+    aiParkingSlots = data || [];
+
+    return aiParkingSlots;
+
+}
+
+// ===== AI Distance Calculation =====
+
+function calculateAiDistance(lat1, lng1, lat2, lng2) {
+
+    const R = 6371;
+
+    const toRad = degree => degree * Math.PI / 180;
+
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) *
+        Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) ** 2;
+
+    const c = 2 * Math.asin(
+        Math.sqrt(Math.min(1, a))
+    );
+
+    return R * c;
+
+}
+
+// ===== AI Recommendation Algorithm =====
+
+function rankAiParkingSlots(slots) {
+
+    const ranked = slots
+        .filter(slot =>
+            slot.latitude != null &&
+            slot.longitude != null &&
+            slot.hourly_rate != null &&
+            Number.isFinite(Number(slot.latitude)) &&
+            Number.isFinite(Number(slot.longitude)) &&
+            Number.isFinite(Number(slot.hourly_rate)) &&
+            Number(slot.hourly_rate) >= 0
+        )
+        .map(slot => {
+
+            const totalPrice =
+                Number(slot.hourly_rate) *
+                selectedHours;
+
+            const distance = calculateAiDistance(
+                aiDestinationLocation.lat,
+                aiDestinationLocation.lng,
+                Number(slot.latitude),
+                Number(slot.longitude)
+            );
+
+            return {
+                ...slot,
+                totalPrice,
+                distance
+            };
+
+        });
+
+    if (ranked.length === 0) return [];
+
+const minPrice = Math.min(
+    ...ranked.map(slot => slot.totalPrice)
+);
+
+    ranked.forEach(slot => {
+
+const priceScore =
+    slot.totalPrice === 0
+        ? 1
+        : minPrice / slot.totalPrice;
+
+const distanceScore = Math.max(
+    0,
+    Math.min(1, 1 - (slot.distance - 0.1) / 2)
+);
+
+        if (selectedPreference === "price") {
+
+            slot.score = priceScore * 100;
+
+        } else if (selectedPreference === "distance") {
+
+            slot.score = distanceScore * 100;
+
+        } else {
+
+            slot.score = (
+                priceScore * 0.5 +
+                distanceScore * 0.5
+            ) * 100;
+
+        }
+
+    });
+
+return ranked
+    .filter(slot => slot.distance <= 3)
+    .sort((a, b) => b.score - a.score);
+}
+
+// ===== AI Recommendation Cards =====
+
+function renderAiRecommendations(slots) {
+
+    aiResultList.replaceChildren();
+
+    if (slots.length === 0) {
+
+    aiResultList.innerHTML = `
+        <div class="ai-empty-result">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <p>${t("ai_no_nearby_slots")}</p>
+        </div>
+    `;
+
+    return;
+
+}
+
+    slots.forEach((slot, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "ai-result-card";
+
+        if (index === 0) {
+            card.classList.add("recommended");
+        }
+
+        const distanceText =
+            slot.distance < 1
+                ? Math.round(slot.distance * 1000) + " m"
+                : slot.distance.toFixed(2) + " km";
+
+        let reasonKey = "ai_reason_balanced";
+
+        if (selectedPreference === "price") {
+            reasonKey = "ai_reason_price";
+        }
+
+        if (selectedPreference === "distance") {
+            reasonKey = "ai_reason_distance";
+        }
+
+        card.innerHTML = `
+
+            <div class="ai-result-header">
+
+                <div class="ai-result-icon">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+
+                <div class="ai-result-name">
+                    <h4 class="ai-slot-name"></h4>
+
+                    <small class="ai-available">
+                        <i class="fa-solid fa-circle"></i>
+                        ${t("ai_available")}
+                    </small>
+                </div>
+
+                <span class="ai-rank-badge">
+                    ${index === 0
+                        ? t("ai_recommended")
+                        : t("ai_rank") + " " + (index + 1)}
+                </span>
+
+            </div>
+
+            <div class="ai-result-details">
+
+                <div>
+                    <small>
+                        ${t("ai_total_price")}
+                        (${selectedHours} ${t("ai_hour_unit")})
+                    </small>
+
+                    <strong>
+                        ฿${slot.totalPrice.toFixed(2)}
+                    </strong>
+
+                    <small>
+                        ${Number(slot.hourly_rate)}
+                        ${t("ai_rate_unit")}
+                    </small>
+                </div>
+
+                <div>
+                    <small>${t("ai_distance_label")}</small>
+
+                    <strong>${distanceText}</strong>
+
+                    <small>${t("ai_straight_distance")}</small>
+                </div>
+
+            </div>
+
+            <div class="ai-score-header">
+                <span>${t("ai_score")}</span>
+                <strong>${slot.score.toFixed(1)}/100</strong>
+            </div>
+
+            <div class="ai-score-track">
+                <div class="ai-score-fill"></div>
+            </div>
+
+            <div class="ai-result-reason">
+                <i class="fa-solid fa-brain"></i>
+                ${t(reasonKey)}
+            </div>
+
+            <button type="button"
+        class="ai-book-button">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                ${t("ai_book")}
+
+            </button>
+
+        `;
+
+        card.querySelector(".ai-slot-name").textContent =
+            t("ai_slot") + " " + slot.id;
+
+        card.querySelector(".ai-score-fill").style.width =
+            Math.max(0, Math.min(100, slot.score)) + "%";
+
+card.querySelector(".ai-book-button")
+    .addEventListener("click", () => {
+
+        const params = new URLSearchParams({
+            ai_slot: String(slot.id),
+            ai_hours: String(selectedHours)
+        });
+
+        window.location.href =
+            "index.html?" +
+            params.toString() +
+            "#parking";
+
+    });
+
+        aiResultList.appendChild(card);
+
+    });
+
+}
+
+// ===== Analyze Button =====
+
+aiAnalyzeButton.addEventListener("click", async () => {
+
+    aiResultsSection.hidden = false;
+
+    if (!aiDestinationLocation) {
+
+        aiResultList.textContent =
+            t("ai_select_destination");
+
+        return;
+
+    }
+
+    aiAnalyzeButton.disabled = true;
+
+    aiResultList.textContent =
+        t("ai_loading_slots");
+
+    try {
+
+        const slots = await loadAiParkingSlots();
+
+        console.log("WangMai AI Parking Data:");
+
+        console.table(slots);
+
+        console.log("Selected Hours:", selectedHours);
+
+        console.log("Preference:", selectedPreference);
+
+        if (slots.length === 0) {
+
+            aiResultList.textContent =
+                t("ai_no_slots");
+
+            return;
+
+        }
+
+const rankedSlots = rankAiParkingSlots(slots);
+
+console.log("WangMai AI Ranking:");
+
+console.table(rankedSlots);
+
+renderAiRecommendations(rankedSlots);
+
+} catch (error) {
+
+        console.error("AI Parking Error:", error);
+
+        aiResultList.textContent =
+            t("ai_load_failed");
+
+    } finally {
+
+        aiAnalyzeButton.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

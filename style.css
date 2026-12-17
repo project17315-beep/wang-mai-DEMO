@@ -4582,3 +4582,713 @@ body:has(.notifications-page) .bottom-nav {
     line-height: 1.4;
     white-space: nowrap;
 }
+/* ===== Bottom Navigation Language Fix ===== */
+
+.bottom-nav a > span[data-i18n] {
+    font-size: 12px !important;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ===== WangMai AI Parking Assistant ===== */
+
+.ai-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+}
+
+/* AI Banner */
+
+.ai-page .ai-hero {
+    padding: 28px 20px;
+    margin-bottom: 16px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #10449c,
+        #08265e
+    );
+    color: white;
+    box-shadow: 0 8px 24px #10449c25;
+}
+
+.ai-page .ai-hero-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #ffffff20;
+    border: 1px solid #ffffff40;
+    font-size: 30px;
+    color: white;
+}
+
+.ai-page .ai-brand {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #bfd7ff;
+}
+
+.ai-page .ai-hero h1 {
+    margin: 8px 0;
+    font-size: 30px;
+    color: white;
+}
+
+.ai-page .ai-hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+/* AI Panel */
+
+.ai-page .ai-panel {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 12px #00000006;
+}
+
+.ai-page .ai-panel h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.ai-page .ai-panel h3 i {
+    color: var(--primary);
+    margin-right: 6px;
+}
+
+/* Destination Search */
+
+.ai-page .ai-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    background: #f8faff;
+}
+
+.ai-page .ai-search-box i {
+    color: #64748b;
+}
+
+.ai-page .ai-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.ai-page .ai-search-box:focus-within {
+    border-color: var(--primary);
+}
+
+/* GPS Button */
+
+.ai-page .ai-gps-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #edf4ff;
+    color: var(--primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Parking Duration */
+
+.ai-page .ai-duration-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ai-page .ai-duration {
+    padding: 13px 4px;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    background: #f5f7fc;
+    color: var(--primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ai-page .ai-duration.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* User Preferences */
+
+.ai-page .ai-preference-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ai-page .ai-preference {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 14px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ai-page .ai-preference > i:first-child {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf4ff;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.ai-page .ai-preference span {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-page .ai-preference strong {
+    display: block;
+    font-size: 14px;
+}
+
+.ai-page .ai-preference small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.ai-page .ai-check {
+    color: #94a3b8;
+    font-size: 19px;
+}
+
+.ai-page .ai-preference.active {
+    border-color: var(--primary);
+    background: #edf4ff;
+}
+
+.ai-page .ai-preference.active .ai-check {
+    color: var(--primary);
+}
+
+/* Analyze Button */
+
+.ai-page .ai-analyze-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #10449c,
+        #08265e
+    );
+    color: white;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px #10449c30;
+    cursor: pointer;
+}
+
+.ai-page .ai-analyze-button i {
+    margin-right: 6px;
+    color: #ffb66d;
+}
+
+.ai-page button:focus-visible {
+    outline: 3px solid #80b4ff;
+    outline-offset: 2px;
+}
+
+/* Recommendation Results */
+
+.ai-page .ai-results {
+    margin-top: 22px;
+}
+
+.ai-page .ai-results h3 {
+    font-size: 18px;
+    color: var(--text);
+}
+
+.ai-page #ai-result-list {
+    display: grid;
+    gap: 12px;
+}
+/* ===== WangMai AI GPS Status ===== */
+
+.ai-page #ai-gps-status {
+    margin: 12px 0 0;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.ai-page #ai-gps-status[data-state="loading"] {
+    background: #edf4ff;
+    color: #10449c;
+}
+
+.ai-page #ai-gps-status[data-state="success"] {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.ai-page #ai-gps-status[data-state="error"] {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.ai-page .ai-gps-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ===== WangMai AI Destination Search ===== */
+
+.ai-page #ai-search-button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+.ai-page #ai-search-button i {
+    color: white;
+}
+
+.ai-page #ai-search-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.ai-page #ai-search-status {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #edf4ff;
+    color: var(--primary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.ai-page #ai-search-results {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ai-page .ai-place-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ai-page .ai-place-option i {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.ai-page .ai-place-option:hover {
+    background: #edf4ff;
+    border-color: var(--primary);
+}
+
+.ai-page .ai-map-credit {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.ai-page .ai-map-credit a {
+    color: inherit;
+}
+/* ===== AI Loading Status ===== */
+
+.ai-page .ai-analyze-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.ai-page #ai-result-list {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+/* ===== WangMai AI Recommendation Cards ===== */
+
+.ai-page #ai-result-list {
+    display: grid;
+    gap: 16px;
+    padding: 0;
+    background: transparent;
+}
+
+.ai-page .ai-result-card {
+    padding: 18px;
+    border: 1px solid #dce3ed;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 4px 16px #00000008;
+}
+
+.ai-page .ai-result-card.recommended {
+    border: 2px solid #10449c;
+}
+
+/* Card Header */
+
+.ai-page .ai-result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ai-page .ai-result-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #edf4ff;
+    color: #10449c;
+    font-size: 22px;
+}
+
+.ai-page .ai-result-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-page .ai-result-name h4 {
+    margin: 0 0 5px;
+    color: #10449c;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.ai-page .ai-available {
+    font-size: 11px;
+    color: #15803d;
+}
+
+.ai-page .ai-available i {
+    font-size: 7px;
+}
+
+.ai-page .ai-rank-badge {
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.ai-page .recommended .ai-rank-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Price and Distance */
+
+.ai-page .ai-result-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid #e5eaf2;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.ai-page .ai-result-details small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.ai-page .ai-result-details strong {
+    display: block;
+    margin: 6px 0;
+    color: #10449c;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+/* AI Score */
+
+.ai-page .ai-score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.ai-page .ai-score-header strong {
+    color: #10449c;
+}
+
+.ai-page .ai-score-track {
+    height: 7px;
+    margin-top: 8px;
+    border-radius: 20px;
+    background: #e5eaf2;
+    overflow: hidden;
+}
+
+.ai-page .ai-score-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #10449c,
+        #60a5fa
+    );
+    transition: width 0.4s ease;
+}
+
+/* Recommendation Reason */
+
+.ai-page .ai-result-reason {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 12px;
+    background: #edf4ff;
+    color: #10449c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Booking Button */
+
+.ai-page .ai-book-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #10449c;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ai-page .ai-book-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ai-page .ai-book-button i {
+    margin-right: 6px;
+}
+/* ===== AI Empty Result ===== */
+
+.ai-page .ai-empty-result {
+    padding: 30px 16px;
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    text-align: center;
+    color: #64748b;
+}
+
+.ai-page .ai-empty-result i {
+    font-size: 36px;
+    color: #10449c;
+    margin-bottom: 12px;
+}
+
+.ai-page .ai-empty-result p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+/* ===== WangMai AI Booking Summary ===== */
+
+#ai-booking-summary[hidden] {
+    display: none !important;
+}
+
+#ai-booking-summary {
+    background: #eaf2ff;
+    border: 1px solid #d5e3fa;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+}
+
+.ai-booking-heading {
+    color: #10449c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #d5e3fa;
+}
+
+.ai-booking-heading i {
+    margin-right: 6px;
+}
+
+.ai-booking-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+#ai-booking-hours {
+    white-space: nowrap;
+}
+
+#ai-booking-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #10449c;
+}
+
+#ai-booking-summary small {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.6;
+}
+/* ===== Checkout Confirmation Popup ===== */
+
+#checkout-popup {
+    width: calc(100% - 48px);
+    max-width: 350px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+#checkout-popup::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.checkout-popup-card {
+    padding: 24px;
+    text-align: left;
+}
+
+#checkout-popup-title {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #172b4d;
+}
+
+#checkout-popup-message {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.checkout-popup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#checkout-popup-cancel,
+#checkout-popup-confirm {
+    min-height: 46px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#checkout-popup-cancel {
+    background: #ffffff;
+    border: 1px solid #dce1e7;
+    color: #334155;
+}
+
+#checkout-popup-confirm {
+    background: #10449c;
+    border: 1px solid #10449c;
+    color: #ffffff;
+}

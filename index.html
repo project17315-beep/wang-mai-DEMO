@@ -166,12 +166,12 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
         <strong data-i18n="book_parking">จองที่จอดรถ</strong>
     </a>
 
-    <a class="home-card" href="#parking">
-        <span class="menu-icon">
-          <i class="fa-solid fa-car"></i>
-        </span>
-<strong data-i18n="check_availability">ตรวจสอบที่ว่าง</strong>    </a>
-
+<a class="home-card" href="ai-parking.html">
+    <span class="menu-icon">
+        <i class="fa-solid fa-brain"></i>
+    </span>
+    <strong data-i18n="ai_parking">AI แนะนำที่จอดรถ</strong>
+</a>
     <button class="home-card" type="button" id="navigate-parking">
         <span class="menu-icon">
           <i class="fa-solid fa-location-arrow"></i></span>
@@ -310,11 +310,38 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
         </div>
 
     </div>
+<div id="ai-booking-summary" hidden>
+
+    <div class="ai-booking-heading">
+        <i class="fa-solid fa-brain"></i>
+        WANGMAI AI ASSISTANT
+    </div>
+
+    <div class="ai-booking-row">
+        <span data-i18n="ai_planned_hours">
+            ระยะเวลาจอดที่วางแผนไว้
+        </span>
+        <strong id="ai-booking-hours"></strong>
+    </div>
+
+    <div class="ai-booking-row">
+        <span data-i18n="ai_estimated_price">
+            ค่าจอดโดยประมาณ
+        </span>
+        <strong id="ai-booking-price"></strong>
+    </div>
+
+    <small data-i18n="ai_price_note">
+        ค่าบริการจริงขึ้นอยู่กับระยะเวลาจอด
+    </small>
+
+</div>
 
 <div class="sheet-field">
 
 <label data-i18n="arrival_question">คุณจะมาถึงเมื่อไหร่?</label>
-    <div class="arrival-options">
+   
+<div class="arrival-options">
 
         <button type="button"
             class="arrival-option"
@@ -768,7 +795,9 @@ function openComparedSlot() {
         window.location.search
     );
 
-    const slotId = params.get("slot");
+   const slotId =
+    params.get("ai_slot") ||
+    params.get("slot");
 
     if (!slotId) return;
 
@@ -779,8 +808,13 @@ function openComparedSlot() {
     );
 
     // ลบหมายเลขช่องจอดออกจาก URL
-    params.delete("slot");
+const aiHours = params.has("ai_slot")
+    ? Number(params.get("ai_hours"))
+    : 0;
 
+params.delete("slot");
+params.delete("ai_slot");
+params.delete("ai_hours");
     const query = params.toString();
 
     history.replaceState(
@@ -799,7 +833,7 @@ alert(t("slot_unavailable"));
     }
 
     // เปิดหน้าต่างยืนยันการจองเดิม
-    openBookingSheet(slot);
+    openBookingSheet(slot, aiHours);
 
 }
 async function loadParkingSlots() {
@@ -1300,11 +1334,18 @@ async function loadBookingVehicles() {
     }
 
 }
-function openBookingSheet(slot) {
+function openBookingSheet(slot, aiHours = 0) {
 
     slotForm.reset();
 
     selectedSlot = slot;
+    console.log("WangMai Booking Slot:", slot.id);
+console.log("WangMai AI Hours:", aiHours);
+
+console.log(
+    "WangMai Estimated Price:",
+    Number(slot.hourly_rate) * aiHours
+);
 
     formTitle.textContent =
         t("select_slot") + " " + slot.id;
@@ -1315,6 +1356,32 @@ function openBookingSheet(slot) {
         : "฿" + Number(slot.hourly_rate)
             .toLocaleString("th-TH");
 
+            const aiSummary = document.getElementById(
+    "ai-booking-summary"
+);
+
+const validAiHours = [1, 2, 3, 4].includes(aiHours);
+
+const hourlyRate = Number(slot.hourly_rate);
+
+aiSummary.hidden = !validAiHours;
+
+if (validAiHours) {
+
+    document.getElementById(
+        "ai-booking-hours"
+    ).textContent = aiHours + " " + t("ai_hour_unit");
+
+    document.getElementById(
+        "ai-booking-price"
+    ).textContent =
+        slot.hourly_rate != null &&
+        Number.isFinite(hourlyRate) &&
+        hourlyRate >= 0
+            ? "฿" + (hourlyRate * aiHours).toFixed(2)
+            : "—";
+
+}
     slotForm.hidden = false;
     bookingBackdrop.hidden = false;
 
@@ -1525,12 +1592,20 @@ button.textContent = t("booking_processing");
 
     if (error) throw error;
 
-    alert(t("booking_success"));
+button.disabled = false;
+closeBookingSheet();
 
-    button.disabled = false;
-    closeBookingSheet();
-    await loadParkingSlots();
+// เปิดแท็บรายการจองที่กำลังดำเนินการ
+switchBookingTab("active");
 
+// ไปหน้าการจองของฉัน
+window.location.hash = "#bookings";
+
+// เลื่อนขึ้นด้านบน
+window.scrollTo(0, 0);
+
+// อัปเดตสถานะช่องจอด
+await loadParkingSlots();
   } catch (error) {
     console.error(error);
     alert(t("booking_failed"));
@@ -1541,6 +1616,73 @@ button.textContent = t("booking_processing");
 });
 
   renderSlots();
+  function showCheckoutPopup() {
+
+    return new Promise((resolve) => {
+
+        const popup =
+            document.getElementById("checkout-popup");
+
+        const translations = {
+            th: {
+                title: "ยืนยันการเช็กเอาต์",
+                cancel: "ยกเลิก",
+                confirm: "ยืนยัน"
+            },
+            en: {
+                title: "Confirm checkout",
+                cancel: "Cancel",
+                confirm: "Confirm"
+            },
+            zh: {
+                title: "确认结束停车",
+                cancel: "取消",
+                confirm: "确认"
+            }
+        };
+
+        const lang =
+            translations[getLanguage()] || translations.th;
+
+        document.getElementById(
+            "checkout-popup-title"
+        ).textContent = lang.title;
+
+        document.getElementById(
+            "checkout-popup-message"
+        ).textContent = t("confirm_checkout");
+
+        const cancel = document.getElementById(
+            "checkout-popup-cancel"
+        );
+
+        const confirmButton = document.getElementById(
+            "checkout-popup-confirm"
+        );
+
+        cancel.textContent = lang.cancel;
+        confirmButton.textContent = lang.confirm;
+
+        cancel.onclick = () => {
+            popup.close("cancel");
+        };
+
+        confirmButton.onclick = () => {
+            popup.close("confirm");
+        };
+
+        popup.returnValue = "";
+
+        popup.addEventListener("close", () => {
+            resolve(popup.returnValue === "confirm");
+        }, { once: true });
+
+        popup.showModal();
+
+    });
+
+}
+
 async function renderBookings() {
 
     const bookingList =
@@ -1837,9 +1979,9 @@ async function renderBookings() {
 
             unlock.addEventListener("click", async () => {
 
-                if (!confirm(t("confirm_checkout"))) {
-                    return;
-                }
+                if (!(await showCheckoutPopup())) {
+    return;
+}
 
                 unlock.disabled = true;
 
@@ -3420,5 +3562,34 @@ document.getElementById("submit-review")
     });
 
 </script>
+<dialog id="checkout-popup">
+
+    <div class="checkout-popup-card">
+
+        <h2 id="checkout-popup-title">
+            ยืนยันการเช็กเอาต์
+        </h2>
+
+        <p id="checkout-popup-message">
+            คุณต้องการสิ้นสุดการจอดรถใช่หรือไม่?
+        </p>
+
+        <div class="checkout-popup-actions">
+
+            <button type="button"
+                    id="checkout-popup-cancel">
+                ยกเลิก
+            </button>
+
+            <button type="button"
+                    id="checkout-popup-confirm">
+                ยืนยัน
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
 </body>
 </html>
