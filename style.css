@@ -5292,3 +5292,914 @@ body:has(.notifications-page) .bottom-nav {
     border: 1px solid #10449c;
     color: #ffffff;
 }
+/* ===== Checkout Summary ===== */
+
+#checkout-popup-details {
+    margin: 16px 0 24px;
+    padding: 12px 0 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.checkout-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.checkout-detail-row span {
+    color: #64748b;
+}
+
+.checkout-detail-row strong {
+    color: #172b4d;
+    font-weight: 500;
+    text-align: right;
+}
+
+.checkout-total {
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.checkout-total span {
+    color: #172b4d;
+    font-weight: 600;
+}
+
+.checkout-total strong {
+    color: #10449c;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#checkout-popup {
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+/* ===== Minimal Payment Success ===== */
+
+#review-modal {
+    width: calc(100% - 48px);
+    max-width: 380px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+#review-modal::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#review-modal .review-popup {
+    padding: 24px;
+    text-align: left;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: none;
+    animation: none;
+}
+
+.payment-success-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-success-heading svg {
+    flex-shrink: 0;
+}
+
+#review-modal .payment-success-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #172b4d;
+}
+
+#review-modal .payment-paid-label {
+    margin: 0 0 6px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#review-paid-amount {
+    margin: 0 0 20px;
+    font-size: 32px;
+    font-weight: 600;
+    color: #10449c;
+}
+
+#review-modal hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 18px 0;
+}
+
+#review-modal h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #172b4d;
+}
+
+#review-modal .review-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#review-modal .review-stars button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px;
+    font-size: 32px;
+    color: #cbd5e1;
+}
+
+#review-modal .review-stars button.active {
+    color: #eab308;
+}
+
+#review-rating-text {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#popup-review-comment {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+#review-modal .review-reward {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: none;
+}
+
+#submit-popup-review {
+    width: 100%;
+    min-height: 46px;
+    background: #10449c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+#submit-popup-review:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#skip-popup-review {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    box-shadow: none;
+    font-size: 14px;
+}
+/* ===== Wallet Payment Confirmation ===== */
+
+#wallet-confirm-popup {
+    width: calc(100% - 48px);
+    max-width: 350px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+#wallet-confirm-popup::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.wallet-confirm-card {
+    padding: 24px;
+    text-align: left;
+}
+
+#wallet-confirm-title {
+    margin: 0 0 10px;
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#wallet-confirm-message {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wallet-confirm-method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.wallet-confirm-method i {
+    font-size: 24px;
+    color: #10449c;
+}
+
+.wallet-confirm-method strong {
+    font-size: 15px;
+    color: #172b4d;
+}
+
+#wallet-confirm-balance {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#wallet-confirm-details {
+    padding: 12px 0 24px;
+}
+
+.wallet-confirm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.wallet-confirm-row span {
+    color: #64748b;
+}
+
+.wallet-confirm-row strong {
+    color: #172b4d;
+    font-weight: 500;
+    text-align: right;
+}
+
+.wallet-confirm-total {
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.wallet-confirm-total span {
+    color: #172b4d;
+    font-weight: 600;
+}
+
+.wallet-confirm-total strong {
+    font-size: 24px;
+    color: #10449c;
+    font-weight: 600;
+}
+
+.wallet-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#wallet-confirm-cancel,
+#wallet-confirm-pay {
+    min-height: 46px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#wallet-confirm-cancel {
+    background: #ffffff;
+    border: 1px solid #dce1e7;
+    color: #334155;
+}
+
+#wallet-confirm-pay {
+    background: #10449c;
+    border: 1px solid #10449c;
+    color: #ffffff;
+}
+
+#wallet-confirm-popup button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ===== WangMai Booking Confirmation Popup ===== */
+
+#booking-confirm-popup {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #172033;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+#booking-confirm-popup::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
+}
+
+.booking-confirm-card {
+    padding: 24px;
+    text-align: center;
+}
+
+.booking-confirm-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #eaf1ff;
+    color: #10449c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+#booking-confirm-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #172033;
+}
+
+#booking-confirm-message {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 20px;
+    line-height: 1.6;
+}
+
+#booking-confirm-details {
+    background: #f5f7fa;
+    border-radius: 16px;
+    padding: 4px 14px;
+    margin-bottom: 16px;
+}
+
+.booking-confirm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    text-align: left;
+}
+
+.booking-confirm-row:last-child {
+    border-bottom: none;
+}
+
+.booking-confirm-row span {
+    color: #64748b;
+}
+
+.booking-confirm-row strong {
+    color: #172033;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.booking-confirm-total strong {
+    color: #10449c;
+    font-size: 18px;
+}
+
+.booking-confirm-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #eff6ff;
+    border-radius: 12px;
+    text-align: left;
+    color: #10449c;
+}
+
+.booking-confirm-notice > i {
+    font-size: 25px;
+}
+
+.booking-confirm-notice strong {
+    display: block;
+    font-size: 13px;
+}
+
+.booking-confirm-notice small {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+    color: #64748b;
+}
+
+.booking-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#booking-confirm-cancel,
+#booking-confirm-ok {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#booking-confirm-cancel {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+#booking-confirm-ok {
+    background: #10449c;
+    color: #ffffff;
+}
+
+#booking-confirm-ok:active,
+#booking-confirm-cancel:active {
+    transform: scale(0.98);
+}
+/* =================================
+   WANGMAI WALLET TOPUP POPUP
+================================= */
+
+#topup-confirm-popup,
+#topup-success-popup {
+    width: calc(100% - 40px);
+    max-width: 420px;
+    max-height: 90dvh;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #172b4d;
+    margin: auto;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+#topup-confirm-popup::backdrop,
+#topup-success-popup::backdrop {
+    background: rgba(15, 23, 42, .50);
+    backdrop-filter: blur(4px);
+}
+
+.topup-popup-card {
+    padding: 24px;
+}
+
+.topup-popup-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #172b4d;
+}
+
+.topup-popup-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* Wallet */
+
+.topup-wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid #dce3ed;
+    border-bottom: 1px solid #dce3ed;
+}
+
+.topup-wallet-info > i {
+    font-size: 28px;
+    color: #174398;
+}
+
+.topup-wallet-info strong {
+    display: block;
+    font-size: 17px;
+}
+
+.topup-wallet-info small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* รายละเอียดจำนวนเงิน */
+
+.topup-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+.topup-detail-row span {
+    color: #64748b;
+}
+
+.topup-detail-row strong {
+    color: #172b4d;
+    white-space: nowrap;
+}
+
+.topup-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #dce3ed;
+    padding: 20px 0;
+}
+
+#topup-amount-label {
+    font-size: 14px;
+}
+
+#topup-confirm-amount {
+    color: #174398;
+    font-size: 28px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.topup-popup-card .topup-demo-note {
+    background: #eff5ff;
+    color: #64748b;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* ปุ่ม */
+
+.topup-popup-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.topup-popup-actions button,
+#topup-success-ok {
+    min-height: 50px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.topup-popup-actions button {
+    flex: 1;
+}
+
+#topup-confirm-cancel {
+    background: #f0f3f7;
+    color: #334155;
+}
+
+#topup-confirm-ok,
+#topup-success-ok {
+    background: #174398;
+    color: #ffffff;
+}
+
+/* เติมเงินสำเร็จ */
+
+#topup-success-popup {
+    text-align: center;
+}
+
+.topup-success-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f5ec;
+    color: #26864a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+#topup-success-label {
+    margin-bottom: 8px;
+}
+
+#topup-success-amount {
+    font-size: 36px;
+    font-weight: 700;
+    color: #174398;
+    margin-bottom: 24px;
+}
+
+#topup-success-popup .topup-detail-row {
+    border-top: 1px solid #dce3ed;
+}
+
+#topup-success-ok {
+    width: 100%;
+    margin-top: 10px;
+}
+/* ===== Review Success Popup ===== */
+
+#review-success-popup {
+    width: calc(100% - 36px);
+    max-width: 420px;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#review-success-popup::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.review-success-card {
+    padding: 28px 24px 24px;
+    text-align: center;
+    color: #17294b;
+}
+
+/* ไอคอนสำเร็จ */
+
+.review-success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #e7f3eb;
+    color: #40834f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+}
+
+/* หัวข้อ */
+
+.review-success-card h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #17294b;
+}
+
+.review-success-card > p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* กล่องคะแนนสะสม */
+
+.review-success-reward {
+    background: #fff9eb;
+    border: 1px solid #efdfb4;
+    border-radius: 18px;
+    padding: 22px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* เหรียญ WangMai */
+
+.review-success-coin {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(
+        145deg,
+        #ffe8a3,
+        #d9ad45
+    );
+    border: 3px solid #b58b30;
+    box-shadow: inset 0 0 0 4px #f5d780;
+    color: #90631b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.review-success-reward strong {
+    font-size: 16px;
+    color: #90631b;
+}
+
+.review-success-points {
+    font-size: 36px;
+    font-weight: 800;
+    color: #a87920;
+}
+
+.review-success-points span {
+    font-size: 20px;
+}
+
+/* ปุ่มเสร็จสิ้น */
+
+#review-success-ok {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 13px;
+    background: #19418f;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#review-success-ok:active {
+    background: #123475;
+}
+/* Cancel Booking Success Popup */
+
+.cancel-success-popup {
+    width: calc(100% - 36px);
+    max-width: 380px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 24px;
+    padding: 28px 24px;
+    background: #ffffff;
+    color: #17294b;
+    text-align: center;
+    margin: auto;
+}
+
+.cancel-success-popup::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.cancel-success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: #e5f2e9;
+    color: #39834e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+}
+
+.cancel-success-popup h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 14px;
+}
+
+.cancel-success-popup p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0 0 26px;
+}
+
+#cancel-success-ok {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    background: #19418d;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cancel-confirm-dialog {
+    width: calc(100% - 40px);
+    max-width: 380px;
+    box-sizing: border-box;
+    margin: auto;
+    padding: 28px 24px;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    text-align: center;
+    color: #172b4d;
+}
+
+.cancel-confirm-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
+}
+
+.cancel-confirm-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.cancel-confirm-dialog h2 {
+    font-size: 21px;
+    margin: 0 0 28px;
+}
+
+.cancel-confirm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-confirm-actions button {
+    flex: 1;
+    padding: 15px 8px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#cancel-confirm-no {
+    background: #edf1f5;
+    color: #334155;
+}
+
+#cancel-confirm-yes {
+    background: #dc2626;
+    color: white;
+}

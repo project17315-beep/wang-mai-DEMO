@@ -14,7 +14,7 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-        <script src="i18n.js?v=29"></script>
+        <script src="i18n.js?v=37"></script>
     </head>
 
 <body>
@@ -419,6 +419,154 @@ if (booking.payment_status === "pending") {
 
     let isPaying = false;
 
+    function showWalletConfirmPopup() {
+
+    const popup = document.getElementById(
+        "wallet-confirm-popup"
+    );
+
+    if (popup.open) {
+        return Promise.resolve(false);
+    }
+
+    return new Promise((resolve) => {
+
+        const selected =
+            couponSelect.selectedOptions[0];
+
+        const fee = Number(booking.parking_fee);
+
+        const discount = Math.min(
+            fee,
+            Number(selected?.dataset.discount || 0)
+        );
+
+        const total = fee - discount;
+
+        const balance = Number(wallet.balance);
+
+        const remaining = balance - total;
+
+        const translations = {
+            th: {
+                title: "ยืนยันการชำระเงิน",
+                message: "กรุณาตรวจสอบรายละเอียดก่อนชำระเงิน",
+                balance: "ยอดเงินคงเหลือ",
+                fee: "ค่าจอดรถ",
+                discount: "ส่วนลด",
+                remaining: "ยอดเงินหลังชำระ",
+                total: "ยอดชำระสุทธิ",
+                cancel: "ยกเลิก",
+                pay: "ชำระเงิน"
+            },
+            en: {
+                title: "Confirm payment",
+                message: "Please review your payment details.",
+                balance: "Wallet balance",
+                fee: "Parking fee",
+                discount: "Discount",
+                remaining: "Remaining balance",
+                total: "Total payment",
+                cancel: "Cancel",
+                pay: "Pay now"
+            },
+            zh: {
+                title: "确认付款",
+                message: "请在付款前核对付款信息。",
+                balance: "钱包余额",
+                fee: "停车费",
+                discount: "优惠金额",
+                remaining: "付款后余额",
+                total: "应付总额",
+                cancel: "取消",
+                pay: "立即付款"
+            }
+        };
+
+        const L =
+            translations[getLanguage()] ||
+            translations.th;
+
+        document.getElementById(
+            "wallet-confirm-title"
+        ).textContent = L.title;
+
+        document.getElementById(
+            "wallet-confirm-message"
+        ).textContent = L.message;
+
+        document.getElementById(
+            "wallet-confirm-balance"
+        ).textContent =
+            L.balance + " " + money(balance);
+
+        const details = document.getElementById(
+            "wallet-confirm-details"
+        );
+
+        details.replaceChildren();
+
+        const addRow = (label, value, isTotal = false) => {
+
+            const row = document.createElement("div");
+
+            row.className = isTotal
+                ? "wallet-confirm-row wallet-confirm-total"
+                : "wallet-confirm-row";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const amount = document.createElement("strong");
+            amount.textContent = value;
+
+            row.append(name, amount);
+
+            details.appendChild(row);
+
+        };
+
+        addRow(L.fee, money(fee));
+
+        addRow(L.discount, money(discount));
+
+        addRow(L.remaining, money(remaining));
+
+        addRow(L.total, money(total), true);
+
+        const cancelButton = document.getElementById(
+            "wallet-confirm-cancel"
+        );
+
+        const confirmButton = document.getElementById(
+            "wallet-confirm-pay"
+        );
+
+        cancelButton.textContent = L.cancel;
+
+        confirmButton.textContent = L.pay;
+
+        cancelButton.onclick = () => {
+            popup.close("cancel");
+        };
+
+        confirmButton.onclick = () => {
+            popup.close("confirm");
+        };
+
+        popup.returnValue = "";
+
+        popup.addEventListener("close", () => {
+
+            resolve(popup.returnValue === "confirm");
+
+        }, { once: true });
+
+        popup.showModal();
+
+    });
+
+}
     function updatePayButton() {
 
         const method = document.querySelector(
@@ -487,10 +635,11 @@ if (booking.payment_status === "pending") {
 
         if (isPaying || payButton.disabled) return;
 
-        if (!confirm(
-            t("confirm_wallet_payment")
-        )) return;
+if (!(await showWalletConfirmPopup())) {
+    return;
+}
 
+if (isPaying || payButton.disabled) return;
         isPaying = true;
 
         const couponId = couponSelect.value || null;
@@ -638,10 +787,21 @@ function showReviewModal(bookingId, paidAmount) {
                 throw error;
             }
 
-            alert(t("review_points_success"));
+const reviewSuccessPopup = document.getElementById(
+    "review-success-popup"
+);
 
-            window.location.replace("index.html#bookings");
+document.getElementById(
+    "review-success-ok"
+).onclick = () => {
 
+    reviewSuccessPopup.close();
+
+    window.location.replace("index.html#bookings");
+
+};
+
+reviewSuccessPopup.showModal();
         } catch (error) {
 
             alert(t("review_failed"));
@@ -697,10 +857,33 @@ loadPayment();
 
     <div class="review-popup">
 
-        <div class="payment-success-icon">✓</div>
+<div class="payment-success-heading">
 
-        <h2 data-i18n="payment_success">ชำระเงินสำเร็จ</h2>
+    <svg width="26"
+         height="26"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="#16834b"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
 
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+
+    </svg>
+
+    <h2 data-i18n="payment_success">
+        ชำระเงินสำเร็จ
+    </h2>
+
+</div>
+
+<p class="payment-paid-label"
+   data-i18n="paid_amount">
+    ยอดชำระ
+</p>
         <h1 id="review-paid-amount">฿0.00</h1>
 
         <hr>
@@ -752,6 +935,91 @@ loadPayment();
 </span>
 </button>
         <button type="button" id="skip-popup-review" data-i18n="skip_review">
+        </button>
+
+    </div>
+
+</dialog>
+<!-- ===== Wallet Payment Confirmation ===== -->
+
+<dialog id="wallet-confirm-popup"
+        aria-labelledby="wallet-confirm-title">
+
+    <div class="wallet-confirm-card">
+
+        <h2 id="wallet-confirm-title"></h2>
+
+        <p id="wallet-confirm-message"></p>
+
+        <div class="wallet-confirm-method">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <div>
+                <strong>WangMai Wallet</strong>
+
+                <p id="wallet-confirm-balance"></p>
+            </div>
+
+        </div>
+
+        <div id="wallet-confirm-details"></div>
+
+        <div class="wallet-confirm-actions">
+
+            <button type="button"
+                    id="wallet-confirm-cancel">
+                ยกเลิก
+            </button>
+
+            <button type="button"
+                    id="wallet-confirm-pay">
+                ชำระเงิน
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+<!-- ===== Review Success Popup ===== -->
+
+<dialog id="review-success-popup"
+        aria-labelledby="review-success-title">
+
+    <div class="review-success-card">
+
+        <div class="review-success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h2 id="review-success-title"
+            data-i18n="review_success_title">
+            ส่งรีวิวสำเร็จ
+        </h2>
+
+        <p data-i18n="review_success_message">
+            ขอบคุณสำหรับความคิดเห็นของคุณ
+        </p>
+
+        <div class="review-success-reward">
+
+            <div class="review-success-coin">
+                W
+            </div>
+
+            <strong>WangMai Points</strong>
+
+            <div class="review-success-points">
+                +5 <span data-i18n="point_unit">คะแนน</span>
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="review-success-ok"
+                data-i18n="review_success_done">
+            เสร็จสิ้น
         </button>
 
     </div>

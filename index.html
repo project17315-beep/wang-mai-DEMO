@@ -1545,6 +1545,180 @@ parkingSummary.textContent =
         .replace("{total}", parkingSlots.length);
      }
 
+
+function showBookingConfirmPopup(slot, plate, arrival) {
+
+    const popup = document.getElementById(
+        "booking-confirm-popup"
+    );
+
+    if (popup.open) {
+        return Promise.resolve(false);
+    }
+
+    return new Promise((resolve) => {
+
+        const translations = {
+            th: {
+                title: "ยืนยันการจอง",
+                message: "กรุณาตรวจสอบรายละเอียดก่อนจองที่จอดรถ",
+                slot: "ช่องจอดรถ",
+                plate: "ทะเบียนรถ",
+                arrival: "เวลาที่คาดว่าจะมาถึง",
+                rate: "อัตราค่าบริการ",
+                hour: "/ชม.",
+                qr: "เช็กอินด้วย QR Code",
+                gps: "ยืนยันตำแหน่ง GPS เมื่อถึงที่จอดรถ",
+                cancel: "ยกเลิก",
+                confirm: "ยืนยันการจอง",
+                unavailable: "ไม่ระบุ"
+            },
+            en: {
+                title: "Confirm booking",
+                message: "Please review your booking details.",
+                slot: "Parking space",
+                plate: "License plate",
+                arrival: "Expected arrival",
+                rate: "Hourly rate",
+                hour: "/hr",
+                qr: "QR Code check-in",
+                gps: "Verify GPS location upon arrival",
+                cancel: "Cancel",
+                confirm: "Confirm booking",
+                unavailable: "Unavailable"
+            },
+            zh: {
+                title: "确认预订",
+                message: "请核对您的停车预订信息。",
+                slot: "停车位",
+                plate: "车牌号码",
+                arrival: "预计到达时间",
+                rate: "每小时费用",
+                hour: "/小时",
+                qr: "扫描二维码签到",
+                gps: "到达后验证 GPS 位置",
+                cancel: "取消",
+                confirm: "确认预订",
+                unavailable: "未提供"
+            }
+        };
+
+        const language = getLanguage();
+
+        const L =
+            translations[language] ||
+            translations.th;
+
+        const locales = {
+            th: "th-TH",
+            en: "en-GB",
+            zh: "zh-CN"
+        };
+
+        const arrivalText = arrival.toLocaleString(
+            locales[language] || "th-TH",
+            {
+                day: "numeric",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+                timeZone: "Asia/Bangkok"
+            }
+        );
+
+        const rate = Number(slot.hourly_rate);
+
+        const rateText =
+            slot.hourly_rate != null &&
+            Number.isFinite(rate)
+                ? "฿" + rate.toFixed(2) + L.hour
+                : L.unavailable;
+
+        document.getElementById(
+            "booking-confirm-title"
+        ).textContent = L.title;
+
+        document.getElementById(
+            "booking-confirm-message"
+        ).textContent = L.message;
+
+        const details = document.getElementById(
+            "booking-confirm-details"
+        );
+
+        details.replaceChildren();
+
+        function addRow(label, value, highlight = false) {
+
+            const row = document.createElement("div");
+
+            row.className = highlight
+                ? "booking-confirm-row booking-confirm-total"
+                : "booking-confirm-row";
+
+            const name = document.createElement("span");
+            name.textContent = label;
+
+            const content = document.createElement("strong");
+            content.textContent = value;
+
+            row.append(name, content);
+
+            details.appendChild(row);
+
+        }
+
+        addRow(L.slot, slot.id);
+
+        addRow(L.plate, plate);
+
+        addRow(L.arrival, arrivalText);
+
+        addRow(L.rate, rateText, true);
+
+        popup.querySelector(
+            ".booking-confirm-notice strong"
+        ).textContent = L.qr;
+
+        popup.querySelector(
+            ".booking-confirm-notice small"
+        ).textContent = L.gps;
+
+        const cancelButton = document.getElementById(
+            "booking-confirm-cancel"
+        );
+
+        const confirmButton = document.getElementById(
+            "booking-confirm-ok"
+        );
+
+        cancelButton.textContent = L.cancel;
+
+        confirmButton.textContent = L.confirm;
+
+        cancelButton.onclick = () => {
+            popup.close("cancel");
+        };
+
+        confirmButton.onclick = () => {
+            popup.close("confirm");
+        };
+
+        popup.returnValue = "";
+
+        popup.addEventListener("close", () => {
+
+            resolve(popup.returnValue === "confirm");
+
+        }, { once: true });
+
+        popup.showModal();
+
+    });
+
+}
+
   slotForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1576,9 +1750,17 @@ alert(t("future_arrival"));
     return;
   }
 
-  if (!confirm(t("confirm_slot_booking").replace("{slot}", selectedSlot.id))) {
+if (!(await showBookingConfirmPopup(
+    selectedSlot,
+    plate,
+    arrival
+))) {
     return;
-  }
+}
+
+if (slotForm.querySelector(
+    'button[type="submit"]'
+).disabled) return;
 
 const button = slotForm.querySelector('button[type="submit"]');
 button.disabled = true;
@@ -1616,8 +1798,7 @@ await loadParkingSlots();
 });
 
   renderSlots();
-  function showCheckoutPopup() {
-
+function showCheckoutPopup(booking) {
     return new Promise((resolve) => {
 
         const popup =
@@ -1671,6 +1852,130 @@ await loadParkingSlots();
             popup.close("confirm");
         };
 
+        // ===== Checkout Summary =====
+
+const checkin = new Date(booking.checked_in_at);
+const now = new Date();
+
+const minutes = Math.max(
+    1,
+    Math.ceil((now - checkin) / 60000)
+);
+
+const rate = booking.hourly_rate == null
+    ? null
+    : Number(booking.hourly_rate);
+
+const billedHours = Math.ceil(minutes / 60);
+
+const fee = rate === null
+    ? null
+    : billedHours * rate;
+
+const locales = {
+    th: "th-TH",
+    en: "en-GB",
+    zh: "zh-CN"
+};
+
+const locale =
+    locales[getLanguage()] || "th-TH";
+
+const formatTime = (date) =>
+    date.toLocaleString(locale, {
+        timeZone: "Asia/Bangkok",
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+
+const labels = {
+    th: {
+        slot: "ช่องจอดรถ",
+        checkin: "เวลาเช็กอิน",
+        checkout: "เวลาเช็กเอาต์ (ประมาณ)",
+        duration: "ระยะเวลาจอด",
+        rate: "อัตราค่าบริการ",
+        total: "ยอดชำระโดยประมาณ",
+        minute: "นาที",
+        perHour: "/ชม.",
+        unavailable: "ไม่ทราบราคา"
+    },
+    en: {
+        slot: "Parking slot",
+        checkin: "Check-in",
+        checkout: "Estimated checkout",
+        duration: "Parking duration",
+        rate: "Hourly rate",
+        total: "Estimated total",
+        minute: "min",
+        perHour: "/hr",
+        unavailable: "Unavailable"
+    },
+    zh: {
+        slot: "停车位",
+        checkin: "入场时间",
+        checkout: "预计离场时间",
+        duration: "停车时长",
+        rate: "每小时费用",
+        total: "预计总费用",
+        minute: "分钟",
+        perHour: "/小时",
+        unavailable: "暂无价格"
+    }
+};
+
+const L = labels[getLanguage()] || labels.th;
+
+const details = document.getElementById(
+    "checkout-popup-details"
+);
+
+details.replaceChildren();
+
+const addRow = (label, value, isTotal = false) => {
+
+    const row = document.createElement("div");
+
+    row.className = isTotal
+        ? "checkout-detail-row checkout-total"
+        : "checkout-detail-row";
+
+    const name = document.createElement("span");
+    name.textContent = label;
+
+    const amount = document.createElement("strong");
+    amount.textContent = value;
+
+    row.append(name, amount);
+    details.appendChild(row);
+};
+
+addRow(L.slot, booking.slot_id);
+
+addRow(L.checkin, formatTime(checkin));
+
+addRow(L.checkout, formatTime(now));
+
+addRow(L.duration, `${minutes} ${L.minute}`);
+
+addRow(
+    L.rate,
+    rate === null
+        ? L.unavailable
+        : `฿${rate.toFixed(2)}${L.perHour}`
+);
+
+addRow(
+    L.total,
+    fee === null
+        ? L.unavailable
+        : `฿${fee.toFixed(2)}`,
+    true
+);
+
         popup.returnValue = "";
 
         popup.addEventListener("close", () => {
@@ -1682,7 +1987,42 @@ await loadParkingSlots();
     });
 
 }
+function showCancelConfirmPopup() {
 
+    const popup = document.getElementById(
+        "cancel-confirm-popup"
+    );
+
+    if (popup.open) return Promise.resolve(false);
+
+    return new Promise(resolve => {
+
+        popup.returnValue = "";
+
+        document.getElementById(
+            "cancel-confirm-message"
+        ).textContent = t("confirm_cancel_booking");
+
+        document.getElementById(
+            "cancel-confirm-no"
+        ).onclick = () => {
+            popup.close("no");
+        };
+
+        document.getElementById(
+            "cancel-confirm-yes"
+        ).onclick = () => {
+            popup.close("yes");
+        };
+
+        popup.addEventListener("close", () => {
+            resolve(popup.returnValue === "yes");
+        }, { once: true });
+
+        popup.showModal();
+
+    });
+}
 async function renderBookings() {
 
     const bookingList =
@@ -1979,8 +2319,8 @@ async function renderBookings() {
 
             unlock.addEventListener("click", async () => {
 
-                if (!(await showCheckoutPopup())) {
-    return;
+if (!(await showCheckoutPopup(booking))) {
+        return;
 }
 
                 unlock.disabled = true;
@@ -2031,10 +2371,9 @@ async function renderBookings() {
 
             cancel.addEventListener("click", async () => {
 
-                if (!confirm(t("confirm_cancel_booking"))) {
-                    return;
-                }
-
+if (!(await showCancelConfirmPopup())) {
+    return;
+}
                 cancel.disabled = true;
 
                 try {
@@ -2047,7 +2386,17 @@ async function renderBookings() {
 
                     if (error) throw error;
 
-                    alert(t("cancel_booking_success"));
+                 const cancelPopup = document.getElementById(
+    "cancel-success-popup"
+);
+
+document.getElementById(
+    "cancel-success-ok"
+).onclick = () => {
+    cancelPopup.close();
+};
+
+cancelPopup.showModal();
 
                     await loadParkingSlots();
                     await renderBookings();
@@ -3573,7 +3922,7 @@ document.getElementById("submit-review")
         <p id="checkout-popup-message">
             คุณต้องการสิ้นสุดการจอดรถใช่หรือไม่?
         </p>
-
+<div id="checkout-popup-details"></div>
         <div class="checkout-popup-actions">
 
             <button type="button"
@@ -3587,6 +3936,104 @@ document.getElementById("submit-review")
             </button>
 
         </div>
+
+    </div>
+
+</dialog>
+
+<!-- ===== Booking Confirmation Popup ===== -->
+
+<dialog id="booking-confirm-popup"
+        aria-labelledby="booking-confirm-title">
+
+    <div class="booking-confirm-card">
+
+        <div class="booking-confirm-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <h2 id="booking-confirm-title">
+            ยืนยันการจอง
+        </h2>
+
+        <p id="booking-confirm-message">
+            กรุณาตรวจสอบรายละเอียดก่อนจอง
+        </p>
+
+        <div id="booking-confirm-details"></div>
+
+        <div class="booking-confirm-notice">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            <div>
+                <strong data-i18n="qr_checkin">
+                    เช็กอินด้วย QR Code
+                </strong>
+
+                <small data-i18n="gps_verify">
+                    ยืนยันตำแหน่ง GPS เมื่อถึงที่จอดรถ
+                </small>
+            </div>
+
+        </div>
+
+        <div class="booking-confirm-actions">
+
+            <button type="button"
+                    id="booking-confirm-cancel">
+                ยกเลิก
+            </button>
+
+            <button type="button"
+                    id="booking-confirm-ok">
+                ยืนยันการจอง
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+<dialog id="cancel-success-popup"
+        class="cancel-success-popup">
+
+    <div class="cancel-success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h2 data-i18n="cancel_booking_success">
+        ยกเลิกการจองสำเร็จ
+    </h2>
+
+    <p data-i18n="cancel_success_message">
+        รายการจองของคุณถูกยกเลิกเรียบร้อยแล้ว
+    </p>
+
+    <button id="cancel-success-ok"
+            type="button"
+            data-i18n="cancel_success_done">
+        เสร็จสิ้น
+    </button>
+
+</dialog>
+<dialog id="cancel-confirm-popup" class="cancel-confirm-dialog">
+
+    <div class="cancel-confirm-icon">
+        <i class="fa-solid fa-calendar-xmark"></i>
+    </div>
+
+    <h2 id="cancel-confirm-message"></h2>
+
+    <div class="cancel-confirm-actions">
+
+        <button type="button" id="cancel-confirm-no">
+            กลับ
+        </button>
+
+        <button type="button" id="cancel-confirm-yes">
+            ยืนยันการยกเลิก
+        </button>
 
     </div>
 

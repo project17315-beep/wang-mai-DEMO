@@ -163,6 +163,7 @@ function money(value) {
     );
 
 }
+let currentWalletBalance = null;
 async function loadWallet() {
 
     const total = document.getElementById("wallet-total");
@@ -186,8 +187,9 @@ async function loadWallet() {
 
         if (error) throw error;
 
-        total.textContent = money(wallet.balance);
+currentWalletBalance = Number(wallet.balance);
 
+total.textContent = money(wallet.balance);
     } catch (error) {
 
         console.error(error);
@@ -361,6 +363,90 @@ amountButtons.forEach(button => {
     });
 
 });
+function showTopupConfirm(amount) {
+
+    return new Promise(resolve => {
+
+        const popup = document.getElementById(
+            "topup-confirm-popup"
+        );
+
+        const cancel = document.getElementById(
+            "topup-confirm-cancel"
+        );
+
+        const confirmButton = document.getElementById(
+            "topup-confirm-ok"
+        );
+
+        const balance = currentWalletBalance;
+
+        document.getElementById(
+            "topup-current-balance"
+        ).textContent =
+            t("balance") + " " +
+            (balance === null ? "--" : money(balance));
+
+        document.getElementById(
+            "topup-after-balance"
+        ).textContent =
+            balance === null
+                ? "--"
+                : money(balance + amount);
+
+        document.getElementById(
+            "topup-confirm-amount"
+        ).textContent = money(amount);
+
+        popup.returnValue = "cancel";
+
+        cancel.onclick = () => {
+            popup.close("cancel");
+        };
+
+        confirmButton.onclick = () => {
+            popup.close("confirm");
+        };
+
+        popup.addEventListener("close", () => {
+
+            resolve(popup.returnValue === "confirm");
+
+        }, { once: true });
+
+        popup.showModal();
+
+    });
+
+}
+
+
+function showTopupSuccess(amount, balance) {
+
+    const popup = document.getElementById(
+        "topup-success-popup"
+    );
+
+    document.getElementById(
+        "topup-success-amount"
+    ).textContent = money(amount);
+
+    document.getElementById(
+        "topup-success-balance"
+    ).textContent = money(balance);
+
+    document.getElementById(
+        "topup-success-ok"
+    ).onclick = () => {
+
+        popup.close();
+
+    };
+
+    popup.showModal();
+
+}
+
 let isToppingUp = false;
 let pendingTopup = null;
 let topupStorageKey = null;
@@ -410,18 +496,18 @@ topupButton.addEventListener("click", async function () {
 
     if (selectedAmount <= 0 || isToppingUp) return;
 
-    const amount = selectedAmount;
+const amount = selectedAmount;
 
-   const confirmed = confirm(
-    t("wallet_confirm_topup")
-        .replace("{amount}", money(amount))
-);
+const confirmed = await showTopupConfirm(amount);
 
-    if (!confirmed) return;
+if (!confirmed) return;
 
-    isToppingUp = true;
+if (isToppingUp) return;
+
+isToppingUp = true;
 
     topupButton.disabled = true;
+    
     topupButton.textContent = t("wallet_topping_up");
 
     amountButtons.forEach(button => {
@@ -467,14 +553,12 @@ pendingTopup = null;
             button.classList.remove("selected");
         });
 
-        await loadTransactions();
+await loadTransactions();
 
-alert(
-    t("wallet_topup_success") + "\n" +
-    t("wallet_transaction_amount") + " " +
-    money(amount) + "\n" +
-    t("balance") + " " + money(data)
-);
+currentWalletBalance = Number(data);
+
+showTopupSuccess(amount, data);
+
 });
     } 
     
@@ -544,6 +628,114 @@ loadTransactions();
     </a>
 
 </nav>
+<!-- ===== Topup Confirmation Popup ===== -->
 
+<dialog id="topup-confirm-popup"
+        aria-labelledby="topup-confirm-title">
+
+    <div class="topup-popup-card">
+
+        <h2 id="topup-confirm-title">
+            ยืนยันการเติมเงิน
+        </h2>
+
+        <p id="topup-confirm-message">
+            ตรวจสอบจำนวนเงินก่อนยืนยันรายการ
+        </p>
+
+        <div class="topup-wallet-info">
+
+            <i class="fa-solid fa-wallet"></i>
+
+            <div>
+                <strong>WangMai Wallet</strong>
+                <small id="topup-current-balance"></small>
+            </div>
+
+        </div>
+
+        <div class="topup-detail-row">
+
+            <span id="topup-after-label">
+                ยอดเงินหลังเติม (ประมาณ)
+            </span>
+
+            <strong id="topup-after-balance"></strong>
+
+        </div>
+
+        <div class="topup-total-row">
+
+            <strong id="topup-amount-label">
+                จำนวนเงินที่เติม
+            </strong>
+
+            <strong id="topup-confirm-amount"></strong>
+
+        </div>
+
+        <p class="topup-demo-note"
+           data-i18n="wallet_demo_note">
+            ระบบเติมเงินจำลองสำหรับทดสอบ
+        </p>
+
+        <div class="topup-popup-actions">
+
+            <button type="button"
+                    id="topup-confirm-cancel">
+                ยกเลิก
+            </button>
+
+            <button type="button"
+                    id="topup-confirm-ok">
+                ยืนยัน
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<!-- ===== Topup Success Popup ===== -->
+
+<dialog id="topup-success-popup"
+        aria-labelledby="topup-success-title">
+
+    <div class="topup-popup-card">
+
+        <div class="topup-success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <h2 id="topup-success-title">
+            เติมเงินสำเร็จ
+        </h2>
+
+        <p id="topup-success-label">
+            จำนวนเงินที่เติม
+        </p>
+
+        <div id="topup-success-amount"></div>
+
+        <div class="topup-detail-row">
+
+            <span data-i18n="balance">
+                ยอดเงินคงเหลือ
+            </span>
+
+            <strong id="topup-success-balance"></strong>
+
+        </div>
+
+        <button type="button"
+                id="topup-success-ok">
+            เสร็จสิ้น
+        </button>
+
+    </div>
+
+</dialog>
 </body>
 </html>
