@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WangMai | Services</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f5fa;
+            color: #172b4d;
+        }
+
+        .services-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 16px;
+        }
+
+        .services-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .services-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: white;
+            color: #10449c;
+            text-decoration: none;
+        }
+
+        .services-header h1 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .services-hero {
+            padding: 24px;
+            border-radius: 20px;
+            background: linear-gradient(
+                135deg,
+                #10449c,
+                #2563eb
+            );
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .services-hero h2 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .services-hero p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .services-gps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 12px;
+            background: white;
+            color: #10449c;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .services-categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 0 12px;
+            scrollbar-width: none;
+        }
+
+        .services-category {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border: 1px solid #dbe3f0;
+            border-radius: 30px;
+            background: white;
+            color: #10449c;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .services-category.active {
+            background: #10449c;
+            border-color: #10449c;
+            color: white;
+        }
+
+        .services-results-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 16px 0;
+        }
+
+        .services-results-heading h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .services-radius {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .services-results {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 280px), 1fr)
+            );
+            gap: 16px;
+        }
+
+        .services-empty {
+            grid-column: 1 / -1;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .services-empty i {
+            font-size: 42px;
+            color: #10449c;
+            margin-bottom: 16px;
+        }
+
+        .services-empty h3 {
+            font-size: 17px;
+        }
+
+        .services-empty p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .place-card {
+            overflow: hidden;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px
+                rgba(16, 68, 156, 0.06);
+        }
+
+        .place-photo {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #eaf1ff;
+        }
+
+        .place-content {
+            padding: 16px;
+        }
+
+        .place-name {
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .place-rating {
+            color: #d97706;
+            font-size: 14px;
+        }
+
+        .place-distance {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .place-address {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .place-navigate {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px;
+            border-radius: 12px;
+            background: #10449c;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+    #services-gps {width:auto;max-width:100%;padding:8px 14px;border-radius:24px;font-size:15px;min-height:44px}
+    /* WangMai list */
+body{background:white}
+.services-page{max-width:850px;margin:auto;background:white}
+.services-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:white;color:#1645a1;padding:0;gap:6px;margin:10px 0}
+.services-hero h2{font-size:14px;letter-spacing:.06em;margin:0}
+.services-hero p{display:none}
+#services-gps{margin:0;padding:5px;background:white;color:#244f9a;font-size:14px}
+.search-box{display:flex;align-items:center;gap:12px;background:#edf1ff;color:#476293;border-radius:28px;padding:0 18px;margin:10px 0 14px}
+.search-box:focus-within{outline:2px solid #355be5}
+#find-place{border:0;background:transparent;outline:none;min-width:0;width:100%;height:48px;font-size:16px;color:#192c51}
+.services-categories{margin:0;padding:2px 0 8px}
+.services-results-heading{margin:12px 0 4px}
+#maps-search{background:white;color:#254ab1;justify-content:flex-start;padding:6px 0;margin:0!important;font-size:14px!important}
+#nearby-status, .services-page small,.services-page small a{font-size:12px;color:#526785}
+#services-results{display:block;background:white}
+#services-results>div:first-child{font-size:16px;padding:12px 0;color:#344769}
+#services-results>div:first-child span{color:#3153c5;font-weight:600}
+.place-card{border:0;border-top:1px solid #e5e9f1;border-radius:0;box-shadow:none;padding:18px 2px;overflow-wrap:anywhere}
+.place-content{padding:0}
+.place-name{margin:0;font-size:18px;line-height:1.45;color:#172440}
+.place-card p{font-size:15px;line-height:1.55;margin:4px 0;color:#53627a}
+.place-card .place-distance{color:#264578}
+.place-mark{float:right;margin:0 0 8px 12px;display:grid;place-items:center;background:#edf2ff;color:#3156bc;width:56px;height:56px;border-radius:50%;font-size:23px;overflow:hidden}
+.place-mark>*{grid-area:1/1}
+.place-mark img{width:56px;height:56px;object-fit:cover;background:white}
+.row-actions{clear:both;display:flex;gap:10px;flex-wrap:wrap;padding-top:9px}
+.row-actions>* ,#saved-only{display:inline-flex;gap:7px;align-items:center;padding:8px 16px;background:#e5ebff;color:#2348b1;border:none;border-radius:24px;min-height:42px;font-size:15px;font-weight:600;cursor:pointer}
+#saved-only{font-size:14px;white-space:nowrap;flex:none}
+.row-actions button[aria-pressed=true],#saved-only[aria-pressed=true]{background:#2147ab;color:white}
+/* ===== WangMai GPS ===== */
+
+#services-gps {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #eef4ff;
+    color: #1749a5;
+    border: 1px solid #d6e4ff;
+    border-radius: 25px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#services-gps i {
+    font-size: 21px;
+}
+
+#services-gps .fa-circle-check {
+    color: #16a34a;
+}
+
+/* ===== Google Maps ===== */
+
+#maps-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #dbe4f3;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 12px 0 20px !important;
+    color: #1749a5;
+    font-size: 16px !important;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: 0 3px 10px
+        rgba(20, 60, 120, 0.07);
+}
+
+#maps-search::before {
+    content: "\f5a0";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 24px;
+    color: #2563eb;
+}
+
+/* ===== ปุ่มนำทาง ===== */
+
+.row-actions a.place-navigate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #10449c;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.row-actions a.place-navigate i {
+    font-size: 17px;
+}
+
+/* ===== ปุ่มบันทึก ===== */
+
+.row-actions button {
+    background: #edf3ff;
+    color: #10449c;
+    border: 1px solid #dce7fa;
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.row-actions button[aria-pressed="true"] {
+    background: #10449c;
+    color: white;
+}
+/* ===== WangMai Nearby Map ===== */
+
+.nearby-map-section {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin: 18px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #edf2f8;
+    border: 1px solid #dce5f0;
+    isolation: isolate;
+}
+
+/* พื้นที่แสดงแผนที่ */
+
+#nearby-map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ปุ่มควบคุมแผนที่ */
+
+#nearby-map-location,
+#nearby-map-expand {
+    position: absolute;
+    right: 14px;
+    width: 46px;
+    height: 46px;
+    background: #ffffff;
+    color: #10449c;
+    border: none;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    cursor: pointer;
+    z-index: 1001;
+
+    box-shadow: 0 3px 12px
+        rgba(15, 40, 80, 0.18);
+
+    transition: 0.2s;
+}
+
+/* ปุ่มตำแหน่งปัจจุบัน */
+
+#nearby-map-location {
+    bottom: 85px;
+}
+
+/* ปุ่มขยายแผนที่ */
+
+#nearby-map-expand {
+    bottom: 30px;
+}
+
+/* เอฟเฟกต์เมื่อกด */
+
+#nearby-map-location:active,
+#nearby-map-expand:active {
+    transform: scale(0.92);
+    background: #e8f0ff;
+}
+
+/* ตกแต่งปุ่มซูม Leaflet */
+
+#nearby-map .leaflet-control-zoom {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px
+        rgba(15, 40, 80, 0.18);
+}
+
+#nearby-map .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    background: white;
+    color: #10449c;
+    font-size: 24px;
+}
+
+/* โหมดขยายแผนที่ */
+
+.nearby-map-section.map-expanded {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    z-index: 9999;
+}
+
+/* รองรับโทรศัพท์มือถือ */
+
+@media (max-width: 600px) {
+
+    .nearby-map-section {
+        height: 320px;
+        border-radius: 16px;
+    }
+
+}
+
+/* รองรับ iPad */
+
+@media (min-width: 768px) {
+
+    .nearby-map-section {
+        height: 440px;
+    }
+
+}
+
+/* ===== End WangMai Nearby Map ===== */
+
+/* ===== WangMai Place Markers ===== */
+
+.wm-marker-wrapper {
+    background: transparent;
+    border: none;
+}
+
+.wm-place-marker {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid white;
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    box-shadow: 0 3px 8px
+        rgba(0, 0, 0, 0.28);
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.wm-place-marker i {
+    transform: rotate(45deg);
+    color: white;
+    font-size: 16px;
+}
+
+.wm-place-marker:hover {
+    transform: rotate(-45deg) scale(1.15);
+}
+
+.wm-place-marker:active {
+    transform: rotate(-45deg) scale(0.95);
+}
+
+/* ===== End WangMai Place Markers ===== */
+/* ===== WangMai Results Bar ===== */
+
+.wm-results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    background: #f5f8fe;
+    border: 1px solid #e0e8f5;
+    border-radius: 16px;
+
+    padding: 16px 18px;
+    margin: 15px 0 12px;
+}
+
+.wm-results-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wm-results-left > i {
+    font-size: 19px;
+    color: #10449c;
+}
+
+.wm-results-left strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.wm-results-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dce9ff;
+    color: #10449c;
+
+    padding: 6px 14px;
+    border-radius: 20px;
+
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wm-results-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.wm-results-sort i {
+    color: #10449c;
+    font-size: 17px;
+}
+
+.wm-results-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #64748b;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+
+    .wm-results-bar {
+        padding: 13px 12px;
+        gap: 8px;
+    }
+
+    .wm-results-left {
+        gap: 7px;
+    }
+
+    .wm-results-left strong {
+        font-size: 15px;
+    }
+
+    .wm-results-count {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+
+    .wm-results-sort {
+        font-size: 13px;
+    }
+
+}
+
+/* ===== End WangMai Results Bar ===== */
+/* ===== WangMai Place Photos ===== */
+
+.place-mark.has-photo {
+    width: 125px;
+    height: 110px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #edf2ff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.place-mark.has-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+}
+
+.place-mark.has-photo i {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .place-mark.has-photo {
+        width: 98px;
+        height: 95px;
+        margin-left: 12px;
+    }
+
+}
+
+/* ===== End Place Photos ===== */
+</style>
+
+<!-- ===== WangMai Nearby Map ===== -->
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+
+<main class="services-page">
+
+    <!-- Header -->
+
+    <header class="services-header">
+
+        <a href="index.html#home"
+           class="services-back"
+           aria-label="Back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </a>
+
+        <h1 data-i18n="additional_services">
+            บริการเสริม
+        </h1>
+
+    </header>
+
+
+    <!-- GPS Banner -->
+
+    <div class="services-hero">
+
+        <h2>WANGMAI NEARBY</h2>
+
+        <p data-i18n="services_subtitle">
+            ค้นพบสถานที่และบริการใกล้คุณ
+        </p>
+
+        <button class="services-gps"
+                id="services-gps"
+                type="button">
+
+            <i class="fa-solid fa-location-crosshairs"></i>
+
+            <span data-i18n="ai_use_gps">
+                ใช้ตำแหน่งปัจจุบัน
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="find-place"></label>
+    <!-- Categories -->
+
+    <div class="services-categories">
+        <button id="saved-only" type="button" aria-pressed="false">บันทึกแล้ว</button>
+
+        <button class="services-category"
+                data-type="all">
+
+            <i class="fa-solid fa-border-all"></i>
+
+            <span data-i18n="filter_all">
+                ทั้งหมด
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="restaurant">
+
+            <i class="fa-solid fa-utensils"></i>
+
+            <span data-i18n="service_restaurant">
+                ร้านอาหาร
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="cafe">
+
+            <i class="fa-solid fa-mug-hot"></i>
+
+            <span data-i18n="service_cafe">
+                คาเฟ่
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="gas_station">
+
+            <i class="fa-solid fa-gas-pump"></i>
+
+            <span data-i18n="service_gas_station">
+                ปั๊มน้ำมัน
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="shopping_mall">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span data-i18n="service_shopping_mall">
+                ห้างสรรพสินค้า
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="electric_vehicle_charging_station">
+
+            <i class="fa-solid fa-charging-station"></i>
+
+            <span data-i18n="service_ev">
+                จุดชาร์จ EV
+            </span>
+
+        </button>
+
+        <button class="services-category"
+                data-type="car_wash">
+
+            <i class="fa-solid fa-car"></i>
+
+            <span data-i18n="service_car_wash">
+                ร้านล้างรถ
+            </span>
+
+        </button>
+
+    </div>
+
+
+<!-- ===== WangMai Nearby Map ===== -->
+
+<section class="nearby-map-section">
+
+    <div id="nearby-map"></div>
+
+    <!-- ปุ่มกลับตำแหน่งปัจจุบัน -->
+    <button type="button"
+            id="nearby-map-location"
+            aria-label="ตำแหน่งปัจจุบัน">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+
+    </button>
+
+    <!-- ปุ่มขยายแผนที่ -->
+    <button type="button"
+            id="nearby-map-expand"
+            aria-label="ขยายแผนที่">
+
+        <i class="fa-solid fa-expand"></i>
+
+    </button>
+
+</section>
+
+<!-- ===== End WangMai Nearby Map ===== -->
+
+<!-- Results Heading -->
+
+<div class="services-results-heading">
+        <h3 id="services-result-title">
+            สถานที่ใกล้คุณ
+        </h3>
+
+        <span class="services-radius"
+              id="service-radius">
+            รัศมี 10 กม.
+        </span>
+
+    </div>
+
+
+    <!-- Results -->
+
+    <a id="maps-search" class="place-navigate" style="margin-bottom:16px;font-size:16px"
+       target="_blank" rel="noopener noreferrer"></a>
+    <div id="nearby-status" role="status" style="margin-bottom:12px"></div>
+    <div class="services-results"
+         id="services-results">
+
+        <div class="services-empty">
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            <h3 data-i18n="services_nearby">
+                ค้นหาสถานที่ใกล้คุณ
+            </h3>
+
+            <p data-i18n="services_gps_instruction">
+                กรุณาเปิดตำแหน่ง GPS
+                เพื่อค้นหาสถานที่ใกล้เคียง
+            </p>
+
+        </div>
+
+    </div>
+
+    <small><a href="https://www.geoapify.com/">Powered by Geoapify</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
+</main>
+
+
+<script src="i18n.js"></script>
+
+<script>
+
+    const GEOAPIFY_KEY = "6f67f5758f2b4b5e846c4425e8944f8b";
+    const useGeo = GEOAPIFY_KEY.trim() && !GEOAPIFY_KEY.startsWith("PASTE_");
+
+    const serviceTypes = {
+
+        all: "filter_all",
+
+        restaurant: "service_restaurant",
+
+        cafe: "service_cafe",
+
+        gas_station: "service_gas_station",
+
+        shopping_mall: "service_shopping_mall",
+
+        electric_vehicle_charging_station: "service_ev",
+
+        car_wash: "service_car_wash"
+
+    };
+
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+
+    const requestedType = params.get("type");
+
+
+    let selectedType =
+        Object.hasOwn(serviceTypes, requestedType)
+        ? requestedType
+        : "all";
+
+
+    const categoryButtons =
+        document.querySelectorAll(
+            ".services-category"
+        );
+
+
+    function selectCategory(type) {
+
+        selectedType = type;
+        const maps = document.getElementById("maps-search");
+        const category = type === "all" ? label("สถานที่","places","地点") : t(serviceTypes[type]);
+        maps.textContent = label("ค้นหา"+category+"ใกล้ฉันใน Google Maps ↗","Google Maps · "+category+" near me ↗","Google Maps · 附近的"+category+" ↗");
+        maps.href = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(label(category+" ใกล้ฉัน", category+" near me","附近的"+category));
+        showPlaces();
+
+        categoryButtons.forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.type === type
+            );
+
+        });
+
+        document.getElementById(
+            "services-result-title"
+        ).textContent = t(serviceTypes[type]);
+
+        const url = new URL(window.location.href);
+
+        url.searchParams.set("type", type);
+
+        window.history.replaceState(
+            {},
+            "",
+            url
+        );
+
+    }
+
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectCategory(button.dataset.type);
+
+        });
+
+    });
+
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            searchInput.placeholder=label("ค้นหาชื่อสถานที่หรือที่อยู่","Search name or address","搜索名称或地址");
+            searchInput.setAttribute("aria-label",searchInput.placeholder);
+            savedOnly.textContent=label("เฉพาะที่บันทึก","Saved only","仅收藏");
+            selectCategory(selectedType);
+            document.getElementById("service-radius").textContent =
+                label("รัศมี 10 กม.", "10 km radius", "半径 10 公里");
+            requestNearbyLocation();
+
+        }
+    );
+// ===== WangMai Services GPS =====
+
+let serviceUserLat = null;
+let serviceUserLng = null;
+
+// ===== WangMai Nearby Map System =====
+
+let nearbyMap = null;
+let nearbyUserMarker = null;
+let nearbyUserCircle = null;
+let nearbyMarkers = null;
+
+function initializeNearbyMap() {
+
+    if (!window.L) {
+        console.error("Leaflet โหลดไม่สำเร็จ");
+        return;
+    }
+
+    if (serviceUserLat === null ||
+        serviceUserLng === null) {
+        return;
+    }
+
+    const position = [
+        serviceUserLat,
+        serviceUserLng
+    ];
+
+    // สร้างแผนที่ครั้งแรก
+    if (!nearbyMap) {
+
+        nearbyMap = L.map("nearby-map", {
+            zoomControl: true,
+            attributionControl: true
+        }).setView(position, 14);
+
+        L.tileLayer(
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }
+        ).addTo(nearbyMap);
+
+        // เตรียมกลุ่มหมุดสถานที่
+        nearbyMarkers = L.layerGroup()
+            .addTo(nearbyMap);
+
+        // วงกลมสีฟ้ารอบตำแหน่ง
+        nearbyUserCircle = L.circleMarker(
+            position,
+            {
+                radius: 22,
+                stroke: false,
+                fillColor: "#2585ff",
+                fillOpacity: 0.18
+            }
+        ).addTo(nearbyMap);
+
+        // จุด GPS สีน้ำเงิน
+        nearbyUserMarker = L.circleMarker(
+            position,
+            {
+                radius: 8,
+                color: "#ffffff",
+                weight: 3,
+                fillColor: "#1683ff",
+                fillOpacity: 1
+            }
+        ).addTo(nearbyMap);
+
+        nearbyUserMarker.bindPopup(
+            "ตำแหน่งปัจจุบันของคุณ"
+        );
+
+    } else {
+
+        nearbyUserMarker.setLatLng(position);
+
+        nearbyUserCircle.setLatLng(position);
+
+        nearbyMap.setView(position, 14);
+
+    }
+
+    nearbyMap.invalidateSize();
+
+}
+
+// ปุ่มกลับมายังตำแหน่งปัจจุบัน
+
+document.getElementById(
+    "nearby-map-location"
+).addEventListener("click", () => {
+
+    if (!nearbyMap) return;
+
+    nearbyMap.flyTo(
+        [serviceUserLat, serviceUserLng],
+        16,
+        {
+            duration: 0.8
+        }
+    );
+
+});
+
+// ปุ่มขยายและย่อแผนที่
+
+document.getElementById(
+    "nearby-map-expand"
+).addEventListener("click", function() {
+
+    if (!nearbyMap) return;
+
+    const section = document.querySelector(
+        ".nearby-map-section"
+    );
+
+    const expanded = section.classList.toggle(
+        "map-expanded"
+    );
+
+    this.innerHTML = expanded
+        ? '<i class="fa-solid fa-compress"></i>'
+        : '<i class="fa-solid fa-expand"></i>';
+
+    this.setAttribute(
+        "aria-label",
+        expanded ? "ย่อแผนที่" : "ขยายแผนที่"
+    );
+
+    document.body.style.overflow =
+        expanded ? "hidden" : "";
+
+    setTimeout(() => {
+
+        nearbyMap.invalidateSize();
+
+    }, 200);
+
+});
+
+// ===== End WangMai Nearby Map System =====
+
+const servicesGpsButton =
+    document.getElementById("services-gps");
+
+servicesGpsButton.addEventListener("click", requestNearbyLocation);
+
+function requestNearbyLocation() {
+    if (servicesGpsButton.disabled) return;
+    const panel = document.getElementById("services-results");
+    if (serviceUserLat === null) panel.textContent = label("กำลังขอตำแหน่ง…","Requesting location…","正在请求位置…");
+
+    if (!navigator.geolocation) {
+
+        panel.textContent = label("ไม่รองรับตำแหน่ง กรุณาเปิดผ่าน HTTPS","Location unavailable. Use HTTPS.","请使用 HTTPS");
+        return;
+
+    }
+
+    servicesGpsButton.disabled = true;
+
+    servicesGpsButton.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        ${label("กำลังค้นหาตำแหน่ง...","Locating…","定位中…")}
+    `;
+
+    navigator.geolocation.getCurrentPosition(
+
+        (position) => {
+
+            serviceUserLat =
+    position.coords.latitude;
+
+serviceUserLng =
+    position.coords.longitude;
+console.log(
+    "GPS Accuracy:",
+    Math.round(position.coords.accuracy),
+    "เมตร"
+);// แสดงแผนที่เมื่อได้รับ GPS แล้ว
+try {
+
+    initializeNearbyMap();
+
+} catch (error) {
+
+    console.error("Map Error:", error);
+
+}
+
+            servicesGpsButton.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                ${label("ตำแหน่งปัจจุบัน · แตะเพื่ออัปเดต","Current location · Refresh","当前位置 · 刷新")}
+            `;
+
+            servicesGpsButton.disabled = false;
+
+loadNearbyServices();
+        },
+
+        (error) => {
+
+            console.error("GPS Error:", error);
+
+            servicesGpsButton.disabled = false;
+
+            servicesGpsButton.innerHTML = `
+                <i class="fa-solid fa-location-crosshairs"></i>
+                ${label("ลองค้นหาตำแหน่งอีกครั้ง","Retry location","重新定位")}
+            `;
+
+            document.getElementById(serviceUserLat === null ? "services-results" : "nearby-status").textContent = label("ตรวจสอบสิทธิ์ตำแหน่งแล้วลองอีกครั้ง หรือใช้ Google Maps ด้านบน","Check location access or use Google Maps.","请检查位置权限或使用 Google Maps");
+
+        },
+
+        {
+    enableHighAccuracy: true,
+    timeout: 30000,
+    maximumAge: 0
+}
+
+    );
+
+}
+
+// ===== End WangMai Services GPS =====
+// ===== WangMai Overpass API =====
+
+let nearbyServicePlaces = null;
+
+async function fetchNearby(query) {
+    const failures = [];
+    const servers = [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter"
+    ];
+    for (const server of servers) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        try {
+            const response = await fetch(server + "?data=" + encodeURIComponent(query), {
+                signal: controller.signal
+            });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const data = await response.json();
+            if (data?.remark || !Array.isArray(data?.elements)) {
+                throw new Error("Incomplete response");
+            }
+            return data.elements;
+        } catch (error) {
+            const reason = controller.signal.aborted ? "เกิน 30 วินาที" :
+                error.name === "SyntaxError" ? "ข้อมูลไม่ใช่ JSON" :
+                error.name === "TypeError" ? "เบราว์เซอร์เชื่อมต่อไม่ได้" :
+                error.message === "Incomplete response" ? "ข้อมูลไม่ครบ" :
+                /^HTTP [0-9]+$/.test(error.message) ? error.message : "อ่านข้อมูลไม่ได้";
+            failures.push(new URL(server).hostname + " — " + reason);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+    throw Object.assign(new Error("Overpass unavailable"), {failures});
+}
+
+function toPlace(item) {
+    const tags = item.tags || {};
+    const type = tags.shop === "mall" ? "shopping_mall" :
+        tags.amenity === "fuel" ? "gas_station" :
+        tags.amenity === "charging_station" ? "electric_vehicle_charging_station" :
+        tags.amenity;
+    const {lat, lon} = item.center || item;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
+        !Object.hasOwn(serviceTypes, type)) return null;
+
+    const rad = Math.PI / 180;
+    const a = Math.sin((lat - serviceUserLat) * rad / 2) ** 2 +
+        Math.cos(lat * rad) * Math.cos(serviceUserLat * rad) *
+        Math.sin((lon - serviceUserLng) * rad / 2) ** 2;
+    const meters = 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
+    const name = tags["name:th"] || tags.name || tags.brand || tags["name:en"];
+return {
+    name,
+    type,
+    lat,
+    lon,
+    meters,
+    address: tags.address,
+    photo: tags.wikimedia_commons,
+    osmImage: tags.image,
+    wikidata: tags.wikidata,
+    wikipedia: tags.wikipedia
+};}
+
+function label(th,en,zh) {
+    return ({th,en,zh}[typeof getLanguage === "function" ? getLanguage() : "th"] || th);
+}
+const searchInput = document.getElementById("find-place");
+const savedOnly = document.getElementById("saved-only");
+const storeName = "wangmai.favorites.v1";
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem(storeName) || "[]")); } catch {}
+function placeId(p) { return [p.type,p.lat.toFixed(5),p.lon.toFixed(5),p.name].join("|"); }
+let onlySaved = false;
+searchInput.addEventListener("input",showPlaces);
+savedOnly.onclick = () => {
+    onlySaved = !onlySaved;
+    savedOnly.setAttribute("aria-pressed",String(onlySaved));
+    showPlaces();
+};
+const placeIcons = {restaurant:"utensils",cafe:"mug-hot",gas_station:"gas-pump",shopping_mall:"bag-shopping",electric_vehicle_charging_station:"charging-station",car_wash:"car"};
+
+// ===== WangMai Place Markers =====
+
+function renderNearbyMarkers(places) {
+
+    if (!nearbyMap || !nearbyMarkers) return;
+
+    // ลบหมุดเก่าก่อนแสดงหมุดใหม่
+    nearbyMarkers.clearLayers();
+
+    const markerColors = {
+
+        restaurant: "#e64b4b",
+
+        cafe: "#96643e",
+
+        gas_station: "#2563eb",
+
+        shopping_mall: "#8b5cf6",
+
+        electric_vehicle_charging_station:
+            "#f58220",
+
+        car_wash: "#0d9488"
+
+    };
+
+    places.forEach(place => {
+
+        if (!Number.isFinite(place.lat) ||
+            !Number.isFinite(place.lon)) {
+
+            return;
+
+        }
+
+        const color =
+            markerColors[place.type] || "#10449c";
+
+        const icon =
+            placeIcons[place.type] || "location-dot";
+
+        const markerIcon = L.divIcon({
+
+            className: "wm-marker-wrapper",
+
+            html: `
+                <div class="wm-place-marker"
+                     style="background:${color}">
+
+                    <i class="fa-solid fa-${icon}"></i>
+
+                </div>
+            `,
+
+            iconSize: [38, 38],
+
+            iconAnchor: [19, 46],
+
+            popupAnchor: [0, -45]
+
+        });
+
+        const marker = L.marker(
+
+            [place.lat, place.lon],
+
+            {
+                icon: markerIcon,
+
+                title: place.name ||
+                    t(serviceTypes[place.type])
+
+            }
+
+        );
+
+        marker.addTo(nearbyMarkers);
+
+    });
+
+}
+
+// ===== End WangMai Place Markers =====
+// ===== WangMai Local Place Photos =====
+
+function getLocalPlacePhoto(place) {
+
+    const name = (place.name || "")
+        .toLowerCase()
+        .replace(/\s+/g, "");
+
+    const photos = {
+
+        "เทอร์มินอล21โคราช":
+            "terminal21-korat.jpg",
+
+        "terminal21korat":
+            "terminal21-korat.jpg",
+
+        "เดอะมอลล์โคราช":
+            "themall-korat.jpg",
+
+        "themallkorat":
+            "themall-korat.jpg",
+
+        "เซ็นทรัลโคราช":
+            "central-korat.jpg",
+
+        "centralkorat":
+            "central-korat.jpg",
+
+        "สุกี้ตี๋น้อย":
+            "sukiteenoi.jpg",
+
+        "sukiteenoi":
+            "sukiteenoi.jpg"
+
+    };
+
+    if (Object.hasOwn(photos, name)) {
+
+        return "images/places/" + photos[name];
+
+    }
+
+    return null;
+}
+
+// ===== End Local Place Photos =====
+// ===== WangMai Wikidata Photos =====
+
+const wmPhotoCache = new Map();
+
+async function getWikidataPhoto(id) {
+
+    if (!/^Q[1-9]\d*$/.test(id || "")) {
+        return null;
+    }
+
+    if (wmPhotoCache.has(id)) {
+        return wmPhotoCache.get(id);
+    }
+
+    const task = (async () => {
+
+        try {
+
+            const url =
+                "https://www.wikidata.org/w/api.php?" +
+                new URLSearchParams({
+                    action: "wbgetentities",
+                    ids: id,
+                    props: "claims",
+                    format: "json",
+                    origin: "*"
+                });
+
+            const response = await fetch(url, {
+                signal: AbortSignal.timeout(8000)
+            });
+
+            if (!response.ok) {
+                throw new Error("Wikidata unavailable");
+            }
+
+            const data = await response.json();
+
+            const claims =
+                data.entities?.[id]?.claims?.P18;
+
+            const file = claims?.find(item =>
+                item.rank !== "deprecated" &&
+                item.mainsnak?.datavalue?.value
+            )?.mainsnak.datavalue.value;
+
+            if (!file) return null;
+
+            return (
+                "https://commons.wikimedia.org/wiki/" +
+                "Special:FilePath/" +
+                encodeURIComponent(file) +
+                "?width=400"
+            );
+
+        } catch (error) {
+
+            wmPhotoCache.delete(id);
+            console.warn("Wikidata photo unavailable", id);
+            return null;
+
+        }
+
+    })();
+
+    wmPhotoCache.set(id, task);
+
+    return task;
+}
+
+// ===== End Wikidata Photos =====
+async function loadWikidataFallback(p, photoBox) {
+
+    if (!p.wikidata) return;
+
+    const photo = await getWikidataPhoto(p.wikidata);
+
+    if (!photo || !photoBox.isConnected) return;
+
+    const img = document.createElement("img");
+
+    img.alt = p.name || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+
+    img.onload = () => {
+        photoBox.classList.add("has-photo");
+        photoBox.removeAttribute("aria-hidden");
+    };
+
+    img.onerror = () => {
+        img.remove();
+    };
+
+    photoBox.appendChild(img);
+    img.src = photo;
+}
+function showPlaces() {
+    if (!nearbyServicePlaces) return;
+    const results = document.getElementById("services-results");
+    const term = searchInput.value.trim().toLowerCase();
+    const places = nearbyServicePlaces.filter(p =>
+        (selectedType === "all" || p.type === selectedType) &&
+        (!onlySaved || favorites.has(placeId(p))) &&
+        [p.name,p.address,t(serviceTypes[p.type])].join(" ").toLowerCase().includes(term));
+results.innerHTML = `
+
+    <section class="wm-results-bar">
+
+        <div class="wm-results-left">
+
+            <i class="fa-solid fa-list-ul"></i>
+
+            <strong>
+                ${label(
+                    "ผลการค้นหา",
+                    "Results",
+                    "搜索结果"
+                )}
+            </strong>
+
+            <span class="wm-results-count">
+
+                ${places.length}
+
+                ${label(
+                    "แห่ง",
+                    "places",
+                    "个地点"
+                )}
+
+            </span>
+
+        </div>
+
+        <div class="wm-results-sort">
+
+            <i class="fa-solid fa-arrow-down-short-wide">
+            </i>
+
+            ${label(
+                "ใกล้สุดก่อน",
+                "Nearest first",
+                "距离优先"
+            )}
+
+        </div>
+
+    </section>
+
+`;
+
+if (places.length === 0) {
+
+    const empty = document.createElement("p");
+
+    empty.className = "wm-results-empty";
+
+    empty.textContent = label(
+        "ไม่พบสถานที่ตรงกับการค้นหา",
+        "No matching places found",
+        "未找到匹配的地点"
+    );
+
+    results.append(empty);
+
+}// แสดงหมุดตามหมวดหมู่ที่เลือก
+
+renderNearbyMarkers(places);
+
+let offset = 0;
+
+function nextPage() {        for (const p of places.slice(offset, offset + 20)) {
+            const card = document.createElement("article");
+            card.className = "place-card";
+            card.innerHTML = '<div class="place-mark" aria-hidden="true"><i></i></div><div class="place-content"><h4 class="place-name"></h4><p class="place-address"></p><p class="place-distance"></p><div class="row-actions"><a class="place-navigate" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-arrow"></i></a><button type="button"><i class="fa-regular fa-bookmark"></i><span></span></button></div></div>';
+            const category = t(serviceTypes[p.type]);
+            card.querySelector(".place-mark i").className = "fa-solid fa-"+(placeIcons[p.type] || "location-dot");
+            card.querySelector("h4").textContent = p.name || category;
+            card.querySelector(".place-address").textContent = p.address || "";
+            card.querySelector(".place-distance").textContent = category + label(" · ระยะทางตรง "," · Straight-line "," · 直线距离 ") +
+                (p.meters < 1000 ? Math.round(p.meters) + label(" ม."," m"," 米") :
+                (p.meters / 1000).toFixed(2) + label(" กม."," km"," 公里"));
+            card.querySelector("a").append(label("นำทาง","Directions","导航"));
+            card.querySelector("a").href = "https://www.google.com/maps/dir/?api=1&destination=" + p.lat + "," + p.lon;
+            const bookmark = card.querySelector("button");
+            const id = placeId(p);
+            function paintBookmark() {
+                const on = favorites.has(id);
+                bookmark.setAttribute("aria-pressed",String(on));
+                bookmark.querySelector("i").className = (on?"fa-solid":"fa-regular")+" fa-bookmark";
+                bookmark.querySelector("span").textContent = on ? label("บันทึกแล้ว","Saved","已收藏") : label("บันทึก","Save","收藏");
+            }
+            paintBookmark();
+            bookmark.onclick = () => {
+                const next = new Set(favorites);
+                next.has(id) ? next.delete(id) : next.add(id);
+                try {localStorage.setItem(storeName,JSON.stringify([...next]));}
+                catch {bookmark.querySelector("span").textContent=label("บันทึกไม่ได้","Unable to save","无法保存");return;}
+                favorites=next;
+                if (onlySaved) showPlaces(); else paintBookmark();
+            };
+// ===== WangMai Place Photos =====
+
+const photoBox = card.querySelector(".place-mark");
+
+const photoSources = [];
+// ===== WangMai Verified Photos =====
+
+const placeName = (p.name || "")
+    .toLowerCase()
+    .replace(/\s+/g, "");
+
+const isTerminalKorat =
+    p.type === "shopping_mall" &&
+    (
+        /เทอร?์?มิน[ัอ]ล21โคราช/.test(placeName) ||
+        placeName.includes("terminal21korat") ||
+        placeName.includes("เทอมินอล21โคราช")
+    );
+
+if (isTerminalKorat) {
+
+    photoSources.push(
+        "https://commons.wikimedia.org/wiki/" +
+        "Special:FilePath/" +
+        "2019_0210_Terminal_21_Korat_01.jpg" +
+        "?width=640"
+    );
+
+    const credit = document.createElement("a");
+
+    credit.href =
+        "https://commons.wikimedia.org/wiki/File:2019_0210_Terminal_21_Korat_01.jpg";
+
+    credit.textContent = "ภาพโดย Takeaway · CC BY-SA 4.0";
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.style.cssText =
+        "display:block;font-size:11px;color:#64748b;margin-top:6px";
+
+    card.querySelector(".place-content").append(credit);
+
+}
+
+// ===== End Verified Photos =====
+// รูปจากฐานข้อมูล WangMai
+if (/^(https:\/\/|images\/)/.test(p.image || "")) {
+    photoSources.push(p.image);
+}
+// รูปจากโฟลเดอร์ WangMai
+const localPhoto = getLocalPlacePhoto(p);
+
+if (localPhoto) {
+    photoSources.push(localPhoto);
+}
+// รูปจาก Wikimedia Commons
+if (p.photo?.startsWith("File:")) {
+
+    const fileName = encodeURIComponent(
+        p.photo.slice(5)
+    );
+
+    photoSources.push(
+        "https://commons.wikimedia.org/wiki/" +
+        "Special:FilePath/" + fileName + "?width=400"
+    );
+
+}
+// ===== Automatic Place Photos =====
+
+if (typeof p.osmImage === "string") {
+
+    const imageUrl = p.osmImage.trim();
+
+    if (/^https:\/\//i.test(imageUrl)) {
+
+        if (!photoSources.includes(imageUrl)) {
+            photoSources.push(imageUrl);
+        }
+
+    }
+
+    if (imageUrl.startsWith("File:")) {
+
+        photoSources.push(
+            "https://commons.wikimedia.org/wiki/" +
+            "Special:FilePath/" +
+            encodeURIComponent(imageUrl.slice(5)) +
+            "?width=400"
+        );
+
+    }
+
+}
+
+// ===== End Automatic Place Photos =====
+if (isTerminalKorat) {
+    photoSources.splice(1);
+}
+if (photoSources.length) {
+
+    const img = document.createElement("img");
+
+    img.alt = p.name;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+
+    let photoIndex = 0;
+
+    img.onload = () => {
+        photoBox.classList.add("has-photo");
+        photoBox.removeAttribute("aria-hidden");
+    };
+
+    img.onerror = () => {
+
+        photoIndex++;
+
+        if (photoIndex < photoSources.length) {
+            img.src = photoSources[photoIndex];
+        } else {
+            img.remove();
+            photoBox.classList.remove("has-photo");
+            if (!isTerminalKorat) {
+    loadWikidataFallback(p, photoBox);
+}
+        }
+
+    };
+
+    photoBox.appendChild(img);
+    img.src = photoSources[0];
+
+}
+
+// ===== End WangMai Place Photos =====          
+
+  results.append(card);
+if (photoSources.length === 0 && !isTerminalKorat) {
+    loadWikidataFallback(p, photoBox);
+}
+        }
+        offset += 20;
+        if (offset < places.length) {
+            const more = document.createElement("button");
+            more.className = "place-navigate";
+            more.style.gridColumn = "1/-1";
+            more.textContent = label("แสดงเพิ่มเติม","Show more","查看更多");
+            more.onclick = () => { more.remove(); nextPage(); };
+            results.append(more);
+        }
+    }
+    nextPage();
+}
+
+
+
+async function loadNearbyServices() {
+
+    const results =
+        document.getElementById("services-results");
+
+    if (serviceUserLat === null ||
+        serviceUserLng === null) {
+
+        return;
+
+    }
+
+    servicesGpsButton.disabled = true;
+    nearbyServicePlaces = null;
+    results.innerHTML = `
+        <div class="services-empty">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <h3>กำลังค้นหาสถานที่...</h3>
+
+            <p>ค้นหาบริการในรัศมี 10 กิโลเมตร</p>
+
+        </div>
+    `;
+
+    const statusBox = document.getElementById("nearby-status");
+    statusBox.textContent = "";
+    const radius = 10000;
+    let saved = null;
+    try {
+        const cache = JSON.parse(sessionStorage.getItem("wangmai.nearby.10km.v2"));
+        if (!useGeo && cache && Date.now() - cache.at < 3600000 &&
+            Math.hypot(cache.lat-serviceUserLat,cache.lng-serviceUserLng) < 0.0008) {
+            const items = cache.elements.map(toPlace).filter(p => p && p.meters <= radius)
+                .sort((a,b) => a.meters-b.meters);
+            if (items.length) {
+                nearbyServicePlaces = items;
+                showPlaces();
+                saved = items;
+                statusBox.textContent = "ข้อมูลเดิมเวลา " + new Date(cache.at).toLocaleTimeString("th-TH") + " · กำลังอัปเดต";
+            }
+        }
+    } catch {}
+    const lat = serviceUserLat;
+    const lng = serviceUserLng;
+
+
+    // Search a bounding box, then keep only places inside the original circle.
+    const dy = radius / 110000;
+    const dx = dy / Math.max(0.001, Math.cos(lat * Math.PI / 180));
+    const box = [lat-dy, lng-dx, lat+dy, lng+dx].join(",");
+    const query = `[out:json][timeout:25][bbox:${box}];
+        (nwr["amenity"~"^(restaurant|cafe|fuel|charging_station|car_wash)$"];
+         nwr["shop"="mall"];);
+        out center qt;`;
+
+    let partners = [], online = saved || [];
+    let localState = "WangMai …", remoteState = useGeo ? "Geoapify …" : "OSM …";
+    const lang = typeof getLanguage === "function" ? getLanguage() : "th";
+    const msg = (th,en,zh) => ({th,en,zh}[lang] || th);
+    const failed = msg("โหลดไม่ได้","unavailable","加载失败");
+    function refresh() {
+        statusBox.textContent = localState + " · " + remoteState;
+        nearbyServicePlaces = mergePlaces(partners, online);
+        if (nearbyServicePlaces.length) showPlaces();
+        else {
+            nearbyServicePlaces = null;
+            results.textContent = statusBox.textContent.includes("…")
+                ? msg("กำลังค้นหาเพิ่มเติม…","Searching…","搜索中…")
+                : statusBox.textContent.includes(failed)
+                ? msg("ข้อมูลไม่ครบ ลองเปิด Google Maps ด้านบน","Incomplete results. Try Google Maps.","数据不完整，请打开 Google Maps")
+                : msg("ไม่พบสถานที่ในระยะ 10 กม.","No places within 10 km","10 公里内没有地点");
+        }
+    }
+    async function loadPartners() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        try {
+            const url = new URL("https://lbesnqkfkapmfhuhhcud.supabase.co/rest/v1/wangmai_nearby_places");
+            for (const [key,value,delta] of [["latitude",lat,dy],["longitude",lng,dx]]) {
+                url.searchParams.append(key,"gte."+(value-delta));
+                url.searchParams.append(key,"lte."+(value+delta));
+            }
+            const response = await fetch(url, {
+                headers:{apikey:"sb_publishable_6iamb0HpWoFlhrMlJTydOg_7gKGhHZL"},
+                signal:controller.signal
+            });
+            if (!response.ok) throw new Error(String(response.status));
+            const rows = await response.json();
+            partners = rows.map(row => {
+                const point = toPlace({lat:row.latitude,lon:row.longitude,tags:{amenity:row.category}});
+                if (!point) return null;
+                return {...point, partner:true, name:row["name_"+lang] || row.name,
+                    original:row.name, address:row["address_"+lang] || row.address, image:row.photo_url};
+            }).filter(p=>p && p.meters<=radius);
+            localState = "WangMai " + partners.length;
+        } catch(e) {
+            localState = "WangMai " + failed + (/^\d+$/.test(e.message) ? " "+e.message : "");
+        } finally { clearTimeout(timer); }
+        refresh();
+    }
+    async function loadGeoapify() {
+        const categories = {
+            restaurant:"catering.restaurant", cafe:"catering.cafe",
+            gas_station:"service.vehicle.fuel", shopping_mall:"commercial.shopping_mall",
+            electric_vehicle_charging_station:"service.vehicle.charging_station",
+            car_wash:"service.vehicle.car_wash"
+        };
+        const queue = Object.keys(categories).sort((a,b)=>Number(b===selectedType)-Number(a===selectedType));
+        const errors = [];
+        let successes = 0;
+        async function worker() {
+            while (queue.length) {
+                const type = queue.shift();
+                const key = "wm.geo.list.10km."+lang+"."+type;
+                const controller = new AbortController();
+                const timer = setTimeout(()=>controller.abort(),12000);
+                try {
+                    let cached;
+                    try {cached = JSON.parse(sessionStorage.getItem(key));} catch {}
+                    let rows;
+                    if (cached && Date.now()-cached.at<600000 &&
+                        Math.hypot(lat-cached.lat,lng-cached.lng)<0.0008) {
+                        rows=cached.rows;
+                    } else {
+                        const params = new URLSearchParams({
+                            categories:categories[type], filter:`circle:${lng},${lat},${radius}`,
+                            bias:`proximity:${lng},${lat}`,limit:"20",lang,apiKey:GEOAPIFY_KEY
+                        });
+                        const res=await fetch("https://api.geoapify.com/v2/places?"+params,{signal:controller.signal});
+                        if (!res.ok) throw new Error("HTTP "+res.status);
+                        const data=await res.json();
+                        rows=data.features.map(({properties:p,geometry:g})=>({
+                            lat:p.lat ?? g?.coordinates?.[1],lon:p.lon ?? g?.coordinates?.[0],
+                            tags:{amenity:type,address:p.name ? (p.formatted || p.address_line2 || "").replace(p.name,"").replace(/^[, ]+/,"") : p.address_line2,name:p.name || p.address_line1 || p.formatted,
+wikimedia_commons:
+    p.datasource?.raw?.wikimedia_commons,
+
+image:
+    p.datasource?.raw?.image,
+
+wikidata:
+    p.datasource?.raw?.wikidata,
+
+wikipedia:
+    p.datasource?.raw?.wikipedia
+
+}                        }));
+                        try {sessionStorage.setItem(key,JSON.stringify({lat,lng,at:Date.now(),rows}));} catch {}
+                    }
+                    online.push(...rows.map(toPlace).filter(p=>p && p.meters<=radius));
+                    successes++;
+                } catch(e) {
+                    errors.push(/^HTTP \d+$/.test(e.message)?e.message:"Network");
+                    if (/^HTTP (401|403|429)$/.test(e.message)) queue.length=0;
+                } finally {clearTimeout(timer);}
+                remoteState="Geoapify "+online.length+" · "+successes+"/6 …";
+                refresh();
+            }
+        }
+        await Promise.all([worker(),worker()]);
+        remoteState="Geoapify "+online.length+" · "+successes+"/6"+
+            (errors.length?" · "+failed+" "+errors[0]:"");
+        refresh();
+    }
+    async function loadOSM() {
+        try {
+            const elements = await fetchNearby(query);
+            online = elements.map(toPlace).filter(p=>p && p.meters<=radius);
+            try { sessionStorage.setItem("wangmai.nearby.10km.v2",JSON.stringify({at:Date.now(),lat,lng,elements})); } catch {}
+            remoteState = "OSM " + online.length;
+        } catch(e) {
+            remoteState = "OSM " + failed + (saved ? msg(" (ข้อมูลเก่า)"," (cached)"," (缓存)") : "");
+            console.warn(e.failures);
+        }
+        refresh();
+    }
+    try {
+        refresh();
+        await Promise.allSettled([loadPartners(),useGeo ? loadGeoapify() : loadOSM()]);
+        if (!statusBox.textContent.includes(failed)) statusBox.textContent = "";
+        if (statusBox.textContent.includes(failed)) {
+            const retry=document.createElement("button");
+            retry.textContent=msg("ลองอีกครั้ง","Retry","重试");
+            retry.onclick=loadNearbyServices;
+            statusBox.append(" ",retry);
+        }
+    } finally { servicesGpsButton.disabled=false; }
+}
+
+function mergePlaces(partners,online) {
+    const all = [...partners];
+    const clean = s => (s || "").toLowerCase().replace(/\s/g,"");
+    for (const p of online) {
+        if (p.name && all.some(q => q.type===p.type &&
+            [clean(q.name),clean(q.original)].includes(clean(p.name)) &&
+            Math.hypot(q.lat-p.lat,(q.lon-p.lon)*Math.cos(p.lat*Math.PI/180))*111320 < 50)) continue;
+        all.push(p);
+    }
+    return all.sort((a,b)=>a.meters-b.meters);
+}
+// ===== End WangMai Overpass API =====
+</script>
+
+</body>
+</html>

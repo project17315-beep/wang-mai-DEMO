@@ -6203,3 +6203,328 @@ body:has(.notifications-page) .bottom-nav {
     background: #dc2626;
     color: white;
 }
+/* ===== WangMai Additional Services ===== */
+
+.wm-services-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 16px 14px;
+    gap: 12px;
+}
+
+.wm-services-heading .section-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.wm-services-heading a {
+    color: #10449c;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wm-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 16px 24px;
+}
+
+.wm-service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 108px;
+    padding: 12px 4px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    color: #172b4d;
+    text-decoration: none;
+    text-align: center;
+
+    box-shadow: 0 3px 12px rgba(16, 68, 156, 0.05);
+
+    transition: transform 0.2s,
+                border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.wm-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+    background: #eaf1ff;
+    color: #10449c;
+
+    font-size: 23px;
+}
+
+.wm-service-item strong {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.wm-service-item:hover {
+    border-color: #10449c;
+    box-shadow: 0 5px 16px rgba(16, 68, 156, 0.12);
+}
+
+.wm-service-item:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 360px) {
+
+    .wm-services-grid {
+        gap: 8px;
+    }
+
+    .wm-service-item strong {
+        font-size: 12px;
+    }
+
+    .wm-service-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+}
+
+/* ===== End Additional Services ===== */
+/* ===== WangMai Edit Profile V37 ===== */
+
+#profile-form .profile-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    transition: all 0.2s ease;
+}
+
+#profile-form .profile-input:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
+}
+
+#profile-form .profile-input i {
+    font-size: 18px;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ช่องเลือกเพศ */
+
+#profile-gender {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: #17376b;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0 32px 0 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2310449c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 20px;
+}
+
+/* ช่องวันเกิด */
+
+#profile-birthday {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17376b;
+    font-size: 16px;
+    font-family: inherit;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+}
+
+#profile-birthday::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+}
+
+/* ช่องชื่อเล่น */
+
+#profile-nickname {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* ===== End WangMai Edit Profile V37 ===== */
+/* ===== WangMai Edit Avatar V37 ===== */
+
+#wm-edit-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #edf3ff;
+    border: 4px solid white;
+    outline: 2px solid #dce7ff;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(16,68,156,0.12);
+}
+
+#wm-edit-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#wm-edit-avatar-image[hidden],
+#wm-edit-avatar-icon[hidden] {
+    display: none !important;
+}
+
+#wm-edit-avatar-icon {
+    font-size: 48px;
+    color: #7399df;
+}
+
+/* ===== End WangMai Edit Avatar ===== */
+/* ===== WangMai Save Success Popup ===== */
+
+#wm-save-popup {
+    width: min(360px, 88vw);
+    box-sizing: border-box;
+    padding: 34px 26px 26px;
+    border: none;
+    border-radius: 26px;
+    background: white;
+    text-align: center;
+    margin: auto;
+    box-shadow: 0 20px 60px rgba(15, 35, 75, 0.2);
+}
+
+#wm-save-popup[open] {
+    animation: wmPopupShow 0.3s ease-out;
+}
+
+#wm-save-popup::backdrop {
+    background: rgba(15, 30, 60, 0.42);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.wm-success-icon {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e4f9ee;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    animation: wmCheckShow 0.45s ease-out;
+}
+
+#wm-save-popup h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #172b50;
+    margin: 0 0 8px;
+}
+
+#wm-save-popup p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0 0 24px;
+}
+
+.wm-save-progress {
+    width: 100%;
+    height: 5px;
+    background: #e8efff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.wm-save-progress span {
+    display: block;
+    height: 100%;
+    background: #10449c;
+    border-radius: 20px;
+    animation: wmSaveProgress 1.5s linear forwards;
+}
+
+@keyframes wmPopupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes wmCheckShow {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes wmSaveProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #wm-save-popup[open],
+    .wm-success-icon,
+    .wm-save-progress span {
+        animation: none;
+    }
+}
+
+/* ===== End WangMai Save Success Popup ===== */

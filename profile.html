@@ -26,10 +26,16 @@
 
     <div class="profile-avatar-card">
 
-        <div class="profile-avatar">
-            <i class="fa-solid fa-user"></i>
-        </div>
+<div class="profile-avatar" id="wm-edit-avatar">
 
+    <i class="fa-solid fa-user"
+       id="wm-edit-avatar-icon"></i>
+
+    <img id="wm-edit-avatar-image"
+         alt="รูปโปรไฟล์"
+         hidden>
+
+</div>
         <h2 id="profile-display-name">
             สมาชิก WangMai
         </h2>
@@ -62,7 +68,63 @@
                        required>
 
             </div>
+<!-- ===== WangMai Personal V37 ===== -->
 
+<label for="profile-nickname">
+    ชื่อเล่น
+</label>
+
+<div class="profile-input">
+
+    <i class="fa-solid fa-user-pen"></i>
+
+    <input type="text"
+           id="profile-nickname"
+           placeholder="กรอกชื่อเล่น"
+           maxlength="30"
+           autocomplete="nickname">
+
+</div>
+
+<label for="profile-gender">
+    เพศ
+</label>
+
+<div class="profile-input">
+
+    <i class="fa-solid fa-venus-mars"></i>
+
+    <select id="profile-gender">
+
+        <option value="">เลือกเพศ</option>
+
+        <option value="ชาย">ชาย</option>
+
+        <option value="หญิง">หญิง</option>
+
+        <option value="อื่น ๆ">อื่น ๆ</option>
+
+        <option value="ไม่ระบุ">ไม่ระบุ</option>
+
+    </select>
+
+</div>
+
+<label for="profile-birthday">
+    วันเกิด
+</label>
+
+<div class="profile-input">
+
+    <i class="fa-solid fa-calendar-days"></i>
+
+    <input type="date"
+           id="profile-birthday"
+           autocomplete="bday">
+
+</div>
+
+<!-- ===== End WangMai Personal V37 ===== -->
             <label for="profile-email" data-i18n="email">
                 อีเมล
             </label>
@@ -167,7 +229,61 @@ const profileSave =
 
 const profileDisplayName =
     document.getElementById("profile-display-name");
+// ===== WangMai Load Edit Avatar V37 =====
 
+async function wmLoadEditAvatar(userId) {
+
+    const image =
+        document.getElementById("wm-edit-avatar-image");
+
+    const icon =
+        document.getElementById("wm-edit-avatar-icon");
+
+    if (!image || !icon || !userId) return;
+
+    try {
+
+        const { data, error } =
+            await client.storage
+                .from("wangmai-avatars")
+                .download(`${userId}/avatar`);
+
+        if (error || !data) {
+            console.warn("Avatar unavailable:", error);
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(data);
+
+        image.onload = () => {
+
+            image.hidden = false;
+            icon.hidden = true;
+
+            URL.revokeObjectURL(imageUrl);
+
+        };
+
+        image.onerror = () => {
+
+            image.hidden = true;
+            icon.hidden = false;
+
+            URL.revokeObjectURL(imageUrl);
+
+        };
+
+        image.src = imageUrl;
+
+    } catch (error) {
+
+        console.error("Avatar Error:", error);
+
+    }
+
+}
+
+// ===== End WangMai Load Edit Avatar =====
 async function loadProfile() {
 
     profileSave.disabled = true;
@@ -183,7 +299,7 @@ async function loadProfile() {
 
             return;
         }
-
+wmLoadEditAvatar(user.id);
         profileName.value =
             user.user_metadata?.full_name ||
             user.user_metadata?.name ||
@@ -194,7 +310,29 @@ async function loadProfile() {
 
         profilePhone.value =
             user.user_metadata?.contact_phone || "";
+// ===== WangMai Load Personal Information =====
 
+document.getElementById("profile-nickname").value =
+    user.user_metadata?.nickname || "";
+
+document.getElementById("profile-gender").value =
+    user.user_metadata?.gender || "";
+
+const birthdayInput =
+    document.getElementById("profile-birthday");
+
+birthdayInput.value =
+    user.user_metadata?.birthday || "";
+
+const today = new Date();
+
+birthdayInput.max = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+// ===== End Personal Information =====
 const dateLocales = {
     th: "th-TH",
     en: "en-GB",
@@ -230,7 +368,14 @@ profileForm.addEventListener("submit", async event => {
 
     const fullName = profileName.value.trim();
     const phone = profilePhone.value.trim();
+const nickname =
+    document.getElementById("profile-nickname").value.trim();
 
+const gender =
+    document.getElementById("profile-gender").value;
+
+const birthday =
+    document.getElementById("profile-birthday").value;
     if (!fullName || fullName.length > 100) {
 
         alert(t("invalid_name"));
@@ -250,28 +395,63 @@ profileForm.addEventListener("submit", async event => {
 
     try {
 
-        const { data, error } =
-            await client.auth.updateUser({
+// ===== WangMai Save Profile V37 =====
 
-                data: {
+const { data, error } =
+    await client.auth.updateUser({
 
-                    full_name: fullName,
-                    contact_phone: phone
+        data: {
+            full_name: fullName,
+            contact_phone: phone,
+            nickname: nickname,
+            gender: gender,
+            birthday: birthday
+        }
 
-                }
+    });
 
-            });
+if (error) throw error;
 
-        if (error) throw error;
+const saved = data.user.user_metadata;
 
-        profileDisplayName.textContent =
-            data.user.user_metadata.full_name;
+if (
+    saved.full_name !== fullName ||
+    saved.nickname !== nickname ||
+    saved.gender !== gender ||
+    saved.birthday !== birthday ||
+    saved.contact_phone !== phone
+) {
+    throw new Error("ข้อมูลที่บันทึกไม่ตรงกับข้อมูลที่กรอก");
+}
 
-        alert(t("save_success"));
+profileDisplayName.textContent = saved.full_name;
 
-        window.location.href = "more.html";
+// ===== WangMai Save Success =====
 
-    } catch (error) {
+const savePopup =
+    document.getElementById("wm-save-popup");
+
+if (savePopup && typeof savePopup.showModal === "function") {
+
+    savePopup.showModal();
+
+    await new Promise(resolve => {
+        setTimeout(resolve, 1500);
+    });
+
+} else {
+
+    alert("บันทึกข้อมูลสำเร็จ");
+
+}
+
+// กลับหน้า Setting
+
+window.location.replace("more.html");
+
+// ===== End WangMai Save Success =====
+// ===== End Save Profile =====//    
+ } catch (error) {
 
         console.error("Save Profile Error:", error);
 
@@ -290,5 +470,27 @@ profileForm.addEventListener("submit", async event => {
 
 loadProfile();
 </script>
+<!-- ===== WangMai Save Success Popup ===== -->
+
+<dialog id="wm-save-popup"
+        aria-labelledby="wm-save-title">
+
+    <div class="wm-success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <h2 id="wm-save-title">
+        บันทึกข้อมูลสำเร็จ
+    </h2>
+
+    <p>อัปเดตข้อมูลส่วนตัวเรียบร้อยแล้ว</p>
+
+    <div class="wm-save-progress">
+        <span></span>
+    </div>
+
+</dialog>
+
+<!-- ===== End Save Success Popup ===== -->
 </body>
 </html>
